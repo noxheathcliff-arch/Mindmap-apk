@@ -407,7 +407,7 @@
   function planCard(plan, title) {
     const root = S.roots(plan)[0];
     const why = root && root.note ? plain(root.note) : '';
-    const links = plan.edges.filter((e) => e.kind === 'link' && e.label).length;
+    const links = plan.edges.filter((e) => e.kind === 'link' && e.label && !S.isHierEdge(plan, e)).length;
     const parts = root ? S.childrenOf(plan, root.id) : [];
     const MAX = 3;
     const part = (n, i) => {

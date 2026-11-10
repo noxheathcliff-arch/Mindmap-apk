@@ -7,7 +7,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 
 const root = path.join(__dirname, '..');
 const win = {
-  R: {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {},
+  R: {}, setTimeout, clearTimeout, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {},
   matchMedia: () => ({ matches: false, addEventListener() {} }), navigator: {},
   document: { addEventListener() {}, documentElement: { dataset: {}, style: {} }, createElement: () => ({ style: {} }) },
 };

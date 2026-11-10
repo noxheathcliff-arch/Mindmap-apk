@@ -505,9 +505,11 @@
     function render() {
       if (st.destroyed) return;
       const hidden = S.hiddenSet(map);
-      const parents = new Set(map.edges.filter((e) => e.kind === 'tree').map((e) => e.to));
+      // hiérarchie réelle ou dérivée des renvois (S.hierarchy) : repli, racine, numéros
+      const H = S.hierarchy(map);
+      const parents = H.parent;
       const childCount = {};
-      for (const e of map.edges) if (e.kind === 'tree') childCount[e.from] = (childCount[e.from] || 0) + 1;
+      for (const [id, ks] of H.kids) childCount[id] = ks.length;
       const alive = new Set();
       const emerging = [];
       const nums = S.structNumbers(map);
@@ -1326,12 +1328,14 @@
       if (!p) return null;
       hideCoach();
       if (p.collapsed) p.collapsed = false;
-      const slot = at || R.layout.childSlot(map, p, sizeFn);
-      const n = S.newNode({ type: type || defaultChildType(p), title, x: slot.x, y: slot.y });
+      const n = S.newNode({ type: type || defaultChildType(p), title, x: 0, y: 0 });
+      const slot = at || childPlace(p, n);
+      Object.assign(n, { x: slot.x, y: slot.y });
       mutate(() => {
         if (prep) prep(n);
         map.nodes.push(n);
-        const e = { id: U.uid('e'), from: p.id, to: n.id, kind: 'tree', label: '' };
+        // renvoi (pointillé) par défaut : la hiérarchie se déduit des liens (S.hierarchy)
+        const e = { id: U.uid('e'), from: p.id, to: n.id, kind: 'link', label: '' };
         map.edges.push(e);
         st.origin.set(n.id, p.id);
         ed._newEdges.add(e.id);
@@ -1344,13 +1348,33 @@
       if (edit) startEdit(n.id, true);
       return n;
     }
+    /** Disposition à plat (libre, droite, centrée) : on pose le nouveau nœud dans une place libre, sans rien déplacer */
+    const freeFlow = () => map.layout !== 'tree' && map.layout !== 'down';
+    /** Place d'un nouvel enfant : au-delà de la source, du côté opposé à son lien entrant (à droite par
+        défaut), sous ses enfants déjà posés de ce côté, dans une place libre */
+    function childPlace(p, n) {
+      if (!freeFlow()) return R.layout.childSlot(map, p, sizeFn);
+      const ps = size(p), ns = R.layout.estimate(n, map);
+      const inc = S.parentOf(map, p.id) || (() => { const e = map.edges.find((x) => x.to === p.id); return e ? S.node(map, e.from) : null; })();
+      const side = inc && inc.x + size(inc).w / 2 > p.x + ps.w / 2 + 1 ? -1 : 1;
+      const kids = S.childrenOf(map, p.id).filter((c) => (side > 0 ? c.x + size(c).w / 2 >= p.x + ps.w / 2 : c.x + size(c).w / 2 < p.x + ps.w / 2));
+      let at;
+      if (kids.length) {
+        const last = kids.reduce((m, c) => (c.y > m.y ? c : m), kids[0]);
+        const ls = size(last);
+        at = { x: side > 0 ? last.x : last.x + ls.w - ns.w, y: last.y + ls.h + R.layout.GAP_Y };
+      } else at = { x: side > 0 ? p.x + ps.w + R.layout.P.depthGap : p.x - R.layout.P.depthGap - ns.w, y: p.y + ps.h / 2 - ns.h / 2 };
+      return R.layout.freeSlot(map, at, ns.w, ns.h, sizeFn, { side });
+    }
     function addSibling(id) {
       if (guard()) return;
       const p = S.parentOf(map, id);
       if (!p) {
         const n0 = S.node(map, id);
         const s0 = size(n0);
-        return addFree({ x: n0.x, y: n0.y + s0.h + 40 }, n0.type === 'notion' ? 'notion' : n0.type);
+        const type = n0.type === 'notion' ? 'notion' : n0.type;
+        const est = R.layout.estimate(S.newNode({ type }), map);
+        return addFree(R.layout.freeSlot(map, { x: n0.x, y: n0.y + s0.h + 40 }, est.w, est.h, sizeFn, { down: true }), type);
       }
       const cur = S.node(map, id);
       const cs = size(cur);
@@ -1367,6 +1391,13 @@
         // ce qui suit descend avant que le frère ne naisse (même pas d'annulation)
         const prep = (n) => { const shift = size(n).h + gap; for (const x of map.nodes) if (x.y >= at.y - 1) x.y += shift; };
         return addChild(p.id, { type: cur.type, at, edit: true, prep });
+      }
+      // disposition à plat : le frère se pose sous le nœud, dans une place libre (rien ne bouge)
+      if (freeFlow()) {
+        const est = R.layout.estimate(S.newNode({ type: cur.type }), map);
+        const side = p.x + size(p).w / 2 > cur.x + cs.w / 2 + 1 ? -1 : 1;
+        const at = R.layout.freeSlot(map, { x: cur.x, y: cur.y + cs.h + R.layout.GAP_Y }, est.w, est.h, sizeFn, { down: true, side });
+        return addChild(p.id, { type: cur.type, at, edit: true });
       }
       // pyramide : les frères se suivent de gauche à droite
       const across = map.layout === 'down';
@@ -1418,7 +1449,8 @@
       ids = [...ids].filter((id) => S.node(map, id));
       if (!ids.length) return;
       const all = new Set();
-      for (const id of ids) { all.add(id); for (const d of S.descendants(map, id)) all.add(d); }
+      // seule la hiérarchie explicite (liens 'tree') emporte la descendance : un renvoi ne supprime rien d'autre
+      for (const id of ids) { all.add(id); for (const d of S.descendants(map, id, true)) all.add(d); }
       const prevParent = S.parentOf(map, ids[0]);
       // sortie courte (160 ms ease-in) : pas d'anticipation sur une action fréquente
       mutate(() => {
@@ -1434,9 +1466,6 @@
       mutate(() => { map.edges = map.edges.filter((e) => e.id !== id); st.selEdge = null; });
       ui.snack('Lien supprimé', { action: 'Annuler', onAction: undo });
     }
-    const canAdopt = (from, to) => from !== to && !S.descendants(map, to).includes(from);
-    /** L'ancien lien parent de `to` devient un renvoi (la relation est gardée, la hiérarchie change) */
-    function adopt(to) { const pe = S.parentEdge(map, to); if (pe) pe.kind = 'link'; }
     function connect(from, to) {
       if (guard()) return;
       if (from === to) return;
@@ -1444,15 +1473,14 @@
         ui.snack('Ces deux nœuds sont déjà reliés');
         return;
       }
-      // hiérarchique par défaut : si la cible a déjà un parent, le nouveau lien la rattache et l'ancien
-      // devient un renvoi ; renvoi seulement quand la hiérarchie bouclerait
-      const tree = canAdopt(from, to);
-      const e = { id: U.uid('e'), from, to, kind: tree ? 'tree' : 'link', label: '' };
-      mutate(() => { if (tree) adopt(to); map.edges.push(e); ed._newEdges.add(e.id); });
+      // renvoi (pointillé) par défaut : rien n'est rattaché ailleurs, aucune hiérarchie ne change ;
+      // la feuille du lien peut en faire un lien hiérarchique
+      const e = { id: U.uid('e'), from, to, kind: 'link', label: '' };
+      mutate(() => { map.edges.push(e); ed._newEdges.add(e.id); });
       const tel = st.els.get(to);
       if (tel && !motion.reduced()) { tel.classList.remove('linked'); void tel.offsetWidth; tel.classList.add('linked'); setTimeout(() => tel.classList.remove('linked'), 300); }
       motion.haptic(10);
-      ui.snack(tree ? 'Rattaché comme sous-élément' : 'Renvoi créé', { action: 'Modifier', onAction: () => selectEdge(e.id) });
+      ui.snack('Renvoi créé', { action: 'Modifier', onAction: () => selectEdge(e.id) });
     }
     function setType(ids, type) {
       if (guard()) return;
@@ -1524,7 +1552,7 @@
           map.edges.push(copy);
         }
         const pe = S.parentEdge(map, id);
-        if (pe) map.edges.push({ id: U.uid('e'), from: pe.from, to: idMap[id], kind: 'tree', label: '' });
+        if (pe) map.edges.push({ id: U.uid('e'), from: pe.from, to: idMap[id], kind: pe.kind, label: '' });
       });
       select(idMap[id]);
       ensureVisible(idMap[id]);
@@ -2393,14 +2421,14 @@
     function toggleEdgeKind(e) {
       const members = S.groupOf(map, e).length ? S.groupOf(map, e) : [e];
       if (e.kind === 'link') {
-        const blocked = members.filter((x) => S.parentEdge(map, x.to) || S.descendants(map, x.to).includes(x.from));
+        const blocked = members.filter((x) => !S.canTree(map, x.from, x.to));
         if (blocked.length) {
           ui.snack(members.length > 1
             ? `Impossible : ${blocked.length > 1 ? 'des éléments ont' : 'un élément a'} déjà un parent (ou cela créerait une boucle).`
             : 'Impossible : ce nœud a déjà un parent (ou cela créerait une boucle).');
           return;
         }
-        mutate(() => { for (const x of members) x.kind = 'tree'; });
+        mutate(() => { for (const x of members) { x.kind = 'tree'; delete x.wasTree; } });
       } else mutate(() => { for (const x of members) x.kind = 'link'; });
     }
     /** Créer une fourche : un lien unique qui se sépare vers plusieurs éléments */
@@ -2408,18 +2436,17 @@
       targets = targets.filter((t) => t !== from && !map.edges.some((x) => (x.from === from && x.to === t) || (x.from === t && x.to === from)));
       if (!targets.length) { ui.snack('Ces éléments sont déjà reliés'); return null; }
       if (targets.length === 1) { connect(from, targets[0]); return null; }
-      // décomposition si tous les éléments peuvent devenir enfants, sinon renvoi
-      const tree = targets.every((t) => canAdopt(from, t));
+      // renvois par défaut (la feuille du lien peut en faire une décomposition hiérarchique)
       const group = U.uid('g');
-      const made = targets.map((t) => ({ id: U.uid('e'), from, to: t, kind: tree ? 'tree' : 'link', label: '', group }));
-      mutate(() => { if (tree) targets.forEach(adopt); for (const x of made) { map.edges.push(x); ed._newEdges.add(x.id); } });
+      const made = targets.map((t) => ({ id: U.uid('e'), from, to: t, kind: 'link', label: '', group }));
+      mutate(() => { for (const x of made) { map.edges.push(x); ed._newEdges.add(x.id); } });
       for (const t of targets) {
         const tel = st.els.get(t);
         if (tel && !motion.reduced()) { tel.classList.remove('linked'); void tel.offsetWidth; tel.classList.add('linked'); setTimeout(() => tel.classList.remove('linked'), 300); }
       }
       motion.haptic(10);
       selectEdge(made[0].id);
-      ui.snack(`Fourche créée vers ${targets.length} éléments${tree ? '' : ' (renvoi)'}`, { action: 'Libellé', onAction: () => openForkLabel(made[0]) });
+      ui.snack(`Fourche créée vers ${targets.length} éléments`, { action: 'Libellé', onAction: () => openForkLabel(made[0]) });
       return made[0];
     }
     /** Ajouter des branches à un lien (il devient une fourche) — même nature, même libellé */
@@ -2491,8 +2518,9 @@
       mutate(() => {
         if (mid.collapsed) mid.collapsed = false;
         map.nodes.push(n);
-        for (const a of src) {
-          const e = { id: U.uid('e'), from: a.id, to: n.id, kind: a === mid ? 'tree' : 'link', label: '', join };
+        // renvois ; celui de la source du milieu d'abord : il porte la hiérarchie dérivée
+        for (const a of [mid, ...src.filter((x) => x !== mid)]) {
+          const e = { id: U.uid('e'), from: a.id, to: n.id, kind: 'link', label: '', join };
           map.edges.push(e); ed._newEdges.add(e.id); made.push(e);
         }
         st.origin.set(n.id, mid.id);
@@ -2523,8 +2551,7 @@
         for (const id of usable) {
           let e = map.edges.find((x) => x.from === id && x.to === toId);
           if (!e) {
-            const tree = !S.parentEdge(map, toId) && canAdopt(id, toId);
-            e = { id: U.uid('e'), from: id, to: toId, kind: tree ? 'tree' : 'link', label: '' };
+            e = { id: U.uid('e'), from: id, to: toId, kind: 'link', label: '' };
             map.edges.push(e); ed._newEdges.add(e.id);
           }
           e.join = join; delete e.op; delete e.jxy; delete e.group;
@@ -3250,7 +3277,7 @@
           // dépôt sur un autre nœud ? (Maj) → rattacher
           for (const id of g.moving) { const n = S.node(map, id); n.x = Math.round(n.x); n.y = Math.round(n.y); }
           if (g.before && R.learn) {
-            try { R.learn.observe(map, g.before, Object.fromEntries(map.nodes.map((n) => [n.id, { x: n.x, y: n.y }])), g.moving, sizeFn, viewportSize()); } catch (err) { /* l'apprentissage ne bloque jamais l'édition */ }
+            try { R.learn.observe(R.layout.treeView(map), g.before, Object.fromEntries(map.nodes.map((n) => [n.id, { x: n.x, y: n.y }])), g.moving, sizeFn, viewportSize()); } catch (err) { /* l'apprentissage ne bloque jamais l'édition */ }
           }
           S.touchMap(map, 'edit');
           updateHistoryBtns();
@@ -3663,7 +3690,7 @@
           h('ul.help-list',
             h('li', h('b', 'Sélectionne'), ' un nœud pour écrire sa note.'),
             h('li', h('kbd', 'Tab'), ' ou ', h('b', '+'), ' pour décomposer, ', h('kbd', 'Entrée'), ' pour un frère.'),
-            h('li', h('b', 'Glisse la poignée +'), ' vers un autre nœud pour les relier.'),
+            h('li', h('b', 'Glisse la poignée +'), ' vers un autre nœud pour les relier : un renvoi en pointillé (touche le lien pour en faire un lien hiérarchique).'),
             h('li', h('b', 'Double-clic'), ' dans le vide : nouveau nœud libre.'),
             h('li', h('kbd', 'H'), ' : mode masqué pour te tester.'))));
     }
@@ -3826,7 +3853,8 @@
         locked ? null : h('label.decomp-add', { class: kids.length ? 'joined' : null }, R.icon('plus', 20), addIn));
 
       // liens
-      const links = map.edges.filter((e) => e.kind === 'link' && (e.from === n.id || e.to === n.id));
+      // renvois transversaux : ceux qui portent la hiérarchie dérivée sont déjà l'ascendance et la décomposition
+      const links = map.edges.filter((e) => e.kind === 'link' && (e.from === n.id || e.to === n.id) && !S.isHierEdge(map, e));
       const linksSec = links.length ? h('section.pane-sec',
         h('h3.pane-sec-title', 'Renvois'),
         h('ul.link-list', links.map((e) => {
@@ -4236,7 +4264,7 @@
         S.save();
         if (!map.readOnly) setTimeout(() => {
           if (st.destroyed) return;
-          ui.snack('Carte rangée avec le nouveau moteur de disposition', { duration: 7000, action: 'Annuler', onAction: () => {
+          ui.snack(prev.why === 'links' ? 'Carte passée en disposition Libre, liens en renvois' : 'Carte rangée avec le nouveau moteur de disposition', { duration: 7000, action: 'Annuler', onAction: () => {
             if (st.destroyed) return;
             st.undo.push(snapshot()); st.redo = []; st.coalesce = null;
             for (const n of map.nodes) if (prev.pos[n.id]) { n.x = prev.pos[n.id][0]; n.y = prev.pos[n.id][1]; }

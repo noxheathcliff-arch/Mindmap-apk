@@ -1380,6 +1380,7 @@
     return false;
   }
   function separate(map, pos, size, mode, pad = SAFE) {
+    map = treeView(map);
     const padOf = typeof pad === 'function' ? pad : () => pad;
     const S = R.store;
     const ids = map.nodes.map((n) => n.id).filter((id) => pos[id]);
@@ -1554,6 +1555,7 @@
   }
 
   function evaluate(map, pos, size, mode, vp = {}, quick = false) {
+    map = treeView(map);
     const S = R.store;
     const rects = [];
     const at = new Map();
@@ -1640,7 +1642,23 @@
    * Range la carte. opts.mode : 'auto' (défaut) | 'tree' | 'right' | 'balanced' | 'down' | 'organic'.
    * Renvoie { pos: {id: {x, y}}, mode, score, tried: [...] } sans muter la carte.
    */
+  /** Carte « tout en renvois » vue comme un arbre : les liens qui portent la hiérarchie dérivée
+      (R.store.hierarchy) comptent comme hiérarchiques, les autres comme renvois. Copie légère (mêmes
+      nœuds, liens copiés) : la carte elle-même n'est pas modifiée. Carte à hiérarchie explicite : telle quelle. */
+  function treeView(map) {
+    const S = R.store;
+    if (!S || !S.hierarchy || map._treeView) return map;
+    const H = S.hierarchy(map);
+    if (!H.derived) return map;
+    const par = new Set(H.parent.values());
+    if (!par.size) return map;
+    const view = { ...map, _treeView: true, edges: map.edges.map((e) => (par.has(e) ? (e.kind === 'tree' ? e : { ...e, kind: 'tree' }) : e.kind === 'tree' ? { ...e, kind: 'link' } : e)) };
+    delete view.linkVer;
+    return view;
+  }
+
   function arrange(map, size = (n) => estimate(n, map), opts = {}) {
+    map = treeView(map);
     const T = buildTree(map);
     if (!T.roots.length) return { pos: {}, mode: 'right', score: null, tried: [] };
     // la carte du plan est toujours une pyramide : sommaire lisible d'un coup d'œil
@@ -1839,15 +1857,32 @@
     return { x: last.x, y: last.y + size(last).h + GAP_Y };
   }
 
+  /** Place libre pour un nouveau nœud de w × h près de `at` : `at` si rien ne la gêne, sinon la plus
+      proche en descendant (et en montant, sauf `down`) par demi-hauteurs, puis une colonne plus loin du
+      côté `side` (1 droite, -1 gauche). Aucun autre nœud ne bouge (pas de rangement à l'ajout). */
+  function freeSlot(map, at, w, h, size = (n) => estimate(n, map), { side = 1, down = false, pad = 16 } = {}) {
+    const rects = map.nodes.map((n) => { const s = size(n); return [n.x - pad, n.y - pad, n.x + s.w + pad, n.y + s.h + pad]; });
+    const free = (x, y) => !rects.some((r) => x < r[2] && x + w > r[0] && y < r[3] && y + h > r[1]);
+    const step = Math.max(20, Math.round(h / 2));
+    for (let col = 0; col < 8; col++) {
+      const x = at.x + side * col * (w + P.depthGap / 2);
+      for (let k = 0; k <= 30; k++) {
+        if (free(x, at.y + k * step)) return { x, y: at.y + k * step };
+        if (!down && k && free(x, at.y - k * step)) return { x, y: at.y - k * step };
+      }
+    }
+    return { x: at.x, y: at.y };
+  }
+
   /* Version du moteur de rangement : À INCRÉMENTER à chaque changement de disposition ou de
      rangement (layout.js, tailles, libellés…). Au chargement, toute carte rangée par une version
      antérieure est rangée à nouveau (store.load → relayout), avec « Annuler » à l'ouverture. */
-  const ENGINE = 2;
+  const ENGINE = 3; // 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
 
   R.layout = {
     ENGINE, P, SEARCH, role, GAP_X, GAP_Y, GAP_ROOT,
     estimate, labelSize,
-    arrange, tidy, evaluate, childSlot, flow, separate, SAFE, _labelClashes: labelClashes,
+    arrange, tidy, evaluate, childSlot, freeSlot, treeView, flow, separate, SAFE, _labelClashes: labelClashes,
     treeSides, treeCurve, sequencePrev, LABEL_W, calm, orthoOf, manualCurve, viaPoint, toVia, viaInsertAt, throughCurve, anchorPoint, nearestAnchor, hug, radiusOf, busySides, sidePoint, cubic, elbow, busDown, route, placeLabel, sample,
   };
 })(window.R);

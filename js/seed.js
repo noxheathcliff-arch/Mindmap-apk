@@ -128,7 +128,8 @@
       ],
     });
 
-    S.data.maps.push(validite, resp);
+    // liens = renvois par défaut : la hiérarchie de l'exemple reste lisible (hiérarchie dérivée, wasTree)
+    S.data.maps.push(S.toLinks(validite), S.toLinks(resp));
     S.changed();
     return { course, map: validite };
   };

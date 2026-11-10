@@ -29,7 +29,8 @@
     const out = [];
     const seen = new Map();
     for (const e of map.edges) {
-      if (e.from !== id || e.kind !== kind) continue;
+      // nature effective : un renvoi qui porte la hiérarchie dérivée (S.hierarchy) compte comme hiérarchique
+      if (e.from !== id || (S.isHierEdge(map, e) ? 'tree' : 'link') !== kind) continue;
       if (kind === 'tree' && !(e.group && e.label)) continue;
       const to = S.node(map, e.to);
       if (!to) continue;

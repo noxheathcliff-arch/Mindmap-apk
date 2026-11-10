@@ -249,6 +249,8 @@
   }
   /** Libellé de lien : 80 caractères (double de l'ancienne limite) */
   const LABEL_MAX = 80;
+  /** Version de la migration « liens = renvois par défaut » (map.linkVer) */
+  const LINK_VER = 1;
   /** Dispositions de carte : arbre vers la droite, centrée (branches des deux côtés), pyramide */
   const LAYOUTS = ['right', 'balanced', 'down', 'organic', 'tree'];
   /** Dossiers du plan d'un cours : le niveau (pour l'affichage) ; le numéro exact est dans `label` */
@@ -325,6 +327,9 @@
 
   const listeners = new Set();
   const branchCache = new WeakMap();
+  /** Hiérarchie (réelle ou dérivée) d'une carte, recalculée seulement quand ses liens changent */
+  const hierCache = new WeakMap();
+  const edgeCode = (e) => (e.kind === 'tree' ? 1 : e.wasTree ? 2 : 3);
 
   function blank() {
     return {
@@ -474,6 +479,9 @@
       }).map((e) => ({
           id: String(e.id || U.uid('e')), from: String(e.from), to: String(e.to), kind: e.kind === 'link' ? 'link' : 'tree', label: String(e.label || '').slice(0, LABEL_MAX),
           ...(e.group ? { group: String(e.group) } : {}),
+          // renvoi qui était un lien hiérarchique avant la migration « tout en renvois » (linkVer) :
+          // il porte en priorité la hiérarchie dérivée (S.hierarchy) ; e.kind = 'tree' le rétablit
+          ...(e.wasTree && e.kind === 'link' ? { wasTree: true } : {}),
           // jonction : branches qui convergent vers le même résultat (ET / OU)
           ...(e.join ? { join: String(e.join), ...(e.op === 'et' || e.op === 'ou' ? { op: e.op } : {}), ...(cleanJxy(e.jxy) ? { jxy: cleanJxy(e.jxy) } : {}) } : {}),
           // apparence et tracé libres (couleur, trait, forme, flèche, ancres, courbure)
@@ -523,7 +531,9 @@
         // keepPos : positions faites à la main à garder (atelier) ; relaid : positions d'avant un rangement automatique
         ...(Number.isFinite(+m.layoutVer) && m.layoutVer !== null ? { layoutVer: +m.layoutVer } : {}),
         ...(m.keepPos ? { keepPos: true } : {}),
-        ...(m.relaid && m.relaid.pos && typeof m.relaid.pos === 'object' ? { relaid: { layout: LAYOUTS.includes(m.relaid.layout) ? m.relaid.layout : null, layoutPick: m.relaid.layoutPick || null, viewport: m.relaid.viewport || null, pos: m.relaid.pos } } : {}),
+        // version de la migration « liens = renvois » (1 : liens hiérarchiques devenus renvois, wasTree)
+        ...(Number.isFinite(+m.linkVer) && +m.linkVer > 0 ? { linkVer: +m.linkVer } : {}),
+        ...(m.relaid && m.relaid.pos && typeof m.relaid.pos === 'object' ? { relaid: { layout: LAYOUTS.includes(m.relaid.layout) ? m.relaid.layout : null, layoutPick: m.relaid.layoutPick || null, viewport: m.relaid.viewport || null, pos: m.relaid.pos, ...(m.relaid.why === 'links' ? { why: 'links' } : {}) } } : {}),
         // rangement : journal des corrections appliquées et corrections refusées (elles ne reviennent pas)
         ...(Array.isArray(m.organizeLog) && m.organizeLog.length ? { organizeLog: m.organizeLog.filter((x) => x && x.key && x.title).slice(-60).map((x) => ({
           at: +x.at || 0, key: String(x.key), kind: String(x.kind || ''), title: String(x.title), detail: String(x.detail || '').slice(0, 240),
@@ -630,8 +640,7 @@
     /** Rang de chaque nœud de structure parmi ses frères du même type (toujours numéroté, même seul) */
     structIndex(map) {
       const out = new Map();
-      const parents = new Set();
-      for (const e of map.edges) if (e.kind === 'tree') parents.add(e.from);
+      const parents = this.hierarchy(map).kids.keys();
       const lists = [this.roots(map), ...[...parents].map((id) => this.childrenOf(map, id))];
       for (const sibs of lists) {
         const k = new Map();
@@ -691,6 +700,8 @@
         // plan rangé autrement qu'en pyramide (anciennes versions) : rangé à nouveau
         for (const m of this.data.maps) if (m.role === 'plan' && m.layout !== 'down' && m.nodes.length) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
         for (const m of this.data.maps) { try { laid = this.prelayout(m) || laid; } catch (e) { /* rangement impossible : l'éditeur s'en chargera */ } }
+        // liens → renvois, disposition libre (une fois) — avant la remise à jour du moteur
+        try { laid = this.migrateLinks() || laid; } catch (e) { /* carte illisible : laissée telle quelle */ }
         laid = this.relayoutOutdated() || laid;
         if (laid) setTimeout(() => this.save(), 0);
         // migration (ou rattrapage) : la base principale reçoit tout de suite la bonne copie
@@ -920,7 +931,7 @@
       const root = this.newNode({ type: TYPES[rootType] ? rootType : 'notion', title: t, x: 0, y: 0 });
       const fid = folderId && this.folder(folderId) ? folderId : null;
       const m = { id: U.uid('m'), courseId, title: t, createdAt: Date.now(), updatedAt: Date.now(), viewport: null, nodes: [root], edges: [],
-        folderId: fid, order: this.nextOrder(courseId, fid), ...(R.layout ? { layoutVer: R.layout.ENGINE } : {}) };
+        folderId: fid, order: this.nextOrder(courseId, fid), linkVer: LINK_VER, ...(R.layout ? { layoutVer: R.layout.ENGINE } : {}) };
       this.data.maps.push(m);
       const c = this.course(courseId);
       if (c) c.updatedAt = Date.now();
@@ -988,20 +999,69 @@
       };
     },
     node(map, id) { return map.nodes.find((n) => n.id === id); },
-    parentEdge(map, id) { return map.edges.find((e) => e.kind === 'tree' && e.to === id); },
+    /**
+     * Hiérarchie de la carte : { derived, parent: Map(id → lien parent), kids: Map(id → [ids]) }.
+     * Carte « tout en renvois » (linkVer, ou aucun lien hiérarchique) : hiérarchie DÉRIVÉE, une forêt
+     * couvrante tirée des liens — liens hiérarchiques d'abord, puis renvois wasTree (l'ancien arbre,
+     * retrouvé à l'identique), puis les autres renvois, dans l'ordre des liens ; sens from → to ; le
+     * premier lien entrant donne le parent ; un lien qui fermerait une boucle est ignoré ; le premier
+     * nœud reste racine si possible. Ailleurs (ancienne carte, atelier, tests) : les seuls liens 'tree'.
+     * Sert au rangement, au plan, à la révision, au repli, à l'ordre des frères, au cadrage.
+     */
+    hierarchy(map) {
+      const edges = map.edges;
+      const first = map.nodes.length ? map.nodes[0].id : null;
+      const c = hierCache.get(map);
+      fresh: if (c && c.edges === edges && c.n === edges.length && c.first === first && c.lv === map.linkVer) {
+        const s = c.snap;
+        for (let i = 0, j = 0; i < edges.length; i++, j += 4) {
+          const e = edges[i];
+          if (s[j] !== e || s[j + 1] !== e.from || s[j + 2] !== e.to || s[j + 3] !== edgeCode(e)) break fresh;
+        }
+        return c.H;
+      }
+      const derived = !!map.linkVer || !edges.some((e) => e.kind === 'tree');
+      const parent = new Map(), kids = new Map();
+      const add = (e) => {
+        if (parent.has(e.to) || e.from === e.to) return false;
+        for (let j = e.from, guard = 0; j != null && guard <= edges.length; guard++) { if (j === e.to) return false; const pe = parent.get(j); j = pe ? pe.from : null; }
+        parent.set(e.to, e);
+        if (!kids.has(e.from)) kids.set(e.from, []);
+        kids.get(e.from).push(e.to);
+        return true;
+      };
+      for (const e of edges) if (e.kind === 'tree') add(e);
+      if (derived) {
+        for (const e of edges) if (e.kind !== 'tree' && e.wasTree) add(e);
+        // racine préférée : le premier nœud que l'ancien arbre ne rattache pas
+        const keep = map.nodes.find((n) => !parent.has(n.id));
+        for (const e of edges) if (e.kind !== 'tree' && !e.wasTree && !(keep && e.to === keep.id)) add(e);
+      }
+      const H = { derived, parent, kids };
+      const snap = [];
+      for (const e of edges) snap.push(e, e.from, e.to, edgeCode(e));
+      hierCache.set(map, { edges, n: edges.length, first, lv: map.linkVer, snap, H });
+      return H;
+    },
+    /** Le lien porte-t-il la hiérarchie (réelle ou dérivée) ? Sinon c'est un renvoi transversal. */
+    isHierEdge(map, e) { return !!e && this.hierarchy(map).parent.get(e.to) === e; },
+    parentEdge(map, id) { return this.hierarchy(map).parent.get(id); },
+    /** Lien hiérarchique EXPLICITE (kind 'tree') qui arrive au nœud — pour transformer un renvoi en hiérarchie */
+    treeParentEdge(map, id) { return map.edges.find((e) => e.kind === 'tree' && e.to === id); },
     /** Notion au centre de la carte : racine (sans parent) qui a des enfants — elle prend le niveau typographique « centre » */
-    isCentre(map, id) { return !this.parentEdge(map, id) && map.edges.some((e) => e.kind === 'tree' && e.from === id); },
+    isCentre(map, id) { const H = this.hierarchy(map); return !H.parent.has(id) && !!(H.kids.get(id) || []).length; },
     parentOf(map, id) { const e = this.parentEdge(map, id); return e ? this.node(map, e.from) : null; },
     /** Enfants dans l'ordre de lecture, qui dépend de la disposition :
         droite → haut en bas ; pyramide → gauche à droite ; vers le bas (plan en retrait) → haut en bas ; centrée → sens horaire autour de la
         racine (côté droit de haut en bas, puis côté gauche de bas en haut), haut en bas ensuite. */
     childrenOf(map, id) {
-      const ids = new Set(map.edges.filter((e) => e.kind === 'tree' && e.from === id).map((e) => e.to));
-      const list = map.nodes.filter((n) => ids.has(n.id));
+      const H = this.hierarchy(map);
+      const ids = new Set(H.kids.get(id) || []);
+      const list = ids.size ? map.nodes.filter((n) => ids.has(n.id)) : [];
       if (map.layout === 'down') return list.sort((a, b) => a.x - b.x || a.y - b.y);
       if (map.layout === 'balanced' || map.layout === 'organic') {
         const p = this.node(map, id);
-        if (p && !this.parentEdge(map, id)) {
+        if (p && !H.parent.has(id)) {
           const right = list.filter((n) => n.x >= p.x).sort((a, b) => a.y - b.y || a.x - b.x);
           const left = list.filter((n) => n.x < p.x).sort((a, b) => b.y - a.y || a.x - b.x);
           return right.concat(left);
@@ -1010,21 +1070,26 @@
       return list.sort((a, b) => a.y - b.y || a.x - b.x);
     },
     roots(map) {
-      const has = new Set(map.edges.filter((e) => e.kind === 'tree').map((e) => e.to));
-      const list = map.nodes.filter((n) => !has.has(n.id));
+      const H = this.hierarchy(map);
+      const list = map.nodes.filter((n) => !H.parent.has(n.id));
       return map.layout === 'down' ? list.sort((a, b) => a.x - b.x || a.y - b.y) : list.sort((a, b) => a.y - b.y || a.x - b.x);
     },
-    descendants(map, id) {
+    /** Descendance dans la hiérarchie (réelle ou dérivée) ; `explicit` : seulement par liens 'tree' */
+    descendants(map, id, explicit = false) {
       const out = [];
       const stack = [id];
       const seen = new Set([id]);
+      if (explicit) {
+        while (stack.length) {
+          const cur = stack.pop();
+          for (const e of map.edges) if (e.kind === 'tree' && e.from === cur && !seen.has(e.to)) { seen.add(e.to); out.push(e.to); stack.push(e.to); }
+        }
+        return out;
+      }
+      const H = this.hierarchy(map);
       while (stack.length) {
         const cur = stack.pop();
-        for (const e of map.edges) {
-          if (e.kind === 'tree' && e.from === cur && !seen.has(e.to)) {
-            seen.add(e.to); out.push(e.to); stack.push(e.to);
-          }
-        }
+        for (const k of H.kids.get(cur) || []) if (!seen.has(k)) { seen.add(k); out.push(k); stack.push(k); }
       }
       return out;
     },
@@ -1038,8 +1103,9 @@
     /** Peut-on rattacher `to` comme enfant de `from` ? */
     canTree(map, from, to) {
       if (from === to) return false;
-      if (this.parentEdge(map, to)) return false;
-      return !this.descendants(map, to).includes(from);
+      // règle des liens 'tree' (un seul parent explicite, pas de boucle) : la hiérarchie dérivée s'y plie
+      if (this.treeParentEdge(map, to)) return false;
+      return !this.descendants(map, to, true).includes(from);
     },
     /** Numéro automatique des nœuds de structure : rang parmi les frères de même type
         (Leçon 1, Leçon 2… dans un chapitre). Pas de numéro quand le type est seul à ce niveau. */
@@ -1047,8 +1113,7 @@
       const out = new Map();
       if (!map.nodes.some((n) => isStruct(n.type))) return out;
       // rang dans l'ordre de lecture (childrenOf), qui suit la disposition de la carte
-      const parents = new Set();
-      for (const e of map.edges) if (e.kind === 'tree') parents.add(e.from);
+      const parents = this.hierarchy(map).kids.keys();
       const lists = [this.roots(map), ...[...parents].map((id) => this.childrenOf(map, id))];
       for (const sibs of lists) {
         const byType = new Map();
@@ -1071,7 +1136,7 @@
         if (m) return m.label || 'Carte';
       }
       // racine d'une carte du plan : le cours entier, ou le dossier qu'elle explique
-      if (map.role === 'plan' && !map.edges.some((e) => e.kind === 'tree' && e.to === n.id)) {
+      if (map.role === 'plan' && !this.parentEdge(map, n.id)) {
         const f = this.folder(map.folderId);
         return f ? f.label || FOLDER_LABELS[f.kind] : 'Cours';
       }
@@ -1528,6 +1593,8 @@
         for (const [k, v] of Object.entries(inc.settings.reviewLog || {})) log[k] = Math.max(log[k] || 0, v);
       }
       for (const m of this.data.maps) if (inc.maps.some((x) => x.id === m.id)) this.prelayout(m);
+      // cours importé (ou généré par le skill) : rangé avec ses liens hiérarchiques, puis tout en renvois
+      this.migrateLinks(this.data.maps.filter((m) => inc.maps.some((x) => x.id === m.id)));
       this.changed('import');
       return { snapshot, courses: inc.courses.map((c) => c.id), maps: inc.maps.length };
     },
@@ -1569,6 +1636,54 @@
           if (this.prelayout(m, true)) { if (!m.relaid) m.relaid = prev; m.viewport = null; any = true; }
           else delete m.needsLayout;
         } catch (e) { delete m.needsLayout; }
+      }
+      return any;
+    },
+    /**
+     * Liens hiérarchiques → renvois (pointillés). Positions intactes ; chaque lien converti garde
+     * wasTree : la hiérarchie dérivée (S.hierarchy) le reprend en priorité, le plan, la révision et
+     * le rangement retrouvent donc exactement l'ancien arbre. Retour en arrière, au besoin :
+     * for (const e of m.edges) if (e.wasTree) { e.kind = 'tree'; delete e.wasTree; } puis delete m.linkVer.
+     */
+    toLinks(m) {
+      for (const e of m.edges) if (e.kind === 'tree') { e.kind = 'link'; e.wasTree = true; }
+      m.linkVer = LINK_VER;
+      return m;
+    },
+    /**
+     * Migration « liens = renvois, disposition libre » (une fois par carte, linkVer) :
+     *  a. carte rangée autrement qu'en « Libre » : rangée en libre avec l'arbre encore en place, les
+     *     positions d'avant gardées (relaid) → « Annuler » à l'ouverture rend positions ET disposition ;
+     *  b. puis tous ses liens hiérarchiques deviennent des renvois (toLinks).
+     * À faire AVANT relayoutOutdated : une carte n'est rangée qu'une fois (a pose la version du moteur ;
+     * une carte libre à jour avec le moteur précédent est marquée à jour, sans bouger). Le moteur suivant
+     * range la carte avec la hiérarchie dérivée, identique à l'arbre d'origine.
+     * Cartes keepPos et cours « Atelier rangement » : jamais touchées (données d'entraînement du rangement).
+     * Carte du plan d'un dossier : toujours en pyramide (seule l'étape b s'applique).
+     */
+    migrateLinks(maps = this.data.maps) {
+      const atelier = new Set(this.data.courses.filter((c) => c.title === 'Atelier rangement').map((c) => c.id));
+      const E = R.layout && R.layout.ENGINE;
+      let any = false;
+      for (const m of maps) {
+        if ((m.linkVer || 0) >= LINK_VER || m.keepPos || atelier.has(m.courseId)) continue;
+        const organic = (!m.layoutPick || m.layoutPick === 'organic') && (!m.layout || m.layout === 'organic');
+        if (!organic && m.role !== 'plan') {
+          if (m.nodes.length >= 2 && R.layout) {
+            const pos = {};
+            for (const n of m.nodes) pos[n.id] = [n.x, n.y];
+            const prev = { layout: m.layout || null, layoutPick: m.layoutPick || null, viewport: m.viewport || null, pos, why: 'links' };
+            const fresh = !!m.needsLayout; // jamais ouverte : ses positions n'ont pas été vues
+            delete m.layoutPick;
+            m.needsLayout = true;
+            try {
+              if (this.prelayout(m, true)) { if (!m.relaid && !fresh) m.relaid = prev; m.viewport = null; any = true; }
+              else if (!fresh) delete m.needsLayout;
+            } catch (e) { if (!fresh) delete m.needsLayout; }
+          } else { delete m.layoutPick; m.layout = 'organic'; }
+        } else if (E && m.layoutVer === E - 1) m.layoutVer = E; // le changement de moteur ne la concerne pas
+        this.toLinks(m);
+        any = true;
       }
       return any;
     },

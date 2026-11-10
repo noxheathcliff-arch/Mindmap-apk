@@ -20,7 +20,8 @@ La spécification complète est dans `pioneer_book_to_course_compiler_v4.5.json`
 - **Racine qui n'est pas un chapitre** (introduction, avant-propos, conclusion générale, thème) : type `notion`, titre court sans « Chapitre », sans numéro ni sous-titre.
   - Pour l'introduction, le titre est exactement « Introduction ».
   - Pioneer affiche une notion racine en grand titre central.
-- **Disposition** : `layoutPick: "tree"` (« Vers le bas ») est conseillé pour les cartes de contenu. La racine est en haut, les grandes parties côte à côte de gauche à droite, et tout s'organise en atome : les enfants de chaque nœud l'entourent (sauf du côté de son propre lien). Une dernière partie légère — le `retenir` final — gravite au-dessus de la racine : garder le `retenir` en **dernier** enfant de la racine.
+- **Liens = renvois dans l'app** : dans Pioneer, tout lien est un **renvoi** (pointillé) par défaut. Continue d'émettre l'arbre en arêtes `tree` (et les vrais renvois en `link`) : à l'import, Pioneer range chaque carte de contenu avec cet arbre, puis convertit ses arêtes `tree` en renvois marqués `wasTree` ; la hiérarchie (plan, révision, « Ranger ») en est déduite à l'identique. Les règles ci-dessous (« la hiérarchie d'abord », budget de renvois) portent donc sur l'arbre que tu écris, pas sur le trait affiché.
+- **Disposition** : toute carte de contenu est rangée en « Libre (par défaut) » : ne pose pas de `layoutPick` (il serait ignoré ; seule la carte du plan reste en `"down"`). Garder le `retenir` en **dernier** enfant de la racine : l'ordre des enfants de la racine reste l'ordre de lecture des parties.
 
 ## Lecture directe (v4.1, prime sur le reste : `reader_first`)
 

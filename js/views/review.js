@@ -309,7 +309,8 @@
           const rows = jrows.concat(chain.length ? chain : kids.map((c) => ({ c, depth: 0 })));
           const rel = [];
           for (const e of map.edges) {
-            if (e.kind !== 'link' || (e.join && e.to === node.id)) continue;
+            // renvois transversaux seulement (ceux qui portent la hiérarchie dérivée sont la réponse elle-même)
+            if (e.kind !== 'link' || (e.join && e.to === node.id) || S.isHierEdge(map, e)) continue;
             const out = e.from === node.id, inn = e.to === node.id;
             if (!out && !inn) continue;
             const o = S.node(map, out ? e.to : e.from);
