@@ -238,7 +238,7 @@
     {
      "id": "n20",
      "type": "idee",
-     "title": "Au départ, un droit moralement neutre",
+     "title": "Un droit moralement neutre au départ",
      "note": "Au départ, le droit de la concurrence ne se préoccupe pas de la **loyauté** de la concurrence. ==Il assure le contrôle du pouvoir de monopole ou du pouvoir de marché.=="
     },
     {
@@ -296,7 +296,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "définition générale"
+     "label": "donnent d'abord la définition générale du"
     },
     {
      "id": "e2",
@@ -331,7 +331,7 @@
      "from": "n1",
      "to": "n7",
      "kind": "tree",
-     "label": "fondement"
+     "label": "partent du constat que"
     },
     {
      "id": "e7",
@@ -345,7 +345,7 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "et ses piliers"
+     "label": "ainsi que ses piliers :"
     },
     {
      "id": "e9",
@@ -366,7 +366,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "en fait"
+     "label": "y voit"
     },
     {
      "id": "e12",
@@ -424,7 +424,7 @@
      "from": "n1",
      "to": "n20",
      "kind": "tree",
-     "label": "nature"
+     "label": "en font"
     },
     {
      "id": "e20",
@@ -452,14 +452,14 @@
      "from": "n1",
      "to": "n24",
      "kind": "tree",
-     "label": "intérêts protégés"
+     "label": "lui donnent pour intérêts à protéger"
     },
     {
      "id": "e24",
      "from": "n24",
      "to": "n25",
      "kind": "tree",
-     "label": "d'abord"
+     "label": "au premier rang desquels la concurrence, car"
     },
     {
      "id": "e25",
@@ -859,7 +859,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "difficulté d'application"
+     "label": "se heurte à la difficulté d'"
     },
     {
      "id": "e2",
@@ -920,7 +920,7 @@
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "protège aussi"
+     "label": "montrent qu'il protège aussi"
     },
     {
      "id": "e10",
@@ -962,7 +962,7 @@
      "from": "n1",
      "to": "n16",
      "kind": "tree",
-     "label": "face au droit de la consommation"
+     "label": "le rapprochent du droit de la consommation :"
     },
     {
      "id": "e16",
@@ -999,7 +999,7 @@
      "from": "n1",
      "to": "n21",
      "kind": "tree",
-     "label": "caractères"
+     "label": "lui reconnaissent"
     },
     {
      "id": "e21",
@@ -1469,7 +1469,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "contexte"
+     "label": "s'inscrivent dans un contexte où,"
     },
     {
      "id": "e2",
@@ -1483,7 +1483,7 @@
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": "et poursuit"
+     "label": "d'où"
     },
     {
      "id": "e4",
@@ -1525,7 +1525,7 @@
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "en droit interne, d'abord"
+     "label": "se trouvent d'abord, en droit interne, dans la"
     },
     {
      "id": "e10",
@@ -1569,7 +1569,7 @@
      "from": "n1",
      "to": "n15",
      "kind": "tree",
-     "label": "principe de base"
+     "label": "posent pour principe de base, à l'"
     },
     {
      "id": "e16",
@@ -1590,7 +1590,7 @@
      "from": "n1",
      "to": "n18",
      "kind": "tree",
-     "label": "constat du législateur"
+     "label": "partent du constat du législateur que"
     },
     {
      "id": "e19",
@@ -1618,7 +1618,7 @@
      "from": "n1",
      "to": "n22",
      "kind": "tree",
-     "label": "au niveau communautaire"
+     "label": "comptent, au niveau communautaire, le"
     },
     {
      "id": "e23",
@@ -1667,7 +1667,7 @@
      "from": "n28",
      "to": "n29",
      "kind": "tree",
-     "label": "règlement",
+     "label": "se compose des règlements",
      "group": "g2"
     },
     {
@@ -1675,7 +1675,7 @@
      "from": "n28",
      "to": "n30",
      "kind": "tree",
-     "label": "règlement",
+     "label": "se compose des règlements",
      "group": "g2"
     },
     {
@@ -1683,7 +1683,7 @@
      "from": "n28",
      "to": "n31",
      "kind": "tree",
-     "label": "règlement",
+     "label": "se compose des règlements",
      "group": "g2"
     },
     {
@@ -1691,7 +1691,7 @@
      "from": "n28",
      "to": "n32",
      "kind": "tree",
-     "label": "directive",
+     "label": "se compose aussi des directives",
      "group": "g3"
     },
     {
@@ -1699,7 +1699,7 @@
      "from": "n28",
      "to": "n33",
      "kind": "tree",
-     "label": "directive",
+     "label": "se compose aussi des directives",
      "group": "g3"
     },
     {
@@ -1707,7 +1707,7 @@
      "from": "n28",
      "to": "n34",
      "kind": "tree",
-     "label": "entré en vigueur"
+     "label": "est entré en vigueur le"
     },
     {
      "id": "e35",
@@ -2099,7 +2099,7 @@
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "c'est"
+     "label": "signifie"
     },
     {
      "id": "e8",
@@ -2134,7 +2134,7 @@
      "from": "n12",
      "to": "n13",
      "kind": "tree",
-     "label": "au premier sens"
+     "label": "est, au premier sens, le"
     },
     {
      "id": "e13",
@@ -2148,7 +2148,7 @@
      "from": "n12",
      "to": "n15",
      "kind": "tree",
-     "label": "au sens strict"
+     "label": "est, au sens strict, le"
     },
     {
      "id": "e15",
@@ -2318,7 +2318,7 @@
     {
      "id": "n1",
      "type": "notion",
-     "title": "Introduction",
+     "title": "La concurrence déloyale",
      "note": "Le principe est la liberté de se concurrencer, mais ==la conquête de la clientèle doit se faire par des procédés loyaux.== La concurrence déloyale connaît un régime général, la responsabilité civile, et un régime spécial, prévu par certains textes."
     },
     {
@@ -2336,7 +2336,7 @@
     {
      "id": "n4",
      "type": "notion",
-     "title": "La concurrence déloyale, concurrence interdite ou illégale",
+     "title": "Une notion composite",
      "note": "La notion de concurrence déloyale est **composite**. ==Elle comprend la concurrence interdite et la concurrence illégale.=="
     },
     {
@@ -2378,7 +2378,7 @@
     {
      "id": "n11",
      "type": "idee",
-     "title": "La concurrence déloyale est aussi une infraction pénale",
+     "title": "Une infraction pénale",
      "note": "En droit ivoirien, comme dans la plupart des pays d'expression française, le législateur a fait de la concurrence déloyale une **infraction pénale**, dont le Code pénal détermine les éléments constitutifs et la répression. ==En outre, la loi relative à la concurrence sanctionne les pratiques de concurrence déloyale.== Voir la carte « Bangui, Code pénal et action en concurrence déloyale »."
     },
     {
@@ -2400,21 +2400,21 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "principe"
+     "label": "part du principe que"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "limité par les tribunaux :"
+     "label": "mais, selon les tribunaux,"
     },
     {
      "id": "e3",
      "from": "n1",
      "to": "n4",
      "kind": "tree",
-     "label": "notion composite"
+     "label": "se présente comme"
     },
     {
      "id": "e4",
@@ -2437,14 +2437,14 @@
      "from": "n6",
      "to": "n7",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "illustrée par"
     },
     {
      "id": "e7",
      "from": "n1",
      "to": "n8",
      "kind": "tree",
-     "label": "en droit français"
+     "label": "relève, en droit français, d'"
     },
     {
      "id": "e8",
@@ -2465,14 +2465,14 @@
      "from": "n1",
      "to": "n11",
      "kind": "tree",
-     "label": "en droit ivoirien"
+     "label": "constitue aussi, en droit ivoirien,"
     },
     {
      "id": "e11",
      "from": "n1",
      "to": "n12",
      "kind": "tree",
-     "label": "il en découle"
+     "label": "relève donc de"
     },
     {
      "id": "e12",
@@ -2610,7 +2610,7 @@
     {
      "id": "n8",
      "type": "definition",
-     "title": "Procédé de confusion",
+     "title": "Un procédé qui fait croire aux clients qu'ils traitent avec le concurrent",
      "note": "> Un procédé qui consiste à créer la confusion avec le concurrent de telle sorte que les clients pensent se fournir chez celui-ci."
     },
     {
@@ -2775,14 +2775,14 @@
      "from": "n1",
      "to": "n7",
      "kind": "tree",
-     "label": "premier acte"
+     "label": "commencent par un premier acte :"
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "défini comme"
+     "label": "naît d'un"
     },
     {
      "id": "e8",
@@ -2840,7 +2840,7 @@
      "from": "n1",
      "to": "n16",
      "kind": "tree",
-     "label": "deuxième acte"
+     "label": "se poursuivent par un deuxième acte :"
     },
     {
      "id": "e16",
@@ -2861,7 +2861,7 @@
      "from": "n18",
      "to": "n19",
      "kind": "tree",
-     "label": "frontière tracée par"
+     "label": "dont la frontière est tracée par"
     },
     {
      "id": "e19",
@@ -3310,7 +3310,7 @@
     {
      "id": "n28",
      "type": "idee",
-     "title": "Aucune réglementation : seules la vente à perte et les prix minima sont interdits",
+     "title": "Réglementation propre : seules la vente à perte et les prix minima sont interdits",
      "note": "Il n'y a pas de réglementation de la désorganisation du marché en droit ivoirien. ==On note seulement l'interdiction de certains procédés anticoncurrentiels==, tels que la vente à perte ou l'imposition de prix minima de revente d'un produit. Ces procédés sont étudiés au Chapitre 2, Section 2."
     },
     {
@@ -3322,7 +3322,7 @@
     {
      "id": "n30",
      "type": "definition",
-     "title": "Parasitisme",
+     "title": "Tirer injustement profit de la réussite d'une autre entreprise",
      "note": "> Le fait pour une entreprise de tirer profit, de façon injuste, de la réussite d'une autre entreprise."
     },
     {
@@ -3368,14 +3368,14 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "troisième acte"
+     "label": "comptent pour troisième acte"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "atteinte à la production"
+     "label": "vise la production :"
     },
     {
      "id": "e3",
@@ -3396,21 +3396,21 @@
      "from": "n5",
      "to": "n6",
      "kind": "tree",
-     "label": "défini, selon le Doyen Roubier, comme"
+     "label": "vise le secret de fabrique, défini par"
     },
     {
      "id": "e6",
      "from": "n6",
      "to": "n7",
      "kind": "tree",
-     "label": "caractère industriel :"
+     "label": "exige un caractère industriel :"
     },
     {
      "id": "e7",
      "from": "n6",
      "to": "n8",
      "kind": "tree",
-     "label": "caractère secret :"
+     "label": "exige un caractère secret :"
     },
     {
      "id": "e8",
@@ -3438,7 +3438,7 @@
      "from": "n2",
      "to": "n12",
      "kind": "tree",
-     "label": "atteinte à la commercialisation"
+     "label": "vise la commercialisation :"
     },
     {
      "id": "e12",
@@ -3494,7 +3494,7 @@
      "from": "n2",
      "to": "n20",
      "kind": "tree",
-     "label": "atteinte au personnel"
+     "label": "passe par le personnel :"
     },
     {
      "id": "e20",
@@ -3515,7 +3515,7 @@
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": "quatrième acte"
+     "label": "comptent pour quatrième acte"
     },
     {
      "id": "e23",
@@ -3550,21 +3550,21 @@
      "from": "n23",
      "to": "n28",
      "kind": "tree",
-     "label": "en droit ivoirien"
+     "label": "reste, en droit ivoirien, sans"
     },
     {
      "id": "e28",
      "from": "n1",
      "to": "n29",
      "kind": "tree",
-     "label": "cinquième acte"
+     "label": "comptent enfin pour cinquième acte"
     },
     {
      "id": "e29",
      "from": "n29",
      "to": "n30",
      "kind": "tree",
-     "label": "se définit comme"
+     "label": "consiste à"
     },
     {
      "id": "e30",
@@ -3859,7 +3859,7 @@
     {
      "id": "n2",
      "type": "section",
-     "title": "Le fondement de l'action en concurrence déloyale et parasitaire",
+     "title": "Un fondement discuté",
      "note": "Intertitre A *(intitulé abrégé : « Le fondement de l'action en concurrence déloyale et de l'action en concurrence parasitaire »)*. ==La doctrine a voulu rendre l'action autonome ; la jurisprudence la rattache à la responsabilité civile.=="
     },
     {
@@ -3895,13 +3895,13 @@
     {
      "id": "n8",
      "type": "section",
-     "title": "L'exercice de l'action en concurrence déloyale",
+     "title": "Un exercice soumis à conditions et assorti de sanctions",
      "note": "Intertitre B. ==L'exercice de l'action nécessite la réunion de certaines conditions et aboutit à des sanctions.=="
     },
     {
      "id": "n9",
      "type": "soussection",
-     "title": "Les conditions de l'action en concurrence déloyale",
+     "title": "Trois conditions",
      "note": "La jurisprudence requiert les trois conditions de la responsabilité du fait personnel. Leur réunion est nécessaire à l'exercice de l'action."
     },
     {
@@ -3967,7 +3967,7 @@
     {
      "id": "n20",
      "type": "soussection",
-     "title": "Les sanctions de la concurrence déloyale",
+     "title": "Des sanctions civiles et pénales",
      "note": "Il existe deux types de sanctions : les sanctions civiles et les sanctions pénales. ==Les premières découlent de l'action, les secondes du Code pénal.=="
     },
     {
@@ -4019,14 +4019,14 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "fondement"
+     "label": "repose sur"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "action autonome selon",
+     "label": "que la doctrine rend autonome avec",
      "group": "g1"
     },
     {
@@ -4034,7 +4034,7 @@
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": "action autonome selon",
+     "label": "que la doctrine rend autonome avec",
      "group": "g1"
     },
     {
@@ -4042,7 +4042,7 @@
      "from": "n2",
      "to": "n5",
      "kind": "tree",
-     "label": "fondée en jurisprudence sur"
+     "label": "que la jurisprudence situe dans l'"
     },
     {
      "id": "e5",
@@ -4063,21 +4063,21 @@
      "from": "n1",
      "to": "n8",
      "kind": "tree",
-     "label": "mise en œuvre"
+     "label": "connaît"
     },
     {
      "id": "e8",
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "conditions"
+     "label": "dépend de"
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "exige",
+     "label": "tiennent à",
      "group": "g3"
     },
     {
@@ -4085,7 +4085,7 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "appréciée"
+     "label": "est appréciée"
     },
     {
      "id": "e11",
@@ -4099,7 +4099,7 @@
      "from": "n9",
      "to": "n13",
      "kind": "tree",
-     "label": "exige",
+     "label": "tiennent à",
      "group": "g3"
     },
     {
@@ -4107,7 +4107,7 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "difficile à évaluer, on compare"
+     "label": "s'évalue difficilement en comparant"
     },
     {
      "id": "e14",
@@ -4121,7 +4121,7 @@
      "from": "n9",
      "to": "n16",
      "kind": "tree",
-     "label": "exige",
+     "label": "tiennent à",
      "group": "g3"
     },
     {
@@ -4152,14 +4152,14 @@
      "from": "n8",
      "to": "n20",
      "kind": "tree",
-     "label": "sanctions"
+     "label": "expose l'auteur à"
     },
     {
      "id": "e20",
      "from": "n20",
      "to": "n21",
      "kind": "tree",
-     "label": "sur le plan civil"
+     "label": "se composent, sur le plan civil, de"
     },
     {
      "id": "e21",
@@ -4187,14 +4187,14 @@
      "from": "n20",
      "to": "n25",
      "kind": "tree",
-     "label": "sur le plan pénal"
+     "label": "et, sur le plan pénal, des"
     },
     {
      "id": "e25",
      "from": "n25",
      "to": "n26",
      "kind": "tree",
-     "label": "punis de"
+     "label": "punit de"
     },
     {
      "id": "e26",
@@ -4478,7 +4478,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "mission confiée à"
+     "label": "est confiée à"
     },
     {
      "id": "e2",
@@ -4499,7 +4499,7 @@
      "from": "n1",
      "to": "n5",
      "kind": "tree",
-     "label": "cadre commun"
+     "label": "s'organise dans un cadre commun :"
     },
     {
      "id": "e5",
@@ -4548,7 +4548,7 @@
      "from": "n1",
      "to": "n12",
      "kind": "tree",
-     "label": "droits d'auteur en droit interne"
+     "label": "relève, pour les droits d'auteur en droit interne, de la"
     },
     {
      "id": "e12",
@@ -4798,7 +4798,7 @@
     {
      "id": "n23",
      "type": "soussection",
-     "title": "Les conditions",
+     "title": "Des conditions",
      "note": "Intertitre A. L'action en concurrence déloyale obéit aux mêmes conditions que la plupart des actions en justice. S'y ajoutent les conditions de la responsabilité."
     },
     {
@@ -4810,7 +4810,7 @@
     {
      "id": "n25",
      "type": "soussection",
-     "title": "Les sanctions",
+     "title": "Des sanctions",
      "note": "Intertitre B. Une autorité spécialisée s'ajoute aux juridictions. ==Les amendes sont prononcées sans préjudice de toute autre juridiction de droit commun.=="
     },
     {
@@ -4844,28 +4844,28 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "les textes"
+     "label": "définissent d'abord"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "premier texte"
+     "label": "se lit d'abord dans"
     },
     {
      "id": "e3",
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "pose le principe"
+     "label": "pose en principe, à l'"
     },
     {
      "id": "e4",
      "from": "n3",
      "to": "n5",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "illustre ce principe par l'"
     },
     {
      "id": "e5",
@@ -4904,7 +4904,7 @@
      "from": "n2",
      "to": "n10",
      "kind": "tree",
-     "label": "second texte"
+     "label": "se lit ensuite dans"
     },
     {
      "id": "e10",
@@ -4939,7 +4939,7 @@
      "from": "n10",
      "to": "n15",
      "kind": "tree",
-     "label": "aggravé si"
+     "label": "prévoient"
     },
     {
      "id": "e15",
@@ -4962,63 +4962,63 @@
      "from": "n2",
      "to": "n18",
      "kind": "tree",
-     "label": "face à une liste incomplète"
+     "label": "laisse, faute de liste complète, place à"
     },
     {
      "id": "e18",
      "from": "n18",
      "to": "n19",
      "kind": "tree",
-     "label": "sur le plan des actes"
+     "label": "retient, sur le plan des actes,"
     },
     {
      "id": "e19",
      "from": "n18",
      "to": "n20",
      "kind": "tree",
-     "label": "sur le plan des conditions"
+     "label": "retient, sur le plan des conditions,"
     },
     {
      "id": "e20",
      "from": "n2",
      "to": "n21",
      "kind": "tree",
-     "label": "par ailleurs"
+     "label": "est aussi visée par l'"
     },
     {
      "id": "e21",
      "from": "n1",
      "to": "n22",
      "kind": "tree",
-     "label": "mise en œuvre"
+     "label": "organisent la mise en œuvre de"
     },
     {
      "id": "e22",
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "recevabilité"
+     "label": "n'est recevable qu'à"
     },
     {
      "id": "e23",
      "from": "n23",
      "to": "n24",
      "kind": "tree",
-     "label": "exige"
+     "label": "qui exigent"
     },
     {
      "id": "e24",
      "from": "n22",
      "to": "n25",
      "kind": "tree",
-     "label": "répression"
+     "label": "est réprimée par"
     },
     {
      "id": "e25",
      "from": "n25",
      "to": "n26",
      "kind": "tree",
-     "label": "poursuivie par"
+     "label": "relevant de"
     },
     {
      "id": "e26",
@@ -5032,7 +5032,7 @@
      "from": "n25",
      "to": "n28",
      "kind": "tree",
-     "label": "passibles de"
+     "label": "allant de"
     },
     {
      "id": "e28",
@@ -5223,7 +5223,7 @@
     {
      "id": "n1",
      "type": "notion",
-     "title": "Étude de cas",
+     "title": "Études de cas de concurrence déloyale",
      "note": "Cinq cas et un exercice de recherche clôturent le Chapitre 1. ==Le cours ne fournit aucun corrigé.== Les pistes rattachent chaque cas aux notions du cours ; elles ne sont pas la solution du cours *(complément : application du cours)*."
     },
     {
@@ -5336,7 +5336,7 @@
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "piste",
+     "label": "peut se plaider comme",
      "group": "g1"
     },
     {
@@ -5344,7 +5344,7 @@
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": "piste",
+     "label": "peut se plaider comme",
      "group": "g1"
     },
     {
@@ -5359,7 +5359,7 @@
      "from": "n5",
      "to": "n6",
      "kind": "tree",
-     "label": "piste"
+     "label": "peut se plaider comme"
     },
     {
      "id": "e6",
@@ -5380,7 +5380,7 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "piste",
+     "label": "peut se fonder sur",
      "group": "g2"
     },
     {
@@ -5388,7 +5388,7 @@
      "from": "n8",
      "to": "n10",
      "kind": "tree",
-     "label": "piste",
+     "label": "peut se fonder sur",
      "group": "g2"
     },
     {
@@ -5403,7 +5403,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "piste",
+     "label": "se règle par",
      "group": "g3"
     },
     {
@@ -5411,7 +5411,7 @@
      "from": "n11",
      "to": "n13",
      "kind": "tree",
-     "label": "piste",
+     "label": "se règle par",
      "group": "g3"
     },
     {
@@ -5426,7 +5426,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "piste",
+     "label": "s'apprécie, annonce par annonce :",
      "group": "g4"
     },
     {
@@ -5434,7 +5434,7 @@
      "from": "n14",
      "to": "n16",
      "kind": "tree",
-     "label": "piste",
+     "label": "s'apprécie, annonce par annonce :",
      "group": "g4"
     },
     {
@@ -6298,7 +6298,7 @@
     {
      "id": "n1",
      "type": "notion",
-     "title": "Introduction",
+     "title": "Le droit des pratiques anticoncurrentielles",
      "note": "La loi relative à la concurrence pose d'abord la ==liberté de la concurrence==, puis énumère les pratiques qui l'entravent et organise leur répression."
     },
     {
@@ -6439,7 +6439,7 @@
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "vise",
+     "label": "sont",
      "group": "g2"
     },
     {
@@ -6447,7 +6447,7 @@
      "from": "n9",
      "to": "n11",
      "kind": "tree",
-     "label": "vise",
+     "label": "sont",
      "group": "g2"
     },
     {
@@ -6455,7 +6455,7 @@
      "from": "n9",
      "to": "n12",
      "kind": "tree",
-     "label": "vise",
+     "label": "sont",
      "group": "g2"
     },
     {
@@ -7187,14 +7187,14 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": ""
+     "label": "peut naître d'un"
     },
     {
      "id": "e5",
      "from": "n4",
      "to": "n6",
      "kind": "tree",
-     "label": ""
+     "label": "ou d'une"
     },
     {
      "id": "e6",
@@ -8250,7 +8250,7 @@
     {
      "id": "n11",
      "type": "methode",
-     "title": "Vérifications sur place par des agents mandatés",
+     "title": "Faire vérifier sur place par des agents mandatés",
      "note": "Enfin, la Commission peut procéder à toutes les vérifications nécessaires auprès des entreprises. ==Ses agents mandatés sont investis de quatre pouvoirs.=="
     },
     {
@@ -8374,7 +8374,7 @@
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "comporte",
+     "label": "l'amène à",
      "group": "g1"
     },
     {
@@ -8389,7 +8389,7 @@
      "from": "n7",
      "to": "n10",
      "kind": "tree",
-     "label": "comporte",
+     "label": "l'amène à",
      "group": "g1"
     },
     {
@@ -8397,7 +8397,7 @@
      "from": "n7",
      "to": "n11",
      "kind": "tree",
-     "label": "comporte",
+     "label": "l'amène à",
      "group": "g1"
     },
     {
