@@ -9164,6 +9164,12 @@
      "type": "retenir",
      "title": "Tromper le consommateur moyen, par action ou par omission, est déloyal",
      "note": "**Cadre.** Trois catégories de pratiques sont interdites (ventes sans commande, abus de faiblesse, pratiques déloyales). Est déloyale la pratique contraire à la diligence professionnelle qui altère, ou peut altérer substantiellement, le comportement du consommateur moyen (art. 60, al. 2) ; certains auteurs ramènent ces deux conditions à la seule altération. ==Le consommateur moyen est normalement informé et raisonnablement attentif et avisé==, plus faible et plus crédule que le bon père de famille ; pour une catégorie vulnérable, on retient son discernement moyen.\n\n**Actions et omissions.** L'art. 62 vise les actions trompeuses ; les omissions trompeuses (taire ou rendre inintelligible une information substantielle : caractéristiques, prix, paiement, rétractation) ne sont pas expressément visées, ce qui est une anomalie. Trois catégories d'actions : confusion avec un concurrent, allégations fausses ou trompeuses (la plus importante, y compris la tromperie par suggestion comme la boisson « au goût de fruits pressés », mais non la publicité hyperbolique), défaut d'identification de l'auteur.\n\n**Pratiques réputées trompeuses.** Faux label, prix d'appel sans article, fausse disponibilité limitée, fausse guérison, concours sans prix, fausse gratuité.\n\n**Preuve.** Inversée : l'annonceur justifie l'exactitude de son message, pour faciliter le contrôle. Sanctions : art. 90."
+    },
+    {
+     "id": "n30",
+     "type": "texte",
+     "title": "Art. 90 : sanctions des pratiques trompeuses",
+     "note": "Les sanctions des pratiques commerciales trompeuses sont prévues par l'art. 90 de la loi relative à la consommation. ==Le même article organise la nullité du contrat issu d'une pratique agressive.=="
     }
    ],
    "edges": [
@@ -9369,6 +9375,13 @@
      "to": "n8",
      "kind": "link",
      "label": "s'apprécie au regard du"
+    },
+    {
+     "id": "e29",
+     "from": "n1",
+     "to": "n30",
+     "kind": "tree",
+     "label": "sont sanctionnées selon l'"
     }
    ],
    "exercises": [
@@ -9536,6 +9549,15 @@
       "n29",
       "n1"
      ]
+    },
+    {
+     "kind": "qa",
+     "q": "Quel article de la loi prévoit les sanctions des pratiques commerciales trompeuses ?",
+     "a": "L'art. 90 de la loi relative à la consommation, dont l'al. 1 traite aussi de la nullité du contrat en cas de pratique agressive.",
+     "nodeIds": [
+      "n30"
+     ],
+     "id": "x15"
     }
    ]
   },
@@ -10070,6 +10092,12 @@
      "type": "retenir",
      "title": "Abuser de la faiblesse, dans des circonstances précises, est un délit",
      "note": "**Constat.** Les consommateurs sont faibles face aux professionnels en raison d'un déséquilibre économique et de connaissances ; certains le sont davantage (âge, maladie, timidité excessive…).\n\n**Interdiction.** L'art. 56, al. 1, interdit d'abuser de la faiblesse ou de l'ignorance d'une personne pour lui faire souscrire des engagements au comptant ou à crédit ; l'abus est l'exploitation de la vulnérabilité, de l'ignorance ou de la sujétion pour obtenir des engagements dont la portée échappe à la victime.\n\n**Circonstances.** ==Le délit suppose l'une des six circonstances de l'art. 57== : visites à domicile, démarchage téléphonique, sollicitation à domicile avec avantages, réunions ou excursions, transaction hors des lieux de vente ou en foire, urgence. Hors de ces circonstances, l'abus serait impuni, ce qui paraît inéquitable.\n\n**Éléments.** Trois éléments cumulés : faiblesse ou ignorance (naturelle ou momentanée), abus, engagements souscrits. Sanctions : art. 89, que le cours ne détaille pas."
+    },
+    {
+     "id": "n20",
+     "type": "texte",
+     "title": "Art. 89 : sanctions du délit d'abus de faiblesse",
+     "note": "Réunis dans l'une des circonstances de l'art. 57, la faiblesse, l'abus et l'engagement souscrit forment un délit. ==Ses sanctions sont fixées par l'art. 89 de la loi.=="
     }
    ],
    "edges": [
@@ -10205,6 +10233,13 @@
      "to": "n5",
      "kind": "link",
      "label": "reprend l'objet interdit par l'"
+    },
+    {
+     "id": "e19",
+     "from": "n1",
+     "to": "n20",
+     "kind": "tree",
+     "label": "est puni selon l'"
     }
    ],
    "exercises": [
@@ -10307,6 +10342,15 @@
       "n19",
       "n1"
      ]
+    },
+    {
+     "kind": "qa",
+     "q": "Où sont fixées les sanctions du délit d'abus de faiblesse ?",
+     "a": "À l'art. 89 de la loi relative à la consommation, une fois le délit constitué dans l'une des circonstances de l'art. 57.",
+     "nodeIds": [
+      "n20"
+     ],
+     "id": "x9"
     }
    ]
   },
