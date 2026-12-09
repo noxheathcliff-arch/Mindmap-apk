@@ -1756,7 +1756,7 @@ a.resume:active { transform: none; }
   content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: inherit;
 }
 .page-course .part.sub .part-tab { height: 22px; font-size: 12.5px; min-width: 44px; }
-.page-course .part-num { display: none; }
+.page-course .part-num, .page-course .part.sub .part-num { display: none; } /* l'onglet porte déjà le numéro */
 .page-course .part-link { grid-template-columns: minmax(0, 1fr) auto; }
 .page-course .part-label { color: color-mix(in oklab, var(--blanc-ink) 70%, var(--tab)); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
 .page-course .part-title { font-family: var(--font-serif, 'Source Serif 4', Georgia, serif); font-weight: 600; letter-spacing: -.005em; }
