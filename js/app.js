@@ -639,7 +639,7 @@
       stage, scroll);
 
     function paint() {
-      const t = S.typoOf(lv);
+      const t = S.typoOf(lv, null); // réglages globaux (pas l'apparence d'un cours partagé)
       const keep = stage.querySelector('.typo-levels')?.scrollLeft || 0;
       const top = scroll.scrollTop;
       U.clear(stage); U.clear(scroll);
@@ -917,7 +917,9 @@
     S.on((type) => {
       if (type === 'change' || type === 'review' || type === 'import') { updateNav(); updateCourses(); }
       if (type === 'edit') navLater();
-      if (type === 'settings' || type === 'import') applyNoteTypo();
+      if (type === 'settings' || type === 'import' || type === 'look') applyNoteTypo();
+      // cours partagé ouvert ou quitté : ses couleurs (course.look) remplacent ou rendent le réglage global
+      if (type === 'look' || type === 'import') R.colors.apply();
       if (type === 'saved' && S.saveError) ui.snack('Stockage plein : exporte une sauvegarde puis libère de la place.', { duration: 8000 });
     });
     render();

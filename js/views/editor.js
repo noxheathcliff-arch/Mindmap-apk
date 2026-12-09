@@ -28,6 +28,8 @@
   function Editor(root, map, route) {
     const ed = this;
     const course = () => S.course(map.courseId);
+    // cours partagé : son apparence (course.look) s'applique tant que la carte est ouverte
+    const releaseLook = S.useLook(map.courseId);
 
     const st = {
       view: { x: 0, y: 0, k: 1 },
@@ -186,7 +188,12 @@
     /* ------------------------------------------------------------------ */
     /* Historique                                                         */
     /* ------------------------------------------------------------------ */
-    const snapshot = () => JSON.stringify({ nodes: map.nodes, edges: map.edges, layout: map.layout || null, layoutPick: map.layoutPick || null, calm: map.calm || 0, typeColors: map.typeColors || null });
+    const snapshot = () => JSON.stringify({ nodes: map.nodes, edges: map.edges, layout: map.layout || null, layoutPick: map.layoutPick || null, calm: map.calm || 0, typeColors: map.typeColors || null, arranged: !!map.arranged });
+    /* disposition faite main (nœud déplacé, lien retouché, stabilisateur réglé) : la carte n'est plus
+       rangée d'office (S.relayoutOutdated, migration des liens) ; « Ranger » relancé la rend au moteur */
+    const handMade = () => { map.arranged = true; };
+    /* tracé des liens (ancres, forme, points, courbure, point de fusion) : pour repérer une retouche */
+    const traceSig = () => JSON.stringify(map.edges.map((e) => [e.a1, e.a2, e.bend, e.via, e.style && e.style.shape, e.jxy]));
     /* view : changement d'affichage (replier, isoler), permis en lecture seule */
     function mutate(fn, { coalesce, pane: refreshPane = true, type = 'edit', view = false } = {}) {
       if (!view && guard()) return undefined;
@@ -215,6 +222,7 @@
       if ('layoutPick' in d) { if (d.layoutPick) map.layoutPick = d.layoutPick; else delete map.layoutPick; }
       if ('calm' in d) { if (d.calm) map.calm = d.calm; else delete map.calm; }
       if ('typeColors' in d) { if (d.typeColors) map.typeColors = d.typeColors; else delete map.typeColors; }
+      if ('arranged' in d) { if (d.arranged) map.arranged = true; else delete map.arranged; }
       for (const id of [...st.sel]) if (!S.node(map, id)) st.sel.delete(id);
       if (st.primary && !S.node(map, st.primary)) st.primary = [...st.sel][0] || null;
       if (st.selEdge && !map.edges.find((e) => e.id === st.selEdge)) st.selEdge = null;
@@ -939,7 +947,7 @@
           S.childrenOf(map, id).forEach((c, i) => q.push([c.id, d + 1, d === 0 ? i : b]));
         }
       }
-      const aids = S.data.settings.readingAids !== false;
+      const aids = S.lookOf(map.courseId).readingAids;
       const BH = (i) => Math.round((25 + i * 137.508) % 360); // angle d'or : deux branches voisines ne se ressemblent jamais
       const deco = (from, to, kind) => {
         if (kind !== 'tree') return '';
@@ -1589,14 +1597,15 @@
           b.addEventListener('click', () => { closeFn && closeFn(); setTimeout(() => tidy(v), 160); });
           return b;
         }));
-      // aides à la lecture : un interrupteur pour toutes les cartes
-      const aidsOn = () => S.data.settings.readingAids !== false;
+      // aides à la lecture : un interrupteur pour toutes les cartes (pour ce cours seul s'il a son apparence)
+      const aidsOn = () => S.lookOf(map.courseId).readingAids;
       const aids = h('button.list-item.choice.layout-aids', { type: 'button', role: 'switch', 'aria-checked': String(aidsOn()) },
         h('span.layout-ic', { html: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h7" stroke="oklch(.6 .12 25)"/><path d="M4 12h11" stroke="oklch(.6 .12 162)"/><path d="M4 17h8" stroke="oklch(.6 .12 300)"/><circle cx="19" cy="7" r="2.6" fill="currentColor" stroke="none"/></svg>' }),
         h('span.choice-l', h('b', 'Aides à la lecture'), h('span.choice-sub', 'Une teinte douce par branche principale et les numéros d’ordre de lecture (1, 2, 3…). Pour toutes les cartes.')),
         h('span.choice-check', R.icon('check', 20)));
       aids.addEventListener('click', () => {
-        S.data.settings.readingAids = !aidsOn();
+        const L = S.lookTarget(map.courseId);
+        if (L) L.readingAids = !aidsOn(); else S.data.settings.readingAids = !aidsOn();
         aids.setAttribute('aria-checked', String(aidsOn()));
         S.save(); render();
       });
@@ -1618,7 +1627,7 @@
       calmSync();
       calmIn.addEventListener('input', () => {
         calmSync();
-        mutate(() => { const v = Math.round(+calmIn.value * 100) / 100; if (v) map.calm = v; else delete map.calm; }, { coalesce: 'calm', pane: false });
+        mutate(() => { const v = Math.round(+calmIn.value * 100) / 100; if (v) map.calm = v; else delete map.calm; handMade(); }, { coalesce: 'calm', pane: false });
       });
       const calmRow = h('div.calm-row',
         h('span.layout-ic', { html: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c4 0 4-12 9-12s5 12 9 12" opacity=".35"/><path d="M3 18h6V6h12"/></svg>' }),
@@ -1804,6 +1813,7 @@
       map.layout = res.mode;
       map.layoutVer = R.layout.ENGINE;
       delete map.relaid;
+      delete map.arranged; // rangement automatique choisi : la carte suit de nouveau le moteur
       if (pick === 'organic') delete map.layoutPick; else map.layoutPick = pick;
       if (!moved) { S.touchMap(map, 'edit'); render(); fit(); announce(); return; }
       if (tidyStop) tidyStop();
@@ -2268,7 +2278,7 @@
       if (guard() || !e) return;
       const id = e.id;
       const cur = () => map.edges.find((x) => x.id === id);
-      const before = snapshot();
+      const before = snapshot(), traceBefore = traceSig();
       const grp = S.groupOf(map, e);
       // jonction : libellé, ET / OU et apparence valent pour toutes les branches (et le tronc)
       const jn0 = S.joinOf(map, e);
@@ -2409,6 +2419,7 @@
         const after = snapshot();
         if (after === before) return;
         if (!ok) { restoreSnap(before); return; }
+        if (traceSig() !== traceBefore) handMade();
         st.undo.push(before); if (st.undo.length > 150) st.undo.shift();
         st.redo = []; st.coalesce = null;
         S.touchMap(map, 'edit');
@@ -2894,9 +2905,10 @@
             mutate(() => {
               if (cur.via) { cur.via.splice(i, 1); if (!cur.via.length) delete cur.via; }
               delete cur.bend;
+              handMade();
             });
             ui.snack(cur.via ? 'Point retiré' : 'Tracé sans détour');
-          } else if (cur && cur[which]) { mutate(() => { delete cur[which]; }); ui.snack('Ancre automatique'); }
+          } else if (cur && cur[which]) { mutate(() => { delete cur[which]; handMade(); }); ui.snack('Ancre automatique'); }
           return;
         }
         st.lastEhTap = { w: which, t: now };
@@ -3228,6 +3240,7 @@
           if (ex && ex.via) { ex.via.splice(+g.which.slice(1), 1); if (!ex.via.length) delete ex.via; }
         }
         if (g.moved) {
+          handMade();
           // follow-through : la poignée relâchée rebondit avant de se poser (transition ressort)
           S.normalizeGroups(map.edges);
           S.touchMap(map, 'edit');
@@ -3238,6 +3251,7 @@
         return;
       }
       if (g.type === 'join-drag') {
+        handMade();
         S.normalizeGroups(map.edges);
         S.touchMap(map, 'edit');
         updateHistoryBtns();
@@ -3279,6 +3293,7 @@
           for (const i of g.moving) { const el = st.els.get(i); if (el) el.classList.remove('dragging'); }
           // dépôt sur un autre nœud ? (Maj) → rattacher
           for (const id of g.moving) { const n = S.node(map, id); n.x = Math.round(n.x); n.y = Math.round(n.y); }
+          handMade();
           if (g.before && R.learn) {
             try { R.learn.observe(R.layout.treeView(map), g.before, Object.fromEntries(map.nodes.map((n) => [n.id, { x: n.x, y: n.y }])), g.moving, sizeFn, viewportSize()); } catch (err) { /* l'apprentissage ne bloque jamais l'édition */ }
           }
@@ -4214,7 +4229,7 @@
         saveState.classList.remove('pending');
         return;
       }
-      if (type === 'settings') { render(); if (!st.sel.size && !st.selEdge) renderPane(true); return; } // typographie, légende des couleurs
+      if (type === 'settings' || type === 'look') { render(); if (!st.sel.size && !st.selEdge) renderPane(true); return; } // typographie, légende des couleurs
       if (type === 'readonly') { applyReadOnly(); return; }
       if (type === 'edit') {
         clearTimeout(pendingTimer);
@@ -4268,7 +4283,8 @@
         render();
         return true;
       };
-      if (!laidOut) keepApart();
+      // disposition faite main (et partagée telle quelle) : rien ne bouge à l'ouverture
+      if (!laidOut && !map.arranged) keepApart();
       // carte rangée à nouveau après une mise à jour du moteur : on le dit, on propose d'annuler
       if (map.relaid) {
         const prev = map.relaid;
@@ -4301,7 +4317,7 @@
             S.save();
             render();
             initialView();
-          } else if (!keepApart()) renderEdges();
+          } else if (map.arranged || !keepApart()) renderEdges();
         });
       }
       renderEdges();
@@ -4337,6 +4353,7 @@
     this.unmount = () => {
       flushEdit();
       st.destroyed = true;
+      releaseLook();
       if (sizeWatch) sizeWatch.disconnect();
       if (R.actions.chooseLayout === chooseLayout) R.actions.chooseLayout = null;
       if (R.actions.organize === openOrganize) R.actions.organize = null;

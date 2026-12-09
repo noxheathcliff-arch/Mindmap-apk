@@ -46,7 +46,7 @@ console.log('Skill : ' + path.basename(file) + ' (version ' + skill.version + ')
 
 check('version 4 et fichier choisi par le tri', () => {
   ok(/^4\./.test(skill.version), 'version ' + skill.version);
-  ok(path.basename(file) === 'pioneer_book_to_course_compiler_v4.6.json', path.basename(file));
+  ok(path.basename(file) === 'pioneer_book_to_course_compiler_v4.7.json', path.basename(file));
 });
 
 check('pipeline : P3 (carte de compréhension), P3c, P6a présents et ordonnés', () => {
@@ -300,9 +300,24 @@ check('v4.5 : hiérarchie d’abord, libellés-phrases, synthèse, racine notion
   ok(/"linkBudgetPerNodes":8,"linkBudgetMin":2,"linkBudgetMax":5/.test(skill.self_check.validator_python), 'budget du validateur');
   ok(/ce qui peut/.test(skill.edge_rules.labels.rule) && /phrase/.test(skill.normative_core.decisions.join(' ')), 'libellés-phrases');
   ok(/SYNTHÈSE/.test(skill.node_types.types.find((t) => t.startsWith('retenir'))), 'retenir = synthèse');
-  ok(/exactement « Introduction »/.test(skill.reader_first.rules.find((r) => r.id === 'L11').rule), 'racine Introduction');
+  ok(/« Introduction » seul/.test(skill.reader_first.rules.find((r) => r.id === 'L11').rule), 'racine Introduction qui nomme le sujet');
   ok(S.TYPO_LEVELS && S.TYPO_LEVELS.centre, 'niveau typographique centre dans Pioneer');
-  return 'budget 8/2/5, phrases, synthèse, Introduction en notion';
+  return 'budget 8/2/5, phrases, synthèse, Introduction au sujet en notion';
+});
+
+check('v4.7 : lecture en phrase (L15) — racine générique, libellé nominal, enfant-pronom signalés', () => {
+  ok(skill.reader_first.rules.some((r) => r.id === 'L15' && /Lecture en phrase/.test(r.name)), 'règle L15');
+  ok(!/nom collectif/.test(skill.edge_rules.groups), 'fourche verbale');
+  const d = JSON.parse(JSON.stringify(skill.example.json)); const m = d.maps[0];
+  const root = m.nodes.find((n) => !m.edges.some((e) => e.kind === 'tree' && e.to === n.id));
+  root.title = 'Introduction';
+  const e = m.edges.find((x) => x.kind === 'tree' && x.from === root.id);
+  e.label = 'fonction'; m.nodes.find((n) => n.id === e.to).title = 'Il se détermine par sa fonction';
+  const w = warnings(validate(d, 'l15', ['--hors-droit']).out).filter((l) => /L15/.test(l));
+  ok(w.some((l) => /racine « Introduction »/.test(l)), 'racine : ' + w.join(' | '));
+  ok(w.some((l) => /—fonction→/.test(l)), 'libellé : ' + w.join(' | '));
+  ok(w.some((l) => /pronom/.test(l)), 'pronom : ' + w.join(' | '));
+  return w.length + ' avertissement(s) L15';
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });

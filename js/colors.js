@@ -119,8 +119,9 @@
   /** Types « forts » (apparence Notion, ancres visuelles) : gardent un aplat soutenu même en mode doux */
   const isStrong = (type) => R.store.look(type) === 'notion';
 
+  /* Cours partagé ouvert (course.look) : ses couleurs remplacent le réglage global */
   function settings() {
-    const s = R.store.data.settings.colors || {};
+    const s = R.store.lookOf().colors || {};
     return { mode: s.mode || 'off', intensity: s.intensity === 'vif' ? 'vif' : 'doux', custom: s.custom || {}, last: s.last };
   }
   /** Couleur de base de chaque type selon le réglage (null = monochrome) */
@@ -229,10 +230,13 @@
 
   /** Change le réglage (garde le dernier mode actif pour le bouton « Couleurs » rapide) */
   function set(patch) {
-    const cur = R.store.data.settings.colors || {};
+    const L = R.store.lookTarget();
+    const cur = (L ? L.colors : R.store.data.settings.colors) || {};
     const next = { ...settings(), ...cur, ...patch };
     if (next.mode !== 'off') next.last = next.mode;
-    R.store.data.settings.colors = { mode: next.mode, intensity: next.intensity, custom: { ...(next.custom || {}) }, ...(next.last ? { last: next.last } : {}) };
+    const val = { mode: next.mode, intensity: next.intensity, custom: { ...(next.custom || {}) }, ...(next.last ? { last: next.last } : {}) };
+    // couleurs réglées dans un cours qui a son apparence : elles restent propres à ce cours
+    if (L) L.colors = val; else R.store.data.settings.colors = val;
     R.store.changed('settings');
     apply();
   }

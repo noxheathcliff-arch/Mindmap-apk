@@ -125,6 +125,12 @@
         U.download(`pioneer-${U.slug(c.title)}.json`, S.exportCourse(c.id));
         ui.snack('Cours exporté · à importer avec Réglages › Importer');
       } },
+      // cours reçu avec l'apparence de son auteur (course.look) : on peut revenir à ses propres réglages
+      c.look ? { label: 'Utiliser mes réglages d’apparence', icon: 'palette', onClick: () => {
+        const look = c.look;
+        if (!S.dropLook(c.id)) return;
+        ui.snack('Apparence : tes réglages', { action: 'Annuler', onAction: () => { const x = S.course(c.id); if (x) { x.look = look; S.changed('change'); } } });
+      } } : null,
       { divider: true },
       { label: 'Supprimer', icon: 'trash', danger: true, onClick: () => R.actions.deleteCourse(c, after) },
     ].filter(Boolean));

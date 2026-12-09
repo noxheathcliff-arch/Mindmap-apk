@@ -416,6 +416,44 @@
     return edges;
   }
 
+  /* Réglages d'apparence (couleurs des types, typographie par niveau, aides à la lecture) : mêmes
+     règles pour les réglages globaux et pour l'apparence jointe à un cours partagé (course.look). */
+  const COLOR_MODES = ['off', 'familles', 'daltonisme', 'perso'];
+  function cleanColors(c) {
+    if (!c || typeof c !== 'object') return null;
+    const hex = (v) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null);
+    const custom = {};
+    if (c.custom && typeof c.custom === 'object') for (const t of TYPE_ORDER) { const v = hex(c.custom[t]); if (v) custom[t] = v; }
+    return {
+      mode: COLOR_MODES.includes(c.mode) ? c.mode : 'off',
+      intensity: c.intensity === 'vif' ? 'vif' : 'doux',
+      custom,
+      ...(COLOR_MODES.includes(c.last) && c.last !== 'off' ? { last: c.last } : {}),
+    };
+  }
+  /** Typographie par niveau : seules les valeurs valides sont gardées ({} si aucune) */
+  function cleanTypo(ty) {
+    const typo = {};
+    if (!ty || typeof ty !== 'object') return typo;
+    for (const lv of Object.keys(TYPO_LEVELS)) {
+      const v = ty[lv];
+      if (!v || typeof v !== 'object') continue;
+      const o = {};
+      if (v.font && FONTS[v.font]) o.font = v.font;
+      if (inRange(v.size, SIZE.fs)) o.size = Math.round(+v.size);
+      if (typeof v.bold === 'boolean') o.bold = v.bold;
+      if (typeof v.prefix === 'boolean' && 'prefix' in TYPO_LEVELS[lv]) o.prefix = v.prefix;
+      if (v.num === '1' || v.num === 'I') o.num = v.num;
+      if (Object.keys(o).length) typo[lv] = o;
+    }
+    return typo;
+  }
+  /** Apparence jointe à un cours partagé : complète (typo, couleurs, aides), elle remplace les réglages du lecteur */
+  function cleanLook(l) {
+    if (!l || typeof l !== 'object') return null;
+    return { typo: cleanTypo(l.typo), colors: cleanColors(l.colors) || { mode: 'off', intensity: 'doux', custom: {} }, readingAids: l.readingAids !== false };
+  }
+
   /* sanitize(d, rep) : rep (facultatif) compte ce qui a été corrigé pendant la normalisation,
      pour le rapport d'import (rien n'est perdu en silence). */
   function sanitize(d, rep = null) {
@@ -425,6 +463,8 @@
     out.courses = Array.isArray(d.courses) ? d.courses.filter((c) => c && c.id).map((c) => ({
       id: String(c.id), title: String(c.title || 'Sans titre'), description: String(c.description || ''),
       createdAt: +c.createdAt || Date.now(), updatedAt: +c.updatedAt || Date.now(),
+      // cours partagé : l'apparence de l'auteur, rendue par-dessus les réglages du lecteur
+      ...(cleanLook(c.look) ? { look: cleanLook(c.look) } : {}),
     })) : [];
     const courseIds = new Set(out.courses.map((c) => c.id));
     // dossiers : le plan du cours (Partie › Titre › Chapitre…), une arborescence par cours
@@ -520,7 +560,8 @@
         ...(Number.isFinite(+m.order) && m.order !== null && m.order !== '' ? { order: +m.order } : {}),
         ...(m.label ? { label: String(m.label).slice(0, 60) } : {}),
         ...(m.role === 'plan' ? { role: 'plan' } : {}),
-        ...(m.needsLayout || (rep && stacked) ? { needsLayout: true } : {}),
+        // disposition faite main (arranged) : jamais rangée d'office, sauf positions absentes
+        ...((m.needsLayout && !m.arranged) || (rep && stacked) ? { needsLayout: true } : {}),
         ...(m.readOnly ? { readOnly: true } : {}),
         // disposition : celle en place (layout) et celle choisie par l'utilisateur (layoutPick, sinon libre)
         ...(LAYOUTS.includes(m.layout) ? { layout: m.layout } : {}),
@@ -533,6 +574,9 @@
         // keepPos : positions faites à la main à garder (atelier) ; relaid : positions d'avant un rangement automatique
         ...(Number.isFinite(+m.layoutVer) && m.layoutVer !== null ? { layoutVer: +m.layoutVer } : {}),
         ...(m.keepPos ? { keepPos: true } : {}),
+        // arranged : disposition faite main (nœud déplacé, lien retouché, stabilisateur) — ni relayoutOutdated
+        // ni la migration des liens n'y touchent ; « Ranger » relancé par l'utilisateur la retire
+        ...(m.arranged ? { arranged: true } : {}),
         // version de la migration « liens = renvois » (1 : liens hiérarchiques devenus renvois, wasTree)
         ...(Number.isFinite(+m.linkVer) && +m.linkVer > 0 ? { linkVer: +m.linkVer } : {}),
         ...(m.relaid && m.relaid.pos && typeof m.relaid.pos === 'object' ? { relaid: { layout: LAYOUTS.includes(m.relaid.layout) ? m.relaid.layout : null, layoutPick: m.relaid.layoutPick || null, viewport: m.relaid.viewport || null, pos: m.relaid.pos, ...(m.relaid.why === 'links' ? { why: 'links' } : {}) } } : {}),
@@ -568,19 +612,8 @@
       out.settings.onboarded = !!d.settings.onboarded;
       out.settings.paneOpen = d.settings.paneOpen !== false;
       // couleurs des nœuds par type (option) : monochrome par défaut
-      const c = d.settings.colors;
-      if (c && typeof c === 'object') {
-        const hex = (v) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null);
-        const custom = {};
-        if (c.custom && typeof c.custom === 'object') for (const t of TYPE_ORDER) { const v = hex(c.custom[t]); if (v) custom[t] = v; }
-        const modes = ['off', 'familles', 'daltonisme', 'perso'];
-        out.settings.colors = {
-          mode: modes.includes(c.mode) ? c.mode : 'off',
-          intensity: c.intensity === 'vif' ? 'vif' : 'doux',
-          custom,
-          ...(modes.includes(c.last) && c.last !== 'off' ? { last: c.last } : {}),
-        };
-      }
+      const c = cleanColors(d.settings.colors);
+      if (c) out.settings.colors = c;
       out.settings.reviewLog = d.settings.reviewLog && typeof d.settings.reviewLog === 'object' ? { ...d.settings.reviewLog } : {};
       out.settings.sessionSize = [10, 20, 0].includes(+d.settings.sessionSize) ? +d.settings.sessionSize : 20; // 0 = toutes
       out.settings.lastExport = +d.settings.lastExport || 0;
@@ -590,22 +623,8 @@
       out.settings.autoOrganize = d.settings.autoOrganize !== false;
       out.settings.atelier = +d.settings.atelier || 0; // version du cours d'entraînement au rangement déjà ajoutée
       // typographie des cartes par niveau (chapitre, section… notes) : seules les valeurs valides sont gardées
-      const ty = d.settings.typo;
-      if (ty && typeof ty === 'object') {
-        const typo = {};
-        for (const lv of Object.keys(TYPO_LEVELS)) {
-          const v = ty[lv];
-          if (!v || typeof v !== 'object') continue;
-          const o = {};
-          if (v.font && FONTS[v.font]) o.font = v.font;
-          if (inRange(v.size, SIZE.fs)) o.size = Math.round(+v.size);
-          if (typeof v.bold === 'boolean') o.bold = v.bold;
-          if (typeof v.prefix === 'boolean' && 'prefix' in TYPO_LEVELS[lv]) o.prefix = v.prefix;
-          if (v.num === '1' || v.num === 'I') o.num = v.num;
-          if (Object.keys(o).length) typo[lv] = o;
-        }
-        if (Object.keys(typo).length) out.settings.typo = typo;
-      }
+      const typo = cleanTypo(d.settings.typo);
+      if (Object.keys(typo).length) out.settings.typo = typo;
     }
     return out;
   }
@@ -614,16 +633,52 @@
     TYPES, TYPE_ORDER, STRUCT_ORDER, TYPE_GROUPS, REMOVED_TYPES, RATINGS, INTERVALS, EXERCISE_KINDS, FOLDER_KINDS, FOLDER_LABELS,
     LOOKS, HUES, FONTS, TYPO_LEVELS, SIZE, LABEL_MAX, EDGE_DASH, EDGE_SHAPE, EDGE_ARROW, SIDES,
     isStruct, look, levelOf, roman, cleanNodeStyle, cleanEdgeStyle,
-    /** Typographie effective d'un niveau (réglages par-dessus les défauts) */
-    typoOf(level) {
+    cleanLook,
+    /* Apparence d'un cours partagé : le cours ouvert (lookCourse, posé par l'éditeur) est rendu avec
+       course.look s'il en a un, sinon avec les réglages globaux. */
+    lookCourse: null,
+    /** L'éditeur ouvre une carte du cours : son apparence s'applique ; rend de quoi la quitter */
+    useLook(courseId) {
+      const token = {};
+      this._lookToken = token;
+      if (this.lookCourse !== (courseId || null)) { this.lookCourse = courseId || null; this.emit('look'); }
+      return () => { if (this._lookToken === token && this.lookCourse) { this.lookCourse = null; this.emit('look'); } };
+    },
+    /** course.look du cours (par défaut celui ouvert), ou null : les réglages globaux s'appliquent */
+    lookTarget(courseId = this.lookCourse) {
+      const c = courseId && this.course(courseId);
+      return c && c.look ? c.look : null;
+    },
+    /** Apparence effective : celle jointe au cours, sinon les réglages globaux */
+    lookOf(courseId = this.lookCourse) {
+      const L = this.lookTarget(courseId), s = this.data.settings;
+      if (L) return { typo: L.typo || {}, colors: L.colors || { mode: 'off', intensity: 'doux', custom: {} }, readingAids: L.readingAids !== false };
+      return { typo: s.typo || {}, colors: s.colors || null, readingAids: s.readingAids !== false };
+    },
+    /** Apparence de l'utilisateur, jointe à un cours exporté (complète : le lecteur verra exactement celle-ci) */
+    ownLook() {
+      const s = this.data.settings;
+      return cleanLook({ typo: s.typo || {}, colors: s.colors || null, readingAids: s.readingAids !== false });
+    },
+    /** « Utiliser mes réglages d'apparence » : le cours reprend les réglages globaux */
+    dropLook(courseId) {
+      const c = this.course(courseId);
+      if (!c || !c.look) return false;
+      delete c.look;
+      this.changed('change');
+      if (this.lookCourse === courseId) this.emit('look');
+      return true;
+    },
+    /** Typographie effective d'un niveau (apparence du cours, sinon réglages, par-dessus les défauts) */
+    typoOf(level, courseId = this.lookCourse) {
       const base = TYPO_LEVELS[level] || TYPO_LEVELS.idee;
-      const mine = (this.data.settings.typo || {})[level] || {};
+      const mine = (this.lookOf(courseId).typo || {})[level] || {};
       return { ...base, ...mine };
     },
     /** Style résolu d'un nœud : apparence, police, corps, gras, préfixe, couleur (nœud › type dans la carte › rien) */
     styleOf(n, map) {
       const level = n.type === 'notion' && map && this.isCentre(map, n.id) ? 'centre' : levelOf(n.type);
-      const t = this.typoOf(level);
+      const t = this.typoOf(level, map ? map.courseId : undefined);
       const fontKey = n.font || t.font;
       const color = n.color || (map && map.typeColors && map.typeColors[n.type]) || null;
       return {
@@ -702,7 +757,7 @@
         // cartes importées jamais ouvertes (positions empilées) : rangées tout de suite (vignettes justes)
         let laid = false;
         // plan rangé autrement qu'en pyramide (anciennes versions) : rangé à nouveau
-        for (const m of this.data.maps) if (m.role === 'plan' && m.layout !== 'down' && m.nodes.length) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
+        for (const m of this.data.maps) if (m.role === 'plan' && m.layout !== 'down' && m.nodes.length && !m.arranged) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
         for (const m of this.data.maps) { try { laid = this.prelayout(m) || laid; } catch (e) { /* rangement impossible : l'éditeur s'en chargera */ } }
         // liens → renvois, disposition libre (une fois) — avant la remise à jour du moteur
         try { laid = this.migrateLinks() || laid; } catch (e) { /* carte illisible : laissée telle quelle */ }
@@ -1465,7 +1520,12 @@
     exportCourse(id) {
       const c = this.course(id);
       if (!c) return null;
-      return JSON.stringify({ format: 'pioneer', version: 2, kind: 'course', exportedAt: new Date().toISOString(), courses: [c], folders: this.data.folders.filter((f) => f.courseId === id), maps: this.mapsOf(id) }, null, 2);
+      // le destinataire voit le cours exactement comme l'auteur : apparence jointe (celle reçue avec
+      // le cours, sinon celle de l'auteur), positions, tracés et stabilisateur tels quels ; l'offre
+      // « Annuler » d'un rangement (relaid) reste locale
+      const course = { ...c, look: c.look || this.ownLook() };
+      const maps = this.mapsOf(id).map((m) => { const o = { ...m }; delete o.relaid; return o; });
+      return JSON.stringify({ format: 'pioneer', version: 2, kind: 'course', exportedAt: new Date().toISOString(), courses: [course], folders: this.data.folders.filter((f) => f.courseId === id), maps }, null, 2);
     },
 
     /**
@@ -1621,14 +1681,15 @@
     /**
      * Moteur de rangement mis à jour : chaque carte rangée par une version antérieure est rangée
      * à nouveau, dans sa disposition actuelle. Les positions d'avant sont gardées (relaid) : l'éditeur
-     * propose « Annuler » à la prochaine ouverture. Cartes à positions manuelles (atelier) : intactes.
+     * propose « Annuler » à la prochaine ouverture. Cartes à positions manuelles (atelier) et cartes
+     * à disposition faite main (arranged, y compris reçues d'un partage) : intactes.
      */
     relayoutOutdated() {
       if (!R.layout || !R.layout.ENGINE) return false;
       const atelier = new Set(this.data.courses.filter((c) => c.title === 'Atelier rangement').map((c) => c.id));
       let any = false;
       for (const m of this.data.maps) {
-        if (m.layoutVer === R.layout.ENGINE || m.keepPos || atelier.has(m.courseId) || m.needsLayout) continue;
+        if (m.layoutVer === R.layout.ENGINE || m.keepPos || m.arranged || atelier.has(m.courseId) || m.needsLayout) continue;
         if (m.nodes.length < 2) { m.layoutVer = R.layout.ENGINE; continue; }
         const pos = {};
         for (const n of m.nodes) pos[n.id] = [n.x, n.y];
@@ -1662,7 +1723,8 @@
      * À faire AVANT relayoutOutdated : une carte n'est rangée qu'une fois (a pose la version du moteur ;
      * une carte libre à jour avec le moteur précédent est marquée à jour, sans bouger). Le moteur suivant
      * range la carte avec la hiérarchie dérivée, identique à l'arbre d'origine.
-     * Cartes keepPos et cours « Atelier rangement » : jamais touchées (données d'entraînement du rangement).
+     * Cartes keepPos et cours « Atelier rangement » : jamais touchées (données d'entraînement du rangement) ;
+     * cartes arranged (disposition faite main) non plus.
      * Carte du plan d'un dossier : toujours en pyramide (seule l'étape b s'applique).
      */
     migrateLinks(maps = this.data.maps) {
@@ -1670,7 +1732,7 @@
       const E = R.layout && R.layout.ENGINE;
       let any = false;
       for (const m of maps) {
-        if ((m.linkVer || 0) >= LINK_VER || m.keepPos || atelier.has(m.courseId)) continue;
+        if ((m.linkVer || 0) >= LINK_VER || m.keepPos || m.arranged || atelier.has(m.courseId)) continue;
         const organic = (!m.layoutPick || m.layoutPick === 'organic') && (!m.layout || m.layout === 'organic');
         if (!organic && m.role !== 'plan') {
           if (m.nodes.length >= 2 && R.layout) {

@@ -3,9 +3,20 @@ name: pioneer-livre-vers-cours
 description: Transforme un livre, un PDF de cours, un polycopié ou des notes en un cours complet pour l'application Pioneer (JSON importable rangé selon le plan réel en dossiers, cartes du plan, cartes mentales typées, notes Markdown, relations libellées). À utiliser quand l'utilisateur fournit un document et demande des cartes, des fiches ou un cours Pioneer.
 ---
 
-# Pioneer — Compilateur Livre → Cours (v4.6)
+# Pioneer — Compilateur Livre → Cours (v4.7)
 
-La spécification complète est dans `pioneer_book_to_course_compiler_v4.6.json` (même dossier). **Lis-la en entier avant de commencer** (ordre conseillé : `how_to_read`), puis applique son `pipeline` P0 → P7 sans sauter de phase. Les `annexes` étalonnent le jugement ; elles ne priment jamais sur le reste.
+La spécification complète est dans `pioneer_book_to_course_compiler_v4.7.json` (même dossier). **Lis-la en entier avant de commencer** (ordre conseillé : `how_to_read`), puis applique son `pipeline` P0 → P7 sans sauter de phase. Les `annexes` étalonnent le jugement ; elles ne priment jamais sur le reste.
+
+## Nouveautés v4.7 — lecture en phrase (L15, prime sur la suite)
+
+Sur une carte de contenu, chaque arête d'arbre se lit comme une phrase : « titre du parent + libellé + titre de l'enfant ». Le lecteur doit comprendre la logique de la carte **avant** d'ouvrir une note.
+
+- **La racine nomme le sujet** : « Introduction au droit de la consommation », « La concurrence déloyale », jamais « Introduction » ou « Généralités » seul : toutes les phrases de la carte partent d'elle.
+- **Libellé = verbe ou groupe verbal** : « se définit par sa fonction : », « vise à », « s'est développé à partir de », « puise ses règles dans ». Jamais un nom nu (« fonction », « notion », « sources », « objectif », « essor », « date », « piste ») ni un article + nom (« les textes »). Une fourche prend aussi un verbe commun (« se compose de »).
+- **Titre d'enfant autonome** qui continue la phrase : pas de pronom en tête (« Il se détermine… »), pas de redite du parent.
+  - Mauvais : « Introduction » —fonction→ « Il se détermine par sa fonction : protéger le consommateur ».
+  - Bon : « Le droit de la consommation » —se définit par sa fonction :→ « Protéger le consommateur ».
+- Le validateur signale racine générique, libellé nominal et enfant-pronom (avertissements L15) ; 0 avertissement avant livraison.
 
 ## Nouveautés v4.6 — cartes du plan (priment sur la suite)
 
@@ -27,7 +38,7 @@ La spécification complète est dans `pioneer_book_to_course_compiler_v4.6.json`
   - Le titre donne la leçon centrale.
   - La note fait la synthèse de **tout l'essentiel** de la carte : chaque branche principale avec ses causes, conditions, méthodes et exceptions, reformulées et reliées entre elles. Pas de limite de mots : on doit pouvoir réviser la carte en ne lisant que cette note.
 - **Racine qui n'est pas un chapitre** (introduction, avant-propos, conclusion générale, thème) : type `notion`, titre court sans « Chapitre », sans numéro ni sous-titre.
-  - Pour l'introduction, le titre est exactement « Introduction ».
+  - Pour l'introduction, le titre nomme le sujet (« Introduction au droit de la consommation ») : jamais « Introduction » seul (v4.7).
   - Pioneer affiche une notion racine en grand titre central.
 - **Liens = renvois dans l'app** : dans Pioneer, tout lien est un **renvoi** (pointillé) par défaut. Continue d'émettre l'arbre en arêtes `tree` (et les vrais renvois en `link`) : à l'import, Pioneer range chaque carte de contenu avec cet arbre, puis convertit ses arêtes `tree` en renvois marqués `wasTree` ; la hiérarchie (plan, révision, « Ranger ») en est déduite à l'identique. Les règles ci-dessous (« la hiérarchie d'abord », budget de renvois) portent donc sur l'arbre que tu écris, pas sur le trait affiché.
 - **Disposition** : toute carte de contenu est rangée en « Libre (par défaut) » : ne pose pas de `layoutPick` (il serait ignoré ; seule la carte du plan reste en `"down"`). Garder le `retenir` en **dernier** enfant de la racine : l'ordre des enfants de la racine reste l'ordre de lecture des parties.
