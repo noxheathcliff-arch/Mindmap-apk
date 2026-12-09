@@ -57,48 +57,48 @@
           "id": "r",
           "type": "chapitre",
           "title": "Droit du travail",
-          "note": "Critère de division : le ==nombre d'acteurs en présence==. D'abord le salarié seul face à l'employeur, ensuite la collectivité des salariés face à l'employeur."
+          "note": "Le droit du travail se divise selon le ==nombre d'acteurs en présence== : le salarié seul face à l'employeur, puis la collectivité des salariés."
         },
         {
           "id": "a",
           "type": "lecon",
           "title": "Les relations individuelles de travail",
-          "note": "Pourquoi ici : le contrat de travail fait naître la relation de travail ; tout le droit collectif le présuppose. Le contrat ==prépare== [[Les relations collectives de travail]].",
+          "note": "**En bref :** le contrat de travail fait naître la relation entre un salarié et son employeur. Sa formation suppose un ==lien de subordination== ; sa rupture obéit à un régime protecteur.",
           "ref": "f-p1"
         },
         {
           "id": "a1",
           "type": "section",
           "title": "La formation du contrat de travail",
-          "note": "Pourquoi ici : on étudie la naissance du contrat avant sa fin. Sa formation ==prépare== [[La rupture du contrat de travail]].",
+          "note": "**En bref :** le contrat de travail existe dès que sont réunis une prestation, une rémunération et un ==lien de subordination==. Il se conclut en principe sans écrit, sauf pour le CDD et le temps partiel.",
           "ref": "f-p1-ch1"
         },
         {
           "id": "a2",
           "type": "section",
           "title": "La rupture du contrat de travail",
-          "note": "Pourquoi ici : la rupture clôt la vie du contrat ; ses règles protègent le salarié contre la ==perte de son emploi==.",
+          "note": "**En bref :** le CDI se rompt par licenciement, démission ou rupture conventionnelle. Le licenciement exige une ==cause réelle et sérieuse== et une procédure en trois temps.",
           "ref": "m-rupture"
         },
         {
           "id": "b",
           "type": "lecon",
           "title": "Les relations collectives de travail",
-          "note": "Pourquoi ici : seuls, les salariés pèsent peu ; ensemble, ils négocient et revendiquent. Ce droit s'ajoute au contrat sans le remplacer.",
+          "note": "**En bref :** ensemble, les salariés pèsent face à l'employeur. Ils dialoguent par leurs ==représentants== et, quand le dialogue échoue, recourent à la grève.",
           "ref": "f-p2"
         },
         {
           "id": "b1",
           "type": "section",
           "title": "La représentation du personnel",
-          "note": "Pourquoi ici : la représentation organise le ==dialogue permanent== avec l'employeur ; on la voit avant le conflit.",
+          "note": "**En bref :** les salariés s'expriment par le ==comité social et économique==, élu pour quatre ans dès onze salariés. Les syndicats représentatifs négocient les accords.",
           "ref": "m-representation"
         },
         {
           "id": "b2",
           "type": "section",
           "title": "La grève",
-          "note": "Pourquoi ici : la grève est l'arme du conflit ouvert. Elle ==complète== [[La représentation du personnel]] ; elle ==se distingue de== [[La rupture du contrat de travail]] : elle suspend le contrat sans le rompre.",
+          "note": "**En bref :** la grève, cessation de travail ==collective et concertée==, suspend le contrat sans le rompre. Aucun licenciement pour fait de grève, sauf faute lourde.",
           "ref": "m-greve"
         },
         {
@@ -114,77 +114,70 @@
           "from": "r",
           "to": "a",
           "kind": "tree",
-          "label": ""
+          "label": "part du salarié seul face à l'employeur dans"
         },
         {
           "id": "e-a1",
           "from": "a",
           "to": "a1",
           "kind": "tree",
-          "label": ""
+          "label": "suit le contrat de sa naissance avec"
         },
         {
           "id": "e-a2",
           "from": "a",
           "to": "a2",
           "kind": "tree",
-          "label": ""
+          "label": "jusqu'à sa fin avec"
         },
         {
           "id": "e-b",
           "from": "r",
           "to": "b",
           "kind": "tree",
-          "label": ""
+          "label": "élargit ensuite à la collectivité des salariés dans"
         },
         {
           "id": "e-b1",
           "from": "b",
           "to": "b1",
           "kind": "tree",
-          "label": ""
+          "label": "organise d'abord le dialogue par"
         },
         {
           "id": "e-b2",
           "from": "b",
           "to": "b2",
           "kind": "tree",
-          "label": ""
+          "label": "réserve le conflit ouvert à"
         },
         {
           "id": "e-f",
           "from": "r",
           "to": "f",
           "kind": "tree",
-          "label": ""
+          "label": "se lit d'un bout à l'autre grâce au"
         },
         {
-          "id": "l1",
+          "id": "m-plan-l1",
           "from": "a",
           "to": "b",
           "kind": "link",
-          "label": "prépare"
+          "label": "le salarié isolé pesant peu, cède la place à l'action commune :"
         },
         {
-          "id": "l2",
+          "id": "m-plan-l2",
           "from": "a1",
           "to": "a2",
           "kind": "link",
-          "label": "prépare"
+          "label": "un contrat valablement formé peut ensuite prendre fin :"
         },
         {
-          "id": "l3",
-          "from": "b2",
-          "to": "b1",
+          "id": "m-plan-l3",
+          "from": "b1",
+          "to": "b2",
           "kind": "link",
-          "label": "complète"
-        },
-        {
-          "id": "l4",
-          "from": "b2",
-          "to": "a2",
-          "kind": "link",
-          "label": "se distingue de"
+          "label": "quand le dialogue avec les élus échoue, laisse place à"
         }
       ]
     },
@@ -203,20 +196,20 @@
           "id": "r",
           "type": "chapitre",
           "title": "Les relations individuelles de travail",
-          "note": "Critère : la ==vie du contrat==, de sa naissance à sa fin."
+          "note": "Les relations individuelles suivent la ==vie du contrat==, de sa naissance à sa fin."
         },
         {
           "id": "a",
           "type": "lecon",
           "title": "La formation du contrat de travail",
-          "note": "Pourquoi ici : un contrat doit être valablement formé avant de pouvoir être rompu. Sa formation ==prépare== [[La rupture du contrat de travail]].",
+          "note": "**En bref :** le contrat de travail existe dès que sont réunis une prestation, une rémunération et un ==lien de subordination==. Il se conclut en principe sans écrit, sauf pour le CDD et le temps partiel.",
           "ref": "f-p1-ch1"
         },
         {
           "id": "b",
           "type": "lecon",
           "title": "La rupture du contrat de travail",
-          "note": "Pourquoi ici : dernier temps de la relation, la rupture est le moment où le salarié a le plus besoin de ==protection==.",
+          "note": "**En bref :** le CDI se rompt par licenciement, démission ou rupture conventionnelle. Le licenciement exige une ==cause réelle et sérieuse== et une procédure en trois temps.",
           "ref": "m-rupture"
         }
       ],
@@ -226,21 +219,21 @@
           "from": "r",
           "to": "a",
           "kind": "tree",
-          "label": ""
+          "label": "commencent par la naissance du contrat :"
         },
         {
           "id": "e-b",
           "from": "r",
           "to": "b",
           "kind": "tree",
-          "label": ""
+          "label": "s'achèvent sur la fin du contrat :"
         },
         {
-          "id": "l1",
+          "id": "m-plan-p1-l1",
           "from": "a",
           "to": "b",
           "kind": "link",
-          "label": "prépare"
+          "label": "un contrat valablement formé peut ensuite prendre fin :"
         }
       ]
     },
@@ -259,20 +252,20 @@
           "id": "r",
           "type": "chapitre",
           "title": "La formation du contrat de travail",
-          "note": "Critère : le ==fond== (ce que le contrat doit réunir), puis la ==forme== (comment il se conclut)."
+          "note": "La formation du contrat se juge sur le ==fond==, ce qu'il doit réunir, puis sur la ==forme==, la manière de le conclure."
         },
         {
           "id": "a",
           "type": "lecon",
           "title": "Les conditions de fond",
-          "note": "Pourquoi ici : la validité du contrat se juge d'abord sur ce qu'il contient ; c'est aussi là qu'on le reconnaît.",
+          "note": "**En bref :** le contrat existe dès que ses ==trois éléments== sont réunis, la subordination étant décisive. Il n'est valable qu'avec un consentement, une capacité et un contenu licite ; l'essai éventuel doit être stipulé.",
           "ref": "m-fond"
         },
         {
           "id": "b",
           "type": "lecon",
           "title": "La forme du contrat",
-          "note": "Pourquoi ici : le principe est la liberté de forme ; l'écrit n'est qu'une exception. La forme ==complète== [[Les conditions de fond]].",
+          "note": "**En bref :** le contrat de travail est en principe ==consensuel==. L'écrit n'est exigé que pour le CDD, sous peine de requalification, et pour le temps partiel.",
           "ref": "m-forme"
         }
       ],
@@ -282,21 +275,21 @@
           "from": "r",
           "to": "a",
           "kind": "tree",
-          "label": ""
+          "label": "exige d'abord ce que le contrat doit réunir :"
         },
         {
           "id": "e-b",
           "from": "r",
           "to": "b",
           "kind": "tree",
-          "label": ""
+          "label": "règle ensuite la manière de le conclure :"
         },
         {
-          "id": "l1",
-          "from": "b",
-          "to": "a",
+          "id": "m-plan-ch1-l1",
+          "from": "a",
+          "to": "b",
           "kind": "link",
-          "label": "complète"
+          "label": "une fois le contenu valable, reste à savoir s'il faut un écrit :"
         }
       ]
     },
@@ -315,20 +308,20 @@
           "id": "r",
           "type": "chapitre",
           "title": "Les relations collectives de travail",
-          "note": "Critère : les deux voies de l'action collective, le ==dialogue organisé== puis le ==conflit==."
+          "note": "L'action collective prend deux voies : le ==dialogue organisé==, puis le conflit ouvert."
         },
         {
           "id": "a",
           "type": "lecon",
           "title": "La représentation du personnel",
-          "note": "Pourquoi ici : avant tout conflit, les salariés s'expriment par leurs représentants élus et par les syndicats.",
+          "note": "**En bref :** les salariés s'expriment par le ==comité social et économique==, élu pour quatre ans dès onze salariés. Les syndicats représentatifs, qui pèsent au moins 10 % des suffrages, négocient les accords.",
           "ref": "m-representation"
         },
         {
           "id": "b",
           "type": "lecon",
           "title": "La grève",
-          "note": "Pourquoi ici : quand le dialogue échoue, reste l'arrêt collectif du travail. La grève ==complète== [[La représentation du personnel]].",
+          "note": "**En bref :** la grève est une cessation de travail ==collective et concertée== pour des revendications professionnelles. Elle suspend le contrat sans le rompre et interdit tout licenciement pour fait de grève, sauf faute lourde.",
           "ref": "m-greve"
         }
       ],
@@ -338,21 +331,21 @@
           "from": "r",
           "to": "a",
           "kind": "tree",
-          "label": ""
+          "label": "passent d'abord par le dialogue avec"
         },
         {
           "id": "e-b",
           "from": "r",
           "to": "b",
           "kind": "tree",
-          "label": ""
+          "label": "recourent en dernier ressort à"
         },
         {
-          "id": "l1",
-          "from": "b",
-          "to": "a",
+          "id": "m-plan-p2-l1",
+          "from": "a",
+          "to": "b",
           "kind": "link",
-          "label": "complète"
+          "label": "quand le dialogue avec les élus échoue, laisse place à"
         }
       ]
     },

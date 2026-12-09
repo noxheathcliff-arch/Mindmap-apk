@@ -417,7 +417,10 @@
       const f = S.folder(n.ref);
       if (f) return { href: '#/dossier/' + f.id, label: 'Ouvrir ' + (f.label || 'le dossier') };
       const m = S.map(n.ref);
-      return m ? { href: '#/carte/' + m.id, label: 'Ouvrir ' + (m.label || 'la carte') } : null;
+      if (!m) return null;
+      // unité rangée dans une carte partagée : ouvrir la carte sur son nœud
+      if (n.refNode && S.node(m, n.refNode)) return { href: '#/carte/' + m.id + '?n=' + n.refNode, label: 'Ouvrir dans ' + (m.label || 'la carte') };
+      return { href: '#/carte/' + m.id, label: 'Ouvrir ' + (m.label || 'la carte') };
     }
 
     /** Apparence, typographie, teinte et forme réglées (R.store.styleOf) → classes et variables CSS du nœud */
@@ -449,7 +452,7 @@
       const sty = ctx.style;
       const pre = sty.prefix ? ctx.pre : '';
       const ssig = [sty.look, sty.fontKey, sty.fs, sty.bold, sty.color || '', sty.w, sty.h, sty.r === null ? '' : sty.r].join('|');
-      const sig = [n.type, n.title, n.em, !!n.note.trim(), n.review.rating, n.collapsed, ctx.childCount, n.logic, ctx.kicker, n.ref || '',
+      const sig = [n.type, n.title, n.em, !!n.note.trim(), n.review.rating, n.collapsed, ctx.childCount, n.logic, ctx.kicker, n.ref || '', n.refNode || '',
         bs ? `${bs.reviewable}/${Math.round(bs.progress * 100)}` : '', pre].join('|');
       if (el._type !== n.type) {
         if (el._type) el.classList.remove('t-' + el._type, 'rank-' + (S.TYPES[el._type].rank || 0));

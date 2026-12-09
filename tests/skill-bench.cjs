@@ -46,7 +46,7 @@ console.log('Skill : ' + path.basename(file) + ' (version ' + skill.version + ')
 
 check('version 4 et fichier choisi par le tri', () => {
   ok(/^4\./.test(skill.version), 'version ' + skill.version);
-  ok(path.basename(file) === 'pioneer_book_to_course_compiler_v4.5.json', path.basename(file));
+  ok(path.basename(file) === 'pioneer_book_to_course_compiler_v4.6.json', path.basename(file));
 });
 
 check('pipeline : P3 (carte de compréhension), P3c, P6a présents et ordonnés', () => {
@@ -165,7 +165,7 @@ const folderEx = () => JSON.parse(folderText);
 check('cours en dossiers : spec (course_architecture, architecture_maps, envelope folders)', () => {
   ok(skill.course_architecture && skill.course_architecture.leaf_rule, 'course_architecture.leaf_rule');
   const am = JSON.stringify(skill.architecture_maps || {});
-  ok(/prépare/.test(am) && /se distingue de/.test(am) && /peigne/.test(am) && /Pourquoi ici/.test(am), 'architecture_maps : vocabulaire fermé, peigne, « Pourquoi ici »');
+  ok(/En bref/.test(am) && /refNode/.test(am) && /peigne/.test(am) && /génériques interdits/.test(am) && !/Pourquoi ici/.test(am), 'architecture_maps : En bref, refNode, peigne, libellés génériques');
   ok(/"folders":\[/.test(skill.target_format.envelope) && skill.target_format.folder, 'target_format sans folders');
 });
 
@@ -250,7 +250,7 @@ check('validateur Python : exercices absents, nœud non couvert, mauvais rang, v
   ok(r.code === 0 && warnings(r.out).some((l) => /position 1/.test(l)), r.out.trim());
 });
 
-check('validateur Python : plan absent, peigne, renvoi cassé et lien hors vocabulaire signalés', () => {
+check('validateur Python : plan absent, peigne, renvoi cassé, refNode cassé et libellé générique signalés', () => {
   const noPlan = folderEx(); noPlan.maps = noPlan.maps.filter((m) => m.id !== 'm-plan');
   let r = validate(noPlan, 'sans-plan');
   ok(r.code === 1 && /carte du plan absente/.test(r.out), 'plan absent : ' + r.out.trim());
@@ -264,7 +264,17 @@ check('validateur Python : plan absent, peigne, renvoi cassé et lien hors vocab
   bp.edges.find((e) => e.kind === 'link').label = 'voir aussi';
   r = validate(bad, 'renvoi');
   ok(r.code === 1 && /ref vers une unité absente/.test(r.out), 'renvoi cassé : ' + r.out.trim());
-  ok(warnings(r.out).some((l) => /hors vocabulaire/.test(l)), 'lien hors vocabulaire : ' + r.out.trim());
+  ok(warnings(r.out).some((l) => /générique/.test(l)), 'libellé générique : ' + r.out.trim());
+  const gen = folderEx(); const gp = gen.maps.find((m) => m.id === 'm-plan');
+  gp.edges.find((e) => e.kind === 'tree' && e.label).label = 'prépare';
+  r = validate(gen, 'arbre-generique');
+  ok(warnings(r.out).some((l) => /générique/.test(l)), 'arête d’arbre générique : ' + r.out.trim());
+  const rn = folderEx(); const rp = rn.maps.find((m) => m.id === 'm-plan');
+  const u = rp.nodes.find((n) => n.ref && rn.maps.some((m) => m.id === n.ref));
+  ok(u, 'exemple sans unité qui vise une carte');
+  u.refNode = 'nœud-absent';
+  r = validate(rn, 'refnode');
+  ok(r.code === 1 && /refNode/.test(r.out), 'refNode cassé : ' + r.out.trim());
 });
 
 check('v4.4 : type paragraphe et libellés jusqu’à 80 caractères (spec, validateur, Pioneer)', () => {

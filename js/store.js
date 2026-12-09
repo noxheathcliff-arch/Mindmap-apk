@@ -465,6 +465,8 @@
         logic: n.logic === 'et' || n.logic === 'ou' ? n.logic : null,
         // renvoi vers une unité du cours (dossier ou carte) : nœud d'une carte du plan
         ...(n.ref ? { ref: String(n.ref) } : {}),
+        // et, pour une carte, le nœud précis où ouvrir (une unité du plan rangée dans une carte partagée)
+        ...(n.ref && n.refNode ? { refNode: String(n.refNode) } : {}),
         // mise en relief : un fragment du titre à retenir (« une ou plusieurs »)
         ...(n.em && String(n.title ?? '').toLowerCase().includes(String(n.em).toLowerCase()) ? { em: String(n.em).slice(0, 60) } : {}),
         // apparence propre au nœud : couleur, dimensions, arrondi, police, corps, gras, préfixe numéroté
@@ -556,7 +558,9 @@
     for (const c of out.courses) delete c._orphans;
     {
       const units = new Set([...out.folders.map((f) => f.id), ...out.maps.map((m) => m.id)]);
-      for (const m of out.maps) for (const n of m.nodes) if (n.ref && !units.has(n.ref)) { delete n.ref; note('brokenRefs'); }
+      for (const m of out.maps) for (const n of m.nodes) if (n.ref && !units.has(n.ref)) { delete n.ref; delete n.refNode; note('brokenRefs'); }
+      const byId = new Map(out.maps.map((m) => [m.id, m]));
+      for (const m of out.maps) for (const n of m.nodes) if (n.refNode && !(byId.get(n.ref) || { nodes: [] }).nodes.some((x) => x.id === n.refNode)) delete n.refNode;
     }
     if (d.settings && typeof d.settings === 'object') {
       out.settings.theme = ['system', 'light', 'dark'].includes(d.settings.theme) ? d.settings.theme : 'system';
@@ -986,7 +990,7 @@
       const patch = { courseId, folderId: fid, order: this.nextOrder(courseId, fid) };
       if (m.role === 'plan') delete m.role; // le plan déplacé n'est plus le plan de son ancien dossier
       // les renvois du plan restent valables dans le même cours ; ailleurs ils n'ont plus de sens
-      if (courseId !== m.courseId) for (const n of m.nodes) delete n.ref;
+      if (courseId !== m.courseId) for (const n of m.nodes) { delete n.ref; delete n.refNode; }
       this.updateMap(id, patch);
     },
 
