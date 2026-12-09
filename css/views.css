@@ -1344,20 +1344,27 @@ a.resume:active { transform: scale(.985); }
 .move-tree .choice-sub { font: var(--body-s); }
 .move-ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--surface-container-highest); color: var(--on-surface-variant); }
 
-/* ---- Sommaire (dialogue) : l'arbre du plan + la recherche dedans --------- */
-.dialog.sommaire { width: min(620px, 100%); padding-bottom: var(--sp-4); }
-.dialog.sommaire .dialog-actions { margin-top: var(--sp-3); }
-.som { display: grid; gap: var(--sp-3); }
-.som-course { display: flex; align-items: center; gap: var(--sp-2); font: var(--title-s); color: var(--on-surface-variant); margin-top: calc(-1 * var(--sp-2)); }
+/* ---- Sommaire (dialogue) : l'arbre du plan + la recherche dedans ---------
+   M3 : titre et recherche fixes, seule la liste défile. Un trait apparaît
+   sous l'en-tête dès que la liste passe dessous (pas de champ qui flotte). */
+.dialog.sommaire { width: min(620px, 100%); height: min(720px, calc(100dvh - 48px)); display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.dialog.sommaire .dialog-title { flex: none; font: var(--headline-s); margin: 0; padding: var(--sp-6) var(--sp-6) var(--sp-2); }
+.dialog.sommaire .dialog-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dialog.sommaire .dialog-actions { flex: none; margin: 0; padding: var(--sp-3) var(--sp-6) var(--sp-4); border-top: 1px solid var(--outline-variant); }
+.som { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.som-head { flex: none; display: grid; gap: var(--sp-3); padding: 0 var(--sp-6) var(--sp-3); border-bottom: 1px solid transparent; transition: border-color var(--dur-effects) var(--effects); }
+.som-head.lifted { border-bottom-color: var(--outline-variant); }
+.som-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-2) var(--sp-4) var(--sp-4); }
+.som-course { display: flex; align-items: center; gap: var(--sp-2); font: var(--title-s); color: var(--on-surface-variant); margin: 0; }
+.som-course > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .som-search {
-  position: sticky; top: calc(-1 * var(--sp-6)); z-index: 1;
   display: flex; align-items: center; gap: var(--sp-2);
-  height: 48px; padding: 0 var(--sp-4); border-radius: 999px;
+  height: 56px; padding: 0 var(--sp-4); border-radius: 999px;
   background: var(--surface-container-highest); color: var(--on-surface-variant);
-  box-shadow: 0 0 0 6px var(--surface-container-high);
 }
 .som-q { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font: var(--body-l); color: var(--on-surface); }
-.som-search:focus-within { outline: 2px solid var(--primary); }
+.som-q::placeholder { color: var(--on-surface-variant); }
+.som-search:focus-within { outline: 2px solid var(--primary); outline-offset: -2px; }
 .som-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-text); }
 .som-list.nested { margin: 2px 0 var(--sp-1) 22px; padding-left: var(--sp-2); border-left: 2px solid var(--outline-variant); }
 .som-item {
@@ -1378,8 +1385,10 @@ a.resume:active { transform: scale(.985); }
 .som-title { font: var(--body-m); overflow-wrap: anywhere; }
 .som-tree > .som-list > li.som-f > .som-item .som-title { font: var(--title-s); }
 .som-tree > .som-list > li.som-f > .som-item .som-num { background: var(--primary-container); color: var(--on-primary-container); }
-.som-item.plan .som-num { background: var(--primary-container); color: var(--on-primary-container); }
-.som-item.plan .som-label { color: var(--primary); }
+.som-item.plan { min-height: 36px; color: var(--primary); }
+.som-item.plan .som-num { min-width: 30px; height: 26px; background: none; color: var(--primary); }
+.som-item.plan .som-title { font: var(--label-l); }
+.som-item.plan .som-label { color: var(--on-surface-variant); }
 .som-item.path .som-num { background: var(--primary); color: var(--on-primary); }
 .som-item.cur { background: var(--secondary-container); color: var(--on-secondary-container); }
 .som-item.cur .som-label { color: inherit; }
@@ -1393,12 +1402,17 @@ a.resume:active { transform: scale(.985); }
 .som-path { display: flex; flex-wrap: wrap; gap: 4px; }
 .chip-path { padding: 1px 8px; border-radius: 6px; font: var(--label-s); background: var(--surface-container-highest); color: var(--on-surface-variant); }
 .som-empty { padding: var(--sp-6) 0; text-align: center; font: var(--body-m); color: var(--on-surface-variant); }
-/* en compact : une feuille qui monte du bas, à portée de pouce */
+/* en compact : une feuille qui monte du bas, à portée de pouce, poignée M3 */
 @media (max-width: 599.98px) {
   .dialog-wrap:has(> .dialog.sommaire) { align-items: end; padding: 0; }
-  .dialog.sommaire { width: 100%; max-height: 88dvh; border-radius: var(--shape-xl) var(--shape-xl) 0 0; padding: var(--sp-5) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
-  .dialog.sommaire .som-search { top: calc(-1 * var(--sp-5)); }
+  .dialog.sommaire { width: 100%; height: 88dvh; border-radius: var(--shape-xl) var(--shape-xl) 0 0; }
+  .dialog.sommaire::before { content: ""; flex: none; align-self: center; width: 32px; height: 4px; margin: var(--sp-4) 0 0; border-radius: 2px; background: var(--on-surface-variant); opacity: .4; }
+  .dialog.sommaire .dialog-title { padding: var(--sp-3) var(--sp-4) var(--sp-2); }
+  .som-head { padding: 0 var(--sp-4) var(--sp-3); }
+  .som-scroll { padding: var(--sp-2) var(--sp-2) var(--sp-4); }
+  .dialog.sommaire .dialog-actions { padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom)); }
 }
+
 
 /* ==========================================================================
    Intérieur d'un cours — Material 3 (v4.0.5)

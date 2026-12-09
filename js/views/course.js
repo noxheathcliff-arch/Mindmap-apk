@@ -200,12 +200,17 @@
     const entry = (href, num, label, title, { cur, path, plan, meta } = {}) =>
       h('a.som-item', { href, onclick: go(href), class: (cur ? 'cur ' : '') + (path ? 'path ' : '') + (plan ? 'plan' : ''), 'aria-current': cur ? 'page' : null },
         h('span.som-num', plan ? R.icon('outline', 16) : num),
-        h('span.som-txt', label ? h('span.som-label', label) : null, h('span.som-title', title)),
+        h('span.som-txt', label && label !== num ? h('span.som-label', label) : null, h('span.som-title', title)),
         meta || null);
     const walk = (fid, depth) => {
       const { items, plan } = S.unitsIn(courseId, fid);
       const ul = h('ul.som-list', { class: depth ? 'nested' : '' });
-      if (plan) ul.appendChild(h('li', entry('#/carte/' + plan.id, '', fid ? 'Plan ' + KIND_OF[(S.folder(fid) || {}).kind || 'autre'] : 'Plan du cours', plan.title, { plan: true, cur: mapId === plan.id })));
+      if (plan) {
+        // ligne compacte : « Plan de la partie » suffit, le titre générique « Plan » faisait doublon
+        const kindName = fid ? 'Plan ' + KIND_OF[(S.folder(fid) || {}).kind || 'autre'] : 'Plan du cours';
+        const own = plan.title && !/^plan( du cours)?$/i.test(plan.title.trim()) ? plan.title : null;
+        ul.appendChild(h('li', entry('#/carte/' + plan.id, '', own ? kindName : null, own || kindName, { plan: true, cur: mapId === plan.id })));
+      }
       let nf = 0, nm = 0;
       for (const x of items) {
         if (x.folder) {
@@ -261,10 +266,13 @@
     };
     q.addEventListener('input', U.debounce(search, 80));
 
-    const body = h('div.som',
+    // en-tête fixe (cours + recherche) au-dessus d'une liste qui défile seule (M3 : en-tête fixe, corps défilant)
+    const scroller = h('div.som-scroll', tree, results);
+    const head = h('div.som-head',
       h('p.som-course', R.courseArt.mark(c, { size: 'sm' }), h('span', c.title)),
-      h('label.som-search', R.icon('search', 20), q),
-      tree, results);
+      h('label.som-search', R.icon('search', 20), q));
+    scroller.addEventListener('scroll', () => head.classList.toggle('lifted', scroller.scrollTop > 2), { passive: true });
+    const body = h('div.som', head, scroller);
     ui.dialog({
       title: 'Sommaire', body, cls: 'sommaire', origin: from,
       actions: [{ label: 'Fermer', value: undefined }],
