@@ -204,6 +204,44 @@
     });
   };
 
+  /* Tirer une feuille du bas vers le bas depuis son contenu (pas seulement la poignée).
+     Au doigt seulement ; le geste n'est pris que s'il part vers le bas et que la zone qui défile
+     sous le doigt est déjà tout en haut — sinon c'est un défilement normal. Jamais depuis un champ,
+     un curseur ou un élément .no-pull. Événements touch (non passifs) : on peut empêcher le
+     défilement natif au premier mouvement, ce que les pointer events ne permettent pas. */
+  ui.sheetPull = function (root, { begin, drag, release, skip = '' }) {
+    let t = null;
+    const scrollable = (el) => {
+      for (let n = el; n && n !== root.parentNode; n = n.parentElement) {
+        if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return n;
+      }
+      return null;
+    };
+    root.addEventListener('touchstart', (e) => {
+      t = null;
+      if (e.touches.length !== 1) return;
+      const g = e.target instanceof Element ? e.target : null;
+      if (!g || g.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""], .no-pull' + (skip ? ', ' + skip : ''))) return;
+      const p = e.touches[0];
+      t = { x: p.clientX, y: p.clientY, on: false, sc: scrollable(g) };
+    }, { passive: true });
+    root.addEventListener('touchmove', (e) => {
+      if (!t) return;
+      const p = e.touches[0], dx = p.clientX - t.x, dy = p.clientY - t.y;
+      if (!t.on) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (dy <= 0 || Math.abs(dx) > dy || (t.sc && t.sc.scrollTop > 0)) { t = null; return; }
+        t.on = true;
+        begin(t.y);
+      }
+      if (e.cancelable) e.preventDefault();
+      drag(p.clientY);
+    }, { passive: false });
+    const end = () => { if (t && t.on) release(); t = null; };
+    root.addEventListener('touchend', end);
+    root.addEventListener('touchcancel', end);
+  };
+
   /* Feuille du bas (dialogue `sheet`) : même manipulation directe que la note de l'éditeur
      — monte en entier (ressort tiroir), suivi 1:1 à la poignée, butée nette en haut,
      — au relâchement, projection avec la vitesse du doigt, ressort vers plein / mi-hauteur / fermé,
@@ -237,22 +275,26 @@
     box.style.transition = 'none';
     scrim.style.animation = 'none';
     requestAnimationFrame(() => { Hf = box.offsetHeight; put(H()); springTo('full'); });
-    grip.addEventListener('pointerdown', (e) => {
-      if (e.button > 0 || e.target.closest('button, input')) return;
+    const begin = (cy) => {
       if (stop) { stop(); stop = null; setStop(null); }
       dragging = true; moved = false;
       unsettle();
-      startY = e.clientY; y0 = y;
-      vt.reset(); vt.add(0, e.clientY);
+      startY = cy; y0 = y;
+      vt.reset(); vt.add(0, cy);
       box.style.transition = 'none';
+    };
+    const drag = (cy) => {
+      if (!dragging) return;
+      if (Math.abs(cy - startY) > 4) moved = true;
+      vt.add(0, cy);
+      put(Math.max(0, y0 + cy - startY)); // butée nette en plein écran
+    };
+    grip.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || e.target.closest('button, input')) return;
+      begin(e.clientY);
       grip.setPointerCapture(e.pointerId);
     });
-    grip.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      if (Math.abs(e.clientY - startY) > 4) moved = true;
-      vt.add(0, e.clientY);
-      put(Math.max(0, y0 + e.clientY - startY)); // butée nette en plein écran
-    });
+    grip.addEventListener('pointermove', (e) => drag(e.clientY));
     const up = () => {
       if (!dragging) return;
       dragging = false;
@@ -265,6 +307,8 @@
     };
     grip.addEventListener('pointerup', up);
     grip.addEventListener('pointercancel', up);
+    // tout le contenu se tire aussi vers le bas, quand il est défilé tout en haut
+    ui.sheetPull(box, { begin, drag, release: up, skip: '.sheet-top' });
   }
 
   function trapFocus(e, box) {

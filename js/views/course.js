@@ -274,7 +274,7 @@
     scroller.addEventListener('scroll', () => head.classList.toggle('lifted', scroller.scrollTop > 2), { passive: true });
     const body = h('div.som', head, scroller);
     ui.dialog({
-      title: 'Sommaire', body, cls: 'sommaire', origin: from,
+      title: 'Sommaire', body, cls: 'sommaire', origin: from, sheet: true,
       actions: [{ label: 'Fermer', value: undefined }],
       onOpen: (box, cl) => {
         close = () => cl(undefined);

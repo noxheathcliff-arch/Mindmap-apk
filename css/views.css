@@ -1422,6 +1422,10 @@ a.resume:active { transform: scale(.985); }
   .som-head { padding: 0 var(--sp-4) var(--sp-3); }
   .som-scroll { padding: var(--sp-2) var(--sp-2) var(--sp-4); }
   .dialog.sommaire .dialog-actions { padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom)); }
+  /* vraie feuille (ui.dialog sheet) : la poignée est celle de .sheet-top, qu'on tire vers le bas */
+  .dialog.sommaire.as-sheet { animation: none; transform: translateY(100%); will-change: transform; }
+  .dialog.sommaire.as-sheet::before { content: none; }
+  .dialog.sommaire.as-sheet .sheet-top .dialog-title { padding: 0 var(--sp-4) var(--sp-2); }
 }
 
 

@@ -4070,23 +4070,27 @@
         return { full: 0, half: Math.max(0, H - window.innerHeight * 0.52), closed: H };
       };
       const currentY = () => pane.getBoundingClientRect().top - (window.innerHeight - pane.offsetHeight);
-      const onDownH = (e) => {
-        if (paneMode() !== 'bottom') return;
+      const begin = (cy) => {
         if (springStop) { springStop(); springStop = null; }
         dragging = true; moved = false;
-        startY = e.clientY;
+        startY = cy;
         y0 = y = currentY();
-        vt.reset(); vt.add(0, e.clientY);
+        vt.reset(); vt.add(0, cy);
         pane.classList.add('no-anim');
         pane.style.transform = `translateY(${y}px)`;
+      };
+      const onDownH = (e) => {
+        if (paneMode() !== 'bottom') return;
+        begin(e.clientY);
         paneHandle.setPointerCapture(e.pointerId);
       };
-      const onMoveH = (e) => {
+      const onMoveH = (e) => drag(e.clientY);
+      const drag = (cy) => {
         if (!dragging) return;
-        const raw = y0 + e.clientY - startY;
-        if (Math.abs(e.clientY - startY) > 4) moved = true;
+        const raw = y0 + cy - startY;
+        if (Math.abs(cy - startY) > 4) moved = true;
         y = Math.max(0, raw); // butée nette en plein écran
-        vt.add(0, e.clientY);
+        vt.add(0, cy);
         pane.style.transform = `translateY(${y}px)`;
       };
       const onUpH = () => {
@@ -4122,6 +4126,11 @@
       paneHandle.addEventListener('pointermove', onMoveH);
       paneHandle.addEventListener('pointerup', onUpH);
       paneHandle.addEventListener('pointercancel', onUpH);
+      // tirer la note vers le bas depuis son contenu (hors texte éditable), quand elle est défilée en haut
+      ui.sheetPull(pane, {
+        begin: (cy) => { if (paneMode() === 'bottom') begin(cy); },
+        drag, release: onUpH, skip: '.sheet-handle',
+      });
     })();
 
     /* ------------------------------------------------------------------ */
