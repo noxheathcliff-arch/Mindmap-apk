@@ -62,8 +62,10 @@
 .streak-chip {
   display: none; align-items: center; gap: 4px; height: 32px; padding: 0 var(--sp-3) 0 var(--sp-2); margin-right: var(--sp-1);
   border: 0; border-radius: 16px; background: var(--surface-container-high); color: var(--on-surface-variant);
-  font: var(--label-l); font-variant-numeric: tabular-nums; cursor: pointer;
+  font: var(--label-l); font-variant-numeric: tabular-nums; cursor: pointer; position: relative;
 }
+/* cible tactile 48 px (DESIGN §4.3) sans grossir la puce */
+.streak-chip::after { content: ""; position: absolute; inset: -8px 0; }
 .streak-chip.lit { background: var(--tertiary-container); color: var(--on-tertiary-container); }
 .streak-chip.lit svg { fill: currentColor; }
 @media (max-width: 599.98px) { .streak-chip { display: inline-flex; } }
@@ -247,7 +249,8 @@
   .fiche-band { padding: var(--sp-3) 0 0 var(--sp-3); gap: 0; }
   .fiche-title { font: var(--title-s); font-size: 15px; line-height: 20px; }
   .fiche-sub { font-size: 11px; line-height: 16px; }
-  .fiche-more { width: 36px; height: 36px; margin-top: -8px; }
+  /* 48 px de cible, même encombrement qu'avant (marges négatives) */
+  .fiche-more { width: 48px; height: 48px; margin: -14px -6px -6px; }
   .fiche-foot { padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3); gap: var(--sp-2); }
   .fiche-meta { font-size: 11px; }
   .fiche-meter { font-size: 11px; }
@@ -260,7 +263,10 @@
   .fiche-count { position: absolute; top: -6px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px;
     background: var(--c-pc); color: var(--c-onpc); box-shadow: 0 0 0 2px var(--c-onpc); font-size: 11px; pointer-events: none; }
   /* sans libellé : bouton icône rond, le + au centre exact */
-  .btn-tonal.fiche-cta { width: 36px; height: 36px; padding: 0; gap: 0; justify-content: center; }
+  .btn-tonal.fiche-cta { width: 36px; height: 36px; padding: 0; gap: 0; justify-content: center; overflow: visible; }
+  /* cible tactile 48 px autour du rond visible */
+  .btn-filled.fiche-cta::after, .btn-tonal.fiche-cta::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+  .btn-tonal.fiche-cta::after { inset: -6px; }
   .btn-tonal.fiche-cta .btn-label, .btn-tonal.fiche-cta > span:not(.ic) { display: none; }
 }
 
@@ -303,7 +309,10 @@
 .map-row .thumb { width: 88px; height: 56px; flex: none; border-radius: var(--shape-m); background: var(--surface-container-high); padding: 4px; }
 .map-row-body { flex: 1; min-width: 0; display: grid; gap: var(--space-text); }
 .map-row-title { font: var(--title-m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.map-row-meta { font: var(--body-s); color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-row-meta { display: flex; min-width: 0; font: var(--body-s); color: var(--on-surface-variant); white-space: nowrap; }
+.map-row-meta > span { flex: none; }
+.map-row-meta > span + span::before { content: ' · '; white-space: pre; }
+.map-row-meta > .mrm-course { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } /* le cours se tronque, jamais le nombre */
 .map-row-end { padding-right: var(--sp-2); }
 .thumb svg { width: 100%; height: 100%; }
 
@@ -632,8 +641,9 @@
 /* posé sur primary-container : options sur la surface la plus claire, l'option choisie en primary
    (secondary-container y serait presque invisible, même teinte que le fond) */
 .hub-size .seg-btn { min-width: 64px; background: var(--surface-container-lowest); color: var(--on-surface); }
-:root[data-theme="dark"] .hub-size .seg-btn { background: var(--surface-container-highest); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hub-size .seg-btn { background: var(--surface-container-highest); } }
+/* l'option choisie garde son « primary » : sinon la règle sombre (plus spécifique) l'éteint */
+:root[data-theme="dark"] .hub-size .seg-btn:not([aria-checked="true"]) { background: var(--surface-container-highest); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hub-size .seg-btn:not([aria-checked="true"]) { background: var(--surface-container-highest); } }
 .hub-size .seg-btn[aria-checked="true"] { background: var(--primary); color: var(--on-primary); }
 .hub-cta { height: 56px; font: var(--title-m); }
 .hub-side.only-narrow { display: grid; gap: var(--sp-3); }
@@ -668,7 +678,8 @@
 .fc-col.zero .fc-bar { background: var(--secondary-container); height: 6px; border-radius: 3px; }
 .fc-col.is-today .fc-n, .fc-col.is-today .fc-l { color: var(--primary); font-weight: 700; }
 .fc-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); padding-top: var(--sp-1); }
-.fc-key { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 2px 8px 2px 4px; border-radius: var(--shape-full); font: var(--label-m); color: var(--on-surface-variant); }
+.fc-key { position: relative; display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; max-width: 100%; padding: 4px 8px 4px 4px; border-radius: var(--shape-full); font: var(--label-m); color: var(--on-surface-variant); }
+.fc-key::after { content: ""; position: absolute; inset: -12px 0; } /* cible 48 px */
 .fc-key:hover, .fc-key.on { color: var(--on-surface); background: var(--surface-container-high); }
 .fc-key:focus-visible { outline: 3px solid var(--on-surface); outline-offset: 1px; }
 .fc-key i { width: 12px; height: 12px; flex: none; border-radius: 4px; background: var(--c-pc); }
@@ -1765,7 +1776,8 @@ a.resume:active { transform: none; }
 /* la perforation de l'intercalaire, dans la marge gauche de son en-tête */
 .page-course .part-head {
   padding-left: 30px;
-  background: radial-gradient(circle at 16px 50%, var(--surface) 0 5px, rgb(70 60 40 / .42) 5px 5.8px, rgb(70 60 40 / .10) 5.8px 6.6px, transparent 7px) no-repeat;
+  /* un trou dans le carton : son ombre, pas un point noir (DESIGN §4.2) */
+  background: radial-gradient(circle at 16px 50%, color-mix(in oklab, var(--card-face) 72%, #3a3020) 0 5px, rgb(70 60 40 / .42) 5px 5.8px, rgb(70 60 40 / .10) 5.8px 6.6px, transparent 7px) no-repeat;
 }
 /* le contenu déplié : les feuilles rangées derrière l'intercalaire */
 .page-course .part { --hole: var(--card-face); }

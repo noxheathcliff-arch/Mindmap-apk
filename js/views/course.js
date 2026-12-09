@@ -433,7 +433,6 @@
         why ? h('span.plan-why', why) : null),
       parts.length ? h('ol.pc-parts', parts.map(part)) : null,
       h('span.plan-foot',
-        h('span', U.plural(parts.length, 'partie', 'parties')),
         links ? h('span', U.plural(links, 'lien expliqué', 'liens expliqués')) : null,
         h('span.plan-open', 'Ouvrir le plan', R.icon('chevronRight', 16))));
   }

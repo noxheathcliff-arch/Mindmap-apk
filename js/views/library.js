@@ -445,7 +445,7 @@
       (() => { const t = R.thumb(m); t.dataset.hero = 'map:' + m.id + ':thumb'; return t; })(),
       h('div.map-row-body',
         h('span.map-row-title', h('span', { dataset: { hero: 'map:' + m.id + ':title' } }, m.title)),
-        h('span.map-row-meta', [showCourse && c ? c.title : null, U.plural(st.nodes, 'nœud'), U.relTime(m.updatedAt)].filter(Boolean).join(' · '))),
+        h('span.map-row-meta', showCourse && c ? h('span.mrm-course', c.title) : null, h('span', U.plural(st.nodes, 'nœud')), h('span', U.relTime(m.updatedAt)))),
       h('div.map-row-end', ui.mastery(st.progress >= 0.999 ? 'maitrise' : st.progress >= 0.5 ? 'compris' : st.progress > 0 ? 'revoir' : null, 14)));
   };
 
