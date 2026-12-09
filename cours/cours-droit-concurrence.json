@@ -78,7 +78,7 @@
    "label": "Section 1",
    "title": "Ententes anticoncurrentielles et abus de position dominante",
    "note": "Intitulé abrégé (« Les ententes anticoncurrentielles et les abus… »). Deux pratiques, leurs sanctions, leur contrôle.",
-   "order": 1
+   "order": 2
   },
   {
    "id": "f-b-c2-s1-p4",
@@ -98,7 +98,7 @@
    "label": "Section 2",
    "title": "Les pratiques restrictives de la concurrence",
    "note": "Comportements condamnés en eux-mêmes : infractions pénales, puis fautes civiles.",
-   "order": 2
+   "order": 3
   },
   {
    "id": "f-b-c2-s2-p1",
@@ -5559,56 +5559,105 @@
      "id": "r",
      "type": "chapitre",
      "title": "Droit de la concurrence",
-     "note": "Le cours suit les deux sens du droit de la concurrence posés par l'introduction. ==Le droit des concurrents d'abord, le droit de la concurrence au sens strict ensuite.== Le premier est la concurrence déloyale (Chapitre 1), le second les pratiques anticoncurrentielles (Chapitre 2)."
+     "note": "Le droit de la concurrence s'entend en deux sens : ==le droit des concurrents et le droit du marché.== Après ses définitions, son application, ses sources et ses limites, la concurrence déloyale protège les concurrents (Chapitre 1) et la répression des pratiques anticoncurrentielles protège le marché (Chapitre 2)."
     },
     {
      "id": "p1",
      "type": "lecon",
      "title": "Introduction",
-     "note": "Pourquoi ici : définitions, application, caractères, sources, puis libre concurrence et ses limites se posent avant tout. La distinction finale entre droit des concurrents et droit du marché prépare [[La concurrence déloyale]].",
+     "note": "**En bref :** Le droit de la concurrence vise à promouvoir ou maintenir la concurrence en réglementant les pratiques anticoncurrentielles ; sa définition large, retenue, englobe la concurrence déloyale. D'application délicate, il est pragmatique, prétorien et de régulation. Ses sources sont nationales (ordonnance n° 2013-662) et communautaires (Traité UEMOA). ==La libre concurrence doit être limitée==, d'où deux branches : le droit des concurrents et le droit de la concurrence au sens strict.",
      "ref": "f-b-intro"
+    },
+    {
+     "id": "i1",
+     "type": "section",
+     "title": "Les définitions du droit de la concurrence",
+     "note": "**En bref :** Le droit de la concurrence est la branche du droit qui promeut ou maintient la concurrence en réglementant les pratiques anticoncurrentielles des entreprises. Trois définitions coexistent : stricte (la régulation du marché), médiane (toutes les règles qui influencent la concurrence) et ==large, celle que retient le cours==, qui inclut la concurrence déloyale. D'abord moralement neutre, ce droit d'ordre public protège la concurrence, les concurrents, les consommateurs, voire les salariés.",
+     "ref": "m-b-intro-1"
+    },
+    {
+     "id": "i2",
+     "type": "section",
+     "title": "L'application et les caractères du droit de la concurrence",
+     "note": "**En bref :** Appliquer ce droit, c'est identifier un cas de déloyauté ou d'abus : facile pour les pratiques restrictives, plus délicat pour la concurrence déloyale, très compliqué pour les pratiques anticoncurrentielles, jugées au ==bilan concurrentiel==. Il protège aussi les concurrents et converge avec le droit de la consommation. Ses origines lui donnent trois caractères : pragmatique, prétorien et de régulation.",
+     "ref": "m-b-intro-2"
+    },
+    {
+     "id": "i3",
+     "type": "section",
+     "title": "Les sources du droit de la concurrence",
+     "note": "**En bref :** Avec le système libéral, la concurrence s'impose : retrait de l'État, libéralisation des échanges, compétitivité des entreprises. En droit interne, la loi n° 91-999 du 27 décembre 1991 pose la liberté des prix et des échanges, puis ==l'ordonnance n° 2013-662 l'abroge==. Au niveau communautaire, le Traité UEMOA (art. 76 et 88 à 90) institue des règles communes, précisées par trois règlements et deux directives.",
+     "ref": "m-b-intro-3"
+    },
+    {
+     "id": "i4",
+     "type": "section",
+     "title": "La libre concurrence et ses limites",
+     "note": "**En bref :** La concurrence oppose des entreprises qui se disputent la clientèle ; la libre concurrence, corollaire de la liberté du commerce et de l'industrie, laisse chacun produire et vendre à ses conditions. ==Certaines pratiques en faussent le jeu==, d'où sa limitation. Le droit de la concurrence s'entend alors en deux sens : le droit des concurrents (concurrence déloyale, art. 1382 C. civ.) et le droit de la concurrence au sens strict (ordonnance n° 2013-662).",
+     "ref": "m-b-intro-4"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "La concurrence déloyale",
-     "note": "Pourquoi ici : premier sens : le droit qui protège les concurrents contre les fautes de leurs rivaux. Il se distingue de [[Les pratiques anticoncurrentielles]], qui protègent le marché.",
+     "title": "Chapitre 1 - La concurrence déloyale",
+     "note": "**En bref :** Les entreprises sont libres de se concurrencer, mais ==la clientèle se conquiert par des procédés loyaux.== La concurrence déloyale relève d'un régime général, la responsabilité civile de l'art. 1382 C. civ. (Section 1), et d'un régime spécial : Accord de Bangui, Code pénal et ordonnance de 2013 (Section 2). Cinq cas pratiques mettent ces règles à l'épreuve.",
      "ref": "f-b-c1"
     },
     {
+     "id": "s11",
+     "type": "section",
+     "title": "Introduction du chapitre 1",
+     "note": "**En bref :** La liberté du commerce et de l'industrie permet d'attirer les clients du concurrent, à condition d'employer des procédés loyaux. La concurrence déloyale est composite : ==concurrence interdite ou illégale==. Faute civile en droit français (art. 1382 et 1383 C. civ.), elle est aussi une infraction pénale en droit ivoirien ; d'où un régime général et un régime spécial.",
+     "ref": "m-b-c1-intro"
+    },
+    {
      "id": "p3",
-     "type": "lecon",
-     "title": "La concurrence déloyale de droit commun",
-     "note": "Pourquoi ici : régime général, fondé sur la responsabilité civile : les actes déloyaux, puis l'action qui les sanctionne.",
+     "type": "section",
+     "title": "Section 1 - La concurrence déloyale de droit commun",
+     "note": "**En bref :** Régie par l'art. 1382 C. civ., l'action en concurrence déloyale suppose ==une faute, un préjudice et un lien de causalité.== Les principaux actes déloyaux sont la confusion, le dénigrement, la désorganisation de l'entreprise rivale, la désorganisation générale du marché et le parasitisme (§ 1). L'action, fondée par la jurisprudence sur l'art. 1382, aboutit à des sanctions civiles et pénales (§ 2).",
      "ref": "f-b-c1-s1"
     },
     {
      "id": "p4",
-     "type": "lecon",
-     "title": "La législation spécifique à la concurrence déloyale",
-     "note": "Pourquoi ici : régime spécial prévu par certains textes : contrefaçon, Accord de Bangui, Code pénal. Il complète [[La concurrence déloyale de droit commun]].",
+     "type": "section",
+     "title": "Section 2 - La législation spécifique relative à la concurrence déloyale",
+     "note": "**En bref :** La Côte d'Ivoire confie la protection contre la contrefaçon à l'OAPI, dont ==l'Accord de Bangui== fixe une législation unique (§ 1). La concurrence déloyale y prend sa source avec les art. 320 et 321 du Code pénal et l'art. 23 de l'ordonnance de 2013 (§ 2). L'action exige intérêt, qualité et capacité à agir, puis faute, préjudice et lien de causalité, et ouvre des sanctions (§ 3).",
      "ref": "f-b-c1-s2"
+    },
+    {
+     "id": "s14",
+     "type": "section",
+     "title": "Étude de cas",
+     "note": "**En bref :** Cinq cas pratiques et un exercice de recherche mettent en œuvre la concurrence déloyale : agencement imité, prix cassés sans charges, marque copiée, ancien salarié installé à son compte, publicités et enseignes. La méthode : ==qualifier l'acte déloyal==, puis vérifier la faute, le préjudice et le lien de causalité. Le cours ne fournit aucun corrigé.",
+     "ref": "m-b-c1-cas"
     },
     {
      "id": "p5",
      "type": "lecon",
-     "title": "Les pratiques anticoncurrentielles",
-     "note": "Pourquoi ici : second sens : le droit de la concurrence au sens strict, qui assure le bon fonctionnement du marché. Une Section 3 sur la régulation et la sanction clôt le chapitre.",
+     "title": "Chapitre 2 - Les pratiques anticoncurrentielles",
+     "note": "**En bref :** La loi relative à la concurrence pose la libre concurrence, puis énumère les pratiques qui l'entravent et organise leur répression. Les ententes illicites et les abus de position dominante sont nuls et contrôlés par la Commission de l'UEMOA (Section 1). ==Les pratiques restrictives sont condamnées en elles-mêmes==, comme infractions pénales ou fautes civiles (Section 2). Des organes communautaires et nationaux enquêtent, poursuivent et sanctionnent (Section 3).",
      "ref": "f-b-c2"
     },
     {
      "id": "p6",
-     "type": "lecon",
-     "title": "Ententes anticoncurrentielles et abus de position dominante",
-     "note": "Pourquoi ici : les atteintes au marché viennent d'abord : ententes illicites et abus de position dominante, leurs sanctions et leur contrôle.",
+     "type": "section",
+     "title": "Section 1 - Les ententes anticoncurrentielles et les abus de position dominante",
+     "note": "**En bref :** L'entente illicite suppose une action concertée de plusieurs entreprises et un résultat qui fausse la concurrence (art. 11) ; l'abus de position dominante, la détention d'une position dominante et son usage abusif (art. 12). Leur sanction est ==la nullité==, sauf fait justificatif ou exemption. Le contrôle, confié à la Commission de l'UEMOA (art. 14), est préventif puis a posteriori.",
      "ref": "f-b-c2-s1"
     },
     {
      "id": "p7",
-     "type": "lecon",
-     "title": "Les pratiques restrictives de la concurrence",
-     "note": "Pourquoi ici : comportements condamnés en eux-mêmes, infractions pénales puis fautes civiles. Ils se distinguent de [[Ententes anticoncurrentielles et abus de position dominante]].",
+     "type": "section",
+     "title": "Section 2 - Les pratiques restrictives de la concurrence",
+     "note": "**En bref :** Les pratiques restrictives sont des comportements individuels ==condamnables en eux-mêmes==, indépendamment de leur effet sur le marché. Six sont des infractions pénales punies par l'art. 18 : vente à perte, ventes subordonnées, boule de neige, vente à prime, prix minima imposés, refus de vente au consommateur (§ 1). Les pratiques discriminatoires et le refus de vente entre professionnels sont des fautes civiles (§ 2).",
      "ref": "f-b-c2-s2"
+    },
+    {
+     "id": "s23",
+     "type": "section",
+     "title": "Section 3 - La régulation et la sanction des pratiques anticoncurrentielles",
+     "note": "**En bref :** Le contrôle relève d'organes communautaires (Conseil des ministres, Commission et Cour de justice de l'UEMOA) et nationaux (commission de la concurrence et de la lutte contre la vie chère, direction de la concurrence, juges). L'enquête est menée par les agents de l'art. 30, dont ==les procès-verbaux font foi jusqu'à inscription de faux.== L'action publique, que la transaction peut éteindre, aboutit à des sanctions pécuniaires, à la fermeture ou à la saisie.",
+     "ref": "m-b-c2-s3"
     }
    ],
    "edges": [
@@ -5617,77 +5666,168 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "s'ouvre sur"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "protège d'abord les concurrents par"
     },
     {
      "id": "e3",
-     "from": "p2",
-     "to": "p3",
-     "kind": "tree",
-     "label": ""
-    },
-    {
-     "id": "e4",
-     "from": "p2",
-     "to": "p4",
-     "kind": "tree",
-     "label": ""
-    },
-    {
-     "id": "e5",
      "from": "r",
      "to": "p5",
      "kind": "tree",
-     "label": ""
+     "label": "protège ensuite le marché contre"
+    },
+    {
+     "id": "e4",
+     "from": "p1",
+     "to": "i1",
+     "kind": "tree",
+     "label": "commence par donner"
+    },
+    {
+     "id": "e5",
+     "from": "p1",
+     "to": "i2",
+     "kind": "tree",
+     "label": "dégage ensuite"
     },
     {
      "id": "e6",
-     "from": "p5",
-     "to": "p6",
+     "from": "p1",
+     "to": "i3",
      "kind": "tree",
-     "label": ""
+     "label": "recense les textes dans"
     },
     {
      "id": "e7",
+     "from": "p1",
+     "to": "i4",
+     "kind": "tree",
+     "label": "achève sur"
+    },
+    {
+     "id": "e8",
+     "from": "p2",
+     "to": "s11",
+     "kind": "tree",
+     "label": "pose le principe de loyauté dans"
+    },
+    {
+     "id": "e9",
+     "from": "p2",
+     "to": "p3",
+     "kind": "tree",
+     "label": "expose le régime général dans"
+    },
+    {
+     "id": "e10",
+     "from": "p2",
+     "to": "p4",
+     "kind": "tree",
+     "label": "expose le régime spécial dans"
+    },
+    {
+     "id": "e11",
+     "from": "p2",
+     "to": "s14",
+     "kind": "tree",
+     "label": "se met en pratique dans"
+    },
+    {
+     "id": "e12",
+     "from": "p5",
+     "to": "p6",
+     "kind": "tree",
+     "label": "vise d'abord les atteintes au marché :"
+    },
+    {
+     "id": "e13",
      "from": "p5",
      "to": "p7",
      "kind": "tree",
-     "label": ""
+     "label": "réprime ensuite les comportements isolés :"
+    },
+    {
+     "id": "e14",
+     "from": "p5",
+     "to": "s23",
+     "kind": "tree",
+     "label": "confie le contrôle et la répression à"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "prépare"
+     "label": "des deux sens du droit dégagés, commence par la loyauté entre rivaux :"
     },
     {
      "id": "l2",
      "from": "p2",
      "to": "p5",
      "kind": "link",
-     "label": "se distingue de"
+     "label": "après la loyauté entre rivaux, passe à la protection du marché :"
     },
     {
      "id": "l3",
-     "from": "p4",
-     "to": "p3",
+     "from": "i1",
+     "to": "i2",
      "kind": "link",
-     "label": "complète"
+     "label": "une fois le droit défini, mesure la difficulté de l'appliquer dans"
     },
     {
      "id": "l4",
-     "from": "p7",
-     "to": "p6",
+     "from": "i2",
+     "to": "i3",
      "kind": "link",
-     "label": "se distingue de"
+     "label": "après ses caractères, recherche les textes qui le portent :"
+    },
+    {
+     "id": "l5",
+     "from": "i3",
+     "to": "i4",
+     "kind": "link",
+     "label": "de la liberté des échanges posée, tire ses limites nécessaires :"
+    },
+    {
+     "id": "l6",
+     "from": "s11",
+     "to": "p3",
+     "kind": "link",
+     "label": "le régime général, fondé sur l'art. 1382, vient en premier :"
+    },
+    {
+     "id": "l7",
+     "from": "p3",
+     "to": "p4",
+     "kind": "link",
+     "label": "après la responsabilité civile, ajoute les textes spéciaux :"
+    },
+    {
+     "id": "l8",
+     "from": "p4",
+     "to": "s14",
+     "kind": "link",
+     "label": "les règles acquises, les éprouve sur cinq cas pratiques :"
+    },
+    {
+     "id": "l9",
+     "from": "p6",
+     "to": "p7",
+     "kind": "link",
+     "label": "des atteintes au marché, passe aux fautes condamnées en elles-mêmes :"
+    },
+    {
+     "id": "l10",
+     "from": "p7",
+     "to": "s23",
+     "kind": "link",
+     "label": "les pratiques identifiées, décrit qui les contrôle et les punit :"
     }
    ]
   },
@@ -5697,7 +5837,7 @@
    "folderId": "f-b-intro",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Introduction",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -5706,34 +5846,34 @@
      "id": "r",
      "type": "chapitre",
      "title": "Introduction",
-     "note": "L'introduction n'a pas d'intertitres ; elle est découpée en quatre cartes thématiques. ==Définir la matière, la situer, en dire les sources, puis en marquer les limites.=="
+     "note": "Le droit de la concurrence se cerne en quatre temps : ses définitions, son application et ses caractères, ses sources, puis la libre concurrence qu'il encadre et ses limites."
     },
     {
      "id": "p1",
      "type": "lecon",
      "title": "Les définitions du droit de la concurrence",
-     "note": "Pourquoi ici : avant tout, savoir de quoi l'on parle : définitions stricte, médiane et large, intérêts protégés, ordre public économique. Elles préparent [[L'application et les caractères du droit de la concurrence]].",
+     "note": "**En bref :** Le droit de la concurrence est la branche du droit qui promeut ou maintient la concurrence en réglementant les pratiques anticoncurrentielles des entreprises. Trois définitions coexistent : stricte (la régulation du marché), médiane (toutes les règles qui influencent la concurrence) et ==large, celle que retient le cours==, qui inclut la concurrence déloyale. D'abord moralement neutre, ce droit d'ordre public protège la concurrence, les concurrents, les consommateurs, voire les salariés.",
      "ref": "m-b-intro-1"
     },
     {
      "id": "p2",
      "type": "lecon",
      "title": "L'application et les caractères du droit de la concurrence",
-     "note": "Pourquoi ici : la matière définie, reste à voir comment elle s'applique et quels sont ses caractères.",
+     "note": "**En bref :** Appliquer ce droit, c'est identifier un cas de déloyauté ou d'abus : facile pour les pratiques restrictives, plus délicat pour la concurrence déloyale, très compliqué pour les pratiques anticoncurrentielles, jugées au ==bilan concurrentiel==. Il protège aussi les concurrents et converge avec le droit de la consommation. Ses origines lui donnent trois caractères : pragmatique, prétorien et de régulation.",
      "ref": "m-b-intro-2"
     },
     {
      "id": "p3",
      "type": "lecon",
      "title": "Les sources du droit de la concurrence",
-     "note": "Pourquoi ici : loi de 1991, droit communautaire UEMOA puis ordonnance de 2013 : les textes fondent [[La libre concurrence et ses limites]].",
+     "note": "**En bref :** Avec le système libéral, la concurrence s'impose : retrait de l'État, libéralisation des échanges, compétitivité des entreprises. En droit interne, la loi n° 91-999 du 27 décembre 1991 pose la liberté des prix et des échanges, puis ==l'ordonnance n° 2013-662 l'abroge==. Au niveau communautaire, le Traité UEMOA (art. 76 et 88 à 90) institue des règles communes, précisées par trois règlements et deux directives.",
      "ref": "m-b-intro-3"
     },
     {
      "id": "p4",
      "type": "lecon",
      "title": "La libre concurrence et ses limites",
-     "note": "Pourquoi ici : la libre concurrence posée, ses limites conduisent aux deux sens du droit de la concurrence, qui ordonnent les deux chapitres.",
+     "note": "**En bref :** La concurrence oppose des entreprises qui se disputent la clientèle ; la libre concurrence, corollaire de la liberté du commerce et de l'industrie, laisse chacun produire et vendre à ses conditions. ==Certaines pratiques en faussent le jeu==, d'où sa limitation. Le droit de la concurrence s'entend alors en deux sens : le droit des concurrents (concurrence déloyale, art. 1382 C. civ.) et le droit de la concurrence au sens strict (ordonnance n° 2013-662).",
      "ref": "m-b-intro-4"
     }
    ],
@@ -5743,42 +5883,49 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "commence par donner"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "dégage ensuite"
     },
     {
      "id": "e3",
      "from": "r",
      "to": "p3",
      "kind": "tree",
-     "label": ""
+     "label": "recense les textes dans"
     },
     {
      "id": "e4",
      "from": "r",
      "to": "p4",
      "kind": "tree",
-     "label": ""
+     "label": "achève sur"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "prépare"
+     "label": "une fois le droit défini, mesure la difficulté de l'appliquer dans"
     },
     {
      "id": "l2",
+     "from": "p2",
+     "to": "p3",
+     "kind": "link",
+     "label": "après ses caractères, recherche les textes qui le portent :"
+    },
+    {
+     "id": "l3",
      "from": "p3",
      "to": "p4",
      "kind": "link",
-     "label": "fonde"
+     "label": "de la liberté des échanges posée, tire ses limites nécessaires :"
     }
    ]
   },
@@ -5788,7 +5935,7 @@
    "folderId": "f-b-c1",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Chapitre 1 - La concurrence déloyale",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -5796,35 +5943,35 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "La concurrence déloyale",
-     "note": "Chapitre 1. Un régime général, régi par la responsabilité civile, et ==un régime spécial, prévu par certains textes.== L'introduction pose la notion, les deux sections suivent les deux régimes, une étude de cas clôt le chapitre."
+     "title": "Chapitre 1 - La concurrence déloyale",
+     "note": "La concurrence déloyale relève d'un régime général, la responsabilité civile (Section 1), et d'un régime spécial prévu par l'Accord de Bangui, le Code pénal et l'ordonnance de 2013 (Section 2). Cinq cas pratiques clôturent l'ensemble."
     },
     {
      "id": "p1",
      "type": "lecon",
      "title": "Introduction",
-     "note": "Pourquoi ici : liberté de se concurrencer, notion composite de concurrence déloyale et existence de deux régimes se posent d'abord. Elle prépare [[La concurrence déloyale de droit commun]].",
+     "note": "**En bref :** La liberté du commerce et de l'industrie permet d'attirer les clients du concurrent, à condition d'employer des procédés loyaux. La concurrence déloyale est composite : ==concurrence interdite ou illégale==. Faute civile en droit français (art. 1382 et 1383 C. civ.), elle est aussi une infraction pénale en droit ivoirien ; d'où un régime général et un régime spécial.",
      "ref": "m-b-c1-intro"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "La concurrence déloyale de droit commun",
-     "note": "Pourquoi ici : le régime général vient en premier : les actes déloyaux, puis l'action fondée sur la responsabilité civile.",
+     "title": "Section 1 - La concurrence déloyale de droit commun",
+     "note": "**En bref :** Régie par l'art. 1382 C. civ., l'action en concurrence déloyale suppose ==une faute, un préjudice et un lien de causalité.== Les principaux actes déloyaux sont la confusion, le dénigrement, la désorganisation de l'entreprise rivale, la désorganisation générale du marché et le parasitisme (§ 1). L'action, fondée par la jurisprudence sur l'art. 1382, aboutit à des sanctions civiles et pénales (§ 2).",
      "ref": "f-b-c1-s1"
     },
     {
      "id": "p3",
      "type": "lecon",
-     "title": "La législation spécifique à la concurrence déloyale",
-     "note": "Pourquoi ici : le régime spécial s'ajoute au droit commun : contrefaçon, Accord de Bangui, Code pénal et commission de la concurrence. Il complète [[La concurrence déloyale de droit commun]].",
+     "title": "Section 2 - La législation spécifique relative à la concurrence déloyale",
+     "note": "**En bref :** La Côte d'Ivoire confie la protection contre la contrefaçon à l'OAPI, dont ==l'Accord de Bangui== fixe une législation unique (§ 1). La concurrence déloyale y prend sa source avec les art. 320 et 321 du Code pénal et l'art. 23 de l'ordonnance de 2013 (§ 2). L'action exige intérêt, qualité et capacité à agir, puis faute, préjudice et lien de causalité, et ouvre des sanctions (§ 3).",
      "ref": "f-b-c1-s2"
     },
     {
      "id": "p4",
      "type": "lecon",
      "title": "Étude de cas",
-     "note": "Pourquoi ici : les notions du chapitre acquises, cinq cas et un exercice de recherche les mettent en œuvre. Les cas appliquent [[La concurrence déloyale de droit commun]].",
+     "note": "**En bref :** Cinq cas pratiques et un exercice de recherche mettent en œuvre la concurrence déloyale : agencement imité, prix cassés sans charges, marque copiée, ancien salarié installé à son compte, publicités et enseignes. La méthode : ==qualifier l'acte déloyal==, puis vérifier la faute, le préjudice et le lien de causalité. Le cours ne fournit aucun corrigé.",
      "ref": "m-b-c1-cas"
     }
    ],
@@ -5834,49 +5981,49 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "pose le principe de loyauté dans"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "expose le régime général dans"
     },
     {
      "id": "e3",
      "from": "r",
      "to": "p3",
      "kind": "tree",
-     "label": ""
+     "label": "expose le régime spécial dans"
     },
     {
      "id": "e4",
      "from": "r",
      "to": "p4",
      "kind": "tree",
-     "label": ""
+     "label": "se met en pratique dans"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "prépare"
+     "label": "le régime général, fondé sur l'art. 1382, vient en premier :"
     },
     {
      "id": "l2",
-     "from": "p3",
-     "to": "p2",
+     "from": "p2",
+     "to": "p3",
      "kind": "link",
-     "label": "complète"
+     "label": "après la responsabilité civile, ajoute les textes spéciaux :"
     },
     {
      "id": "l3",
-     "from": "p4",
-     "to": "p2",
+     "from": "p3",
+     "to": "p4",
      "kind": "link",
-     "label": "applique"
+     "label": "les règles acquises, les éprouve sur cinq cas pratiques :"
     }
    ]
   },
@@ -5886,7 +6033,7 @@
    "folderId": "f-b-c1-s1",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Section 1 - La concurrence déloyale de droit commun",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -5894,21 +6041,21 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "La concurrence déloyale de droit commun",
-     "note": "Section 1. Régie par la responsabilité civile, l'action est soumise à une triple condition : faute, préjudice, lien de causalité. ==L'étude des sanctions suppose de déterminer au préalable les actes déloyaux.=="
+     "title": "Section 1 - La concurrence déloyale de droit commun",
+     "note": "Régie par l'art. 1382 C. civ., l'action en concurrence déloyale suppose une faute, un préjudice et un lien de causalité : les actes déloyaux (§ 1) se déterminent avant l'action qui les sanctionne (§ 2)."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "Les actes de concurrence déloyale",
-     "note": "Pourquoi ici : les actes déloyaux constituent la faute : confusion, dénigrement, désorganisations, parasitisme. Ils fondent [[L'action en concurrence déloyale]].",
+     "title": "Paragraphe 1 - Les actes de concurrence déloyale",
+     "note": "**En bref :** On distingue cinq actes principaux : la confusion, le dénigrement, la désorganisation de l'entreprise rivale, la désorganisation générale du marché et le parasitisme. Tous visent à ==détourner la clientèle== d'un concurrent ou à profiter de son succès par des procédés déloyaux. Plusieurs sont aussi des infractions pénales : confusion, dénigrement, révélation d'un secret de fabrication, débauchage.",
      "ref": "f-b-c1-s1-p1"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "L'action en concurrence déloyale",
-     "note": "Pourquoi ici : les actes identifiés, reste l'action qui les sanctionne : son fondement, ses conditions et ses sanctions.",
+     "title": "Paragraphe 2 - L'action en concurrence déloyale",
+     "note": "**En bref :** La doctrine a voulu une action autonome (Roubier : les usages loyaux ; Ripert : la propriété du fonds), mais ==la jurisprudence la fonde sur l'art. 1382 C. civ.== Elle suppose une faute appréciée in abstracto, un préjudice (perte de clientèle) et un lien de causalité. Elle aboutit à des dommages-intérêts, à la publication et à la cessation sous astreinte, ainsi qu'à des peines (art. 320 C. pén. : trois mois à un an, 100 000 à 1 000 000 FCFA).",
      "ref": "m-b-c1-s1-p2"
     }
    ],
@@ -5918,21 +6065,21 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "identifie d'abord les procédés fautifs dans"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "en tire la sanction dans"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "fonde"
+     "label": "les actes déloyaux identifiés, organise leur sanction par"
     }
    ]
   },
@@ -5942,7 +6089,7 @@
    "folderId": "f-b-c1-s1-p1",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Paragraphe 1 - Les actes de concurrence déloyale",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -5950,22 +6097,48 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "Les actes de concurrence déloyale",
-     "note": "Paragraphe 1. ==Cinq actes principaux : confusion, dénigrement, désorganisation de l'entreprise rivale, désorganisation du marché, parasitisme.== Ils sont répartis en deux cartes."
+     "title": "Paragraphe 1 - Les actes de concurrence déloyale",
+     "note": "Les actes de concurrence déloyale se rangent en cinq familles : la confusion, le dénigrement, la désorganisation de l'entreprise rivale, la désorganisation générale du marché et le parasitisme."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "La confusion et le dénigrement",
-     "note": "Pourquoi ici : les deux premiers actes visent directement la clientèle du rival : la tromper par la confusion ou la détourner par le discrédit.",
-     "ref": "m-b-c1-s1-p1ab"
+     "title": "A - La confusion",
+     "note": "**En bref :** La confusion est l'acte déloyal le plus naturel : ==profiter du succès du rival== en faisant croire aux clients qu'ils traitent avec lui. Elle porte sur l'établissement (dénomination, signes, agencement suffisamment caractéristiques, même son propre patronyme employé sans précaution), sur les produits ou, plus largement, sur l'activité. Le Code pénal la réprime aussi.",
+     "ref": "m-b-c1-s1-p1ab",
+     "refNode": "n7"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "Les désorganisations et le parasitisme",
-     "note": "Pourquoi ici : désorganiser l'entreprise rivale ou le marché, ou profiter du succès d'autrui. Ces actes prolongent [[La confusion et le dénigrement]].",
-     "ref": "m-b-c1-s1-p1ce"
+     "title": "B - Le dénigrement",
+     "note": "**En bref :** Le dénigrement consiste à ==discréditer un concurrent par des allégations fausses==, pour détourner sa clientèle (art. 23 de l'ordonnance) ; c'est aussi une infraction pénale. Il se distingue de la libre critique et commence avec des critiques acerbes et systématiques. La victime doit être identifiable ; tout support compte, sauf un document purement interne.",
+     "ref": "m-b-c1-s1-p1ab",
+     "refNode": "n16"
+    },
+    {
+     "id": "p3",
+     "type": "lecon",
+     "title": "C - La désorganisation interne de l'entreprise rivale",
+     "note": "**En bref :** Il s'agit d'==affaiblir le concurrent== en atteignant sa production, sa commercialisation ou son personnel. Révéler un secret de fabrication (art. 321 C. pén.) ou divulguer un savoir-faire atteint la production ; supprimer sa publicité, détourner ses commandes, ses fichiers ou son réseau atteint la vente. Le débauchage irrégulier de son personnel est aussi une infraction pénale.",
+     "ref": "m-b-c1-s1-p1ce",
+     "refNode": "n2"
+    },
+    {
+     "id": "p4",
+     "type": "lecon",
+     "title": "D - La désorganisation générale du marché",
+     "note": "**En bref :** Elle atteint ==toute une profession==, non un concurrent déterminé, pourvu que l'impact soit suffisant. S'affranchir des obligations légales (main-d'œuvre clandestine, charges éludées) permet des prix bas qui rompent l'égalité entre concurrents. Hors vente à perte et prix minima, le droit ivoirien ne la réglemente pas.",
+     "ref": "m-b-c1-s1-p1ce",
+     "refNode": "n23"
+    },
+    {
+     "id": "p5",
+     "type": "lecon",
+     "title": "E - Le parasitisme",
+     "note": "**En bref :** Le parasite tire profit, sans rien dépenser, de ==la réussite d'autrui== : succès commercial, notoriété, investissements (Com. 26 janv. 1999). Entre concurrents, c'est la concurrence parasitaire (campagne publicitaire imitée) ; hors concurrence, l'agissement parasitaire vise par exemple une marque notoire (affaire Pontiac). Il est sanctionné même sans contrefaçon.",
+     "ref": "m-b-c1-s1-p1ce",
+     "refNode": "n29"
     }
    ],
    "edges": [
@@ -5974,21 +6147,63 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "s'ouvrent sur l'imitation du rival :"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "visent aussi le discrédit jeté par"
+    },
+    {
+     "id": "e3",
+     "from": "r",
+     "to": "p3",
+     "kind": "tree",
+     "label": "atteignent les moyens du rival par"
+    },
+    {
+     "id": "e4",
+     "from": "r",
+     "to": "p4",
+     "kind": "tree",
+     "label": "touchent toute une profession par"
+    },
+    {
+     "id": "e5",
+     "from": "r",
+     "to": "p5",
+     "kind": "tree",
+     "label": "s'achèvent sur l'exploitation du succès par"
     },
     {
      "id": "l1",
-     "from": "p2",
-     "to": "p1",
+     "from": "p1",
+     "to": "p2",
      "kind": "link",
-     "label": "prolonge"
+     "label": "après la confusion, qui trompe le client, passe au discrédit jeté par"
+    },
+    {
+     "id": "l2",
+     "from": "p2",
+     "to": "p3",
+     "kind": "link",
+     "label": "du discrédit verbal, passe à l'atteinte matérielle portée au rival :"
+    },
+    {
+     "id": "l3",
+     "from": "p3",
+     "to": "p4",
+     "kind": "link",
+     "label": "du concurrent isolé, élargit l'atteinte au marché entier :"
+    },
+    {
+     "id": "l4",
+     "from": "p4",
+     "to": "p5",
+     "kind": "link",
+     "label": "après les perturbations, vise le profit tiré du succès d'autrui :"
     }
    ]
   },
@@ -5998,7 +6213,7 @@
    "folderId": "f-b-c1-s2",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Section 2 - La législation spécifique relative à la concurrence déloyale",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -6006,22 +6221,31 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "La législation spécifique à la concurrence déloyale",
-     "note": "Section 2 *(intitulé abrégé : « … relative à la concurrence déloyale »)*. ==La protection contre la contrefaçon, puis l'Accord de Bangui et le Code pénal.== Le cours n'annonce que deux paragraphes ; le Paragraphe 3, sur l'action, n'est pas annoncé."
+     "title": "Section 2 - La législation spécifique relative à la concurrence déloyale",
+     "note": "Des textes spéciaux s'ajoutent à la responsabilité civile : la protection contre la contrefaçon, confiée à l'OAPI (§ 1), la concurrence déloyale selon l'Accord de Bangui et le Code pénal (§ 2), puis l'action qui la sanctionne (§ 3)."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "La protection contre la contrefaçon",
-     "note": "Pourquoi ici : le cadre commun de l'OAPI et de l'Accord de Bangui vient d'abord, avec les droits d'auteur en droit interne.",
+     "title": "Paragraphe 1 - La protection contre la contrefaçon",
+     "note": "**En bref :** La Côte d'Ivoire a confié la protection contre la contrefaçon à ==l'OAPI==, créée par la Convention de Bangui du 2 mars 1977. L'Accord de Bangui institue une administration et une législation uniques de la propriété intellectuelle, en huit annexes qui consacrent l'action en contrefaçon, sauf celle sur le nom commercial. En droits d'auteur, la loi n° 96-564 du 25 juillet 1996 pose la question de sa compatibilité avec Bangui.",
      "ref": "m-b-c1-s2-p1"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "Bangui, Code pénal et action en concurrence déloyale",
-     "note": "Pourquoi ici : dans ce cadre, l'Annexe V et le Code pénal visent la concurrence déloyale. Elle fait exception à [[La protection contre la contrefaçon]], toutes les autres annexes consacrant l'action en contrefaçon.",
-     "ref": "m-b-c1-s2-p23"
+     "title": "Paragraphe 2 - La concurrence déloyale au sens de l'Accord de Bangui et du Code pénal",
+     "note": "**En bref :** L'Annexe V de l'Accord de Bangui (art. 17) déclare illicite tout acte contraire aux ==usages honnêtes== et en donne une liste non exhaustive. Les art. 320 et 321 C. pén. punissent le détournement de clientèle par dénomination fallacieuse, confusion ou dénigrement, peine doublée en cas de captation d'un secret professionnel. L'art. 23 de l'ordonnance de 2013 s'y ajoute, et la jurisprudence antérieure reste utile.",
+     "ref": "m-b-c1-s2-p23",
+     "refNode": "n2"
+    },
+    {
+     "id": "p3",
+     "type": "lecon",
+     "title": "Paragraphe 3 - L'action en concurrence déloyale",
+     "note": "**En bref :** L'action n'est recevable que si le demandeur a ==intérêt, qualité et capacité à agir==, puis prouve une faute, un préjudice et un lien de causalité (art. 1382 C. civ.). Avant tout examen au fond, la commission de la concurrence et de la lutte contre la vie chère peut enjoindre la cessation ou prendre des mesures conservatoires (art. 24). L'amende va de 5 à 100 millions de FCFA.",
+     "ref": "m-b-c1-s2-p23",
+     "refNode": "n22"
     }
    ],
    "edges": [
@@ -6030,21 +6254,272 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "protège d'abord la propriété intellectuelle par"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "définit l'acte déloyal dans"
+    },
+    {
+     "id": "e3",
+     "from": "r",
+     "to": "p3",
+     "kind": "tree",
+     "label": "organise la riposte du concurrent dans"
     },
     {
      "id": "l1",
-     "from": "p2",
-     "to": "p1",
+     "from": "p1",
+     "to": "p2",
      "kind": "link",
-     "label": "exception à"
+     "label": "de la contrefaçon, élargit à tout acte contraire aux usages honnêtes :"
+    },
+    {
+     "id": "l2",
+     "from": "p2",
+     "to": "p3",
+     "kind": "link",
+     "label": "les actes définis, précise comment la victime agit :"
+    }
+   ]
+  },
+  {
+   "id": "m-b-c2-intro",
+   "courseId": "c-droit-concurrence",
+   "folderId": "f-b-c2",
+   "label": "Intro.",
+   "order": 1,
+   "title": "Introduction",
+   "needsLayout": true,
+   "nodes": [
+    {
+     "id": "n1",
+     "type": "notion",
+     "title": "Introduction",
+     "note": "La loi relative à la concurrence pose d'abord la ==liberté de la concurrence==, puis énumère les pratiques qui l'entravent et organise leur répression."
+    },
+    {
+     "id": "n2",
+     "type": "notion",
+     "title": "Le principe de la libre concurrence",
+     "note": "La loi commence par poser le principe ; les entraves ne viennent qu'ensuite, comme des atteintes à ce principe."
+    },
+    {
+     "id": "n3",
+     "type": "idee",
+     "title": "La liberté des prix",
+     "note": "Les prix se forment librement par le jeu de la concurrence."
+    },
+    {
+     "id": "n4",
+     "type": "idee",
+     "title": "La liberté des importations et des exportations",
+     "note": "Les marchandises entrent et sortent librement du territoire."
+    },
+    {
+     "id": "n5",
+     "type": "notion",
+     "title": "La transparence des transactions commerciales",
+     "note": "La loi impose aussi des règles de ==transparence== entre professionnels."
+    },
+    {
+     "id": "n6",
+     "type": "idee",
+     "title": "Les obligations d'information",
+     "note": "Le professionnel informe ses partenaires, notamment sur ses prix et conditions de vente."
+    },
+    {
+     "id": "n7",
+     "type": "idee",
+     "title": "La délivrance des factures",
+     "note": "Toute vente entre professionnels donne lieu à une facture."
+    },
+    {
+     "id": "n8",
+     "type": "idee",
+     "title": "La déclaration des stocks",
+     "note": "Le professionnel déclare ses stocks à l'administration."
+    },
+    {
+     "id": "n9",
+     "type": "notion",
+     "title": "Les 3 pratiques anticoncurrentielles",
+     "note": "Les pratiques qui portent ==entrave à la concurrence== et que la loi réprime."
+    },
+    {
+     "id": "n10",
+     "type": "idee",
+     "title": "Les ententes illicites",
+     "note": "Une action concertée de plusieurs entreprises qui fausse le jeu de la concurrence."
+    },
+    {
+     "id": "n11",
+     "type": "idee",
+     "title": "Les abus de position dominante",
+     "note": "L'exploitation abusive, par une entreprise, de sa puissance sur un marché."
+    },
+    {
+     "id": "n12",
+     "type": "idee",
+     "title": "Les pratiques restrictives de concurrence",
+     "note": "Des comportements individuels condamnés en eux-mêmes, comme la vente à perte ou le refus de vente."
+    },
+    {
+     "id": "n13",
+     "type": "retenir",
+     "title": "Liberté d'abord, entraves réprimées ensuite",
+     "note": "**Principe.** Liberté des prix, des importations et des exportations. **Encadrement.** Transparence des transactions (information, factures, stocks). **Répression.** Ententes illicites, abus de position dominante et pratiques restrictives : ==trois pratiques anticoncurrentielles==."
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "from": "n1",
+     "to": "n2",
+     "kind": "tree",
+     "label": "pose d'abord"
+    },
+    {
+     "id": "e2",
+     "from": "n2",
+     "to": "n3",
+     "kind": "tree",
+     "label": "garantit"
+    },
+    {
+     "id": "e3",
+     "from": "n2",
+     "to": "n4",
+     "kind": "tree",
+     "label": "garantit aussi"
+    },
+    {
+     "id": "e4",
+     "from": "n1",
+     "to": "n5",
+     "kind": "tree",
+     "label": "encadre les échanges par"
+    },
+    {
+     "id": "e5",
+     "from": "n5",
+     "to": "n6",
+     "kind": "tree",
+     "label": "impose",
+     "group": "g1"
+    },
+    {
+     "id": "e6",
+     "from": "n5",
+     "to": "n7",
+     "kind": "tree",
+     "label": "impose",
+     "group": "g1"
+    },
+    {
+     "id": "e7",
+     "from": "n5",
+     "to": "n8",
+     "kind": "tree",
+     "label": "impose",
+     "group": "g1"
+    },
+    {
+     "id": "e8",
+     "from": "n1",
+     "to": "n9",
+     "kind": "tree",
+     "label": "réprime enfin"
+    },
+    {
+     "id": "e9",
+     "from": "n9",
+     "to": "n10",
+     "kind": "tree",
+     "label": "vise",
+     "group": "g2"
+    },
+    {
+     "id": "e10",
+     "from": "n9",
+     "to": "n11",
+     "kind": "tree",
+     "label": "vise",
+     "group": "g2"
+    },
+    {
+     "id": "e11",
+     "from": "n9",
+     "to": "n12",
+     "kind": "tree",
+     "label": "vise",
+     "group": "g2"
+    },
+    {
+     "id": "e12",
+     "from": "n1",
+     "to": "n13",
+     "kind": "tree",
+     "label": ""
+    }
+   ],
+   "exercises": [
+    {
+     "id": "x1",
+     "kind": "qa",
+     "q": "Quelles libertés la loi relative à la concurrence pose-t-elle avant d'énumérer les entraves ?",
+     "a": "La liberté des prix et la liberté des importations et des exportations.",
+     "nodeIds": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "id": "x2",
+     "kind": "qcm",
+     "q": "Laquelle de ces obligations relève de la transparence des transactions commerciales ?",
+     "choices": [
+      "La délivrance des factures",
+      "La clause de non-concurrence",
+      "L'homologation des prix",
+      "Le dépôt de la marque"
+     ],
+     "answer": 0,
+     "explain": "La transparence comprend les obligations d'information, la délivrance des factures et la déclaration des stocks.",
+     "nodeIds": [
+      "n5",
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "id": "x3",
+     "kind": "vf",
+     "q": "Les pratiques anticoncurrentielles sont au nombre de trois : ententes illicites, abus de position dominante et pratiques restrictives de concurrence.",
+     "answer": true,
+     "explain": "Ce sont les trois pratiques étudiées dans le chapitre.",
+     "nodeIds": [
+      "n9",
+      "n10",
+      "n11",
+      "n12"
+     ]
+    },
+    {
+     "id": "x4",
+     "kind": "qa",
+     "q": "Résumez en trois temps l'économie de la loi relative à la concurrence.",
+     "a": "Elle pose la liberté (prix, importations, exportations), encadre les échanges par la transparence, puis réprime trois pratiques anticoncurrentielles.",
+     "nodeIds": [
+      "n1",
+      "n13"
+     ]
     }
    ]
   },
@@ -10132,7 +10607,7 @@
    "courseId": "c-droit-concurrence",
    "folderId": "f-b-c2",
    "label": "Section 3",
-   "order": 3,
+   "order": 4,
    "title": "Régulation et sanction des pratiques anticoncurrentielles",
    "needsLayout": true,
    "nodes": [
@@ -10717,7 +11192,7 @@
    "folderId": "f-b-c2",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Chapitre 2 - Les pratiques anticoncurrentielles",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -10725,66 +11200,87 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "Les pratiques anticoncurrentielles",
-     "note": "Chapitre 2. Après avoir posé le principe de la libre concurrence, notamment la liberté des prix et des importations et exportations, la loi énumère les pratiques qui entravent la concurrence, puis les conditions de leur répression. ==Ententes illicites et abus de position dominante, pratiques restrictives, puis régulation et sanction.== La loi consacre aussi des dispositions à la transparence des transactions commerciales (obligations d'information, délivrance des factures, déclaration des stocks) : le cours n'en dit pas plus."
+     "title": "Chapitre 2 - Les pratiques anticoncurrentielles",
+     "note": "Après avoir posé la libre concurrence, la loi énumère les pratiques qui l'entravent : ententes illicites et abus de position dominante (Section 1), pratiques restrictives (Section 2), puis organise leur régulation et leur sanction (Section 3)."
+    },
+    {
+     "id": "p0",
+     "type": "lecon",
+     "title": "Introduction",
+     "ref": "m-b-c2-intro",
+     "note": "**En bref :** la loi pose d'abord la ==liberté des prix==, des importations et des exportations, et impose la transparence des transactions (information, factures, stocks). Elle énumère ensuite trois pratiques anticoncurrentielles : ententes illicites, abus de position dominante et pratiques restrictives."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "Ententes anticoncurrentielles et abus de position dominante",
-     "note": "Pourquoi ici : les pratiques qui atteignent le marché lui-même viennent d'abord. Elles se distinguent de [[Les pratiques restrictives de la concurrence]], condamnées en elles-mêmes, indépendamment de leurs incidences sur un marché.",
+     "title": "Section 1 - Les ententes anticoncurrentielles et les abus de position dominante",
+     "note": "**En bref :** L'entente illicite suppose une action concertée de plusieurs entreprises et un résultat qui fausse la concurrence (art. 11) ; l'abus de position dominante, la détention d'une position dominante et son usage abusif (art. 12). Leur sanction est ==la nullité==, sauf fait justificatif ou exemption. Le contrôle, confié à la Commission de l'UEMOA (art. 14), est préventif puis a posteriori.",
      "ref": "f-b-c2-s1"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "Les pratiques restrictives de la concurrence",
-     "note": "Pourquoi ici : viennent ensuite les comportements individuels interdits en eux-mêmes, infractions pénales ou fautes civiles.",
+     "title": "Section 2 - Les pratiques restrictives de la concurrence",
+     "note": "**En bref :** Les pratiques restrictives sont des comportements individuels ==condamnables en eux-mêmes==, indépendamment de leur effet sur le marché. Six sont des infractions pénales punies par l'art. 18 : vente à perte, ventes subordonnées, boule de neige, vente à prime, prix minima imposés, refus de vente au consommateur (§ 1). Les pratiques discriminatoires et le refus de vente entre professionnels sont des fautes civiles (§ 2).",
      "ref": "f-b-c2-s2"
     },
     {
      "id": "p3",
      "type": "lecon",
-     "title": "Régulation et sanction des pratiques anticoncurrentielles",
-     "note": "Pourquoi ici : les pratiques décrites, reste à dire qui les contrôle et comment on les réprime : organes, enquête, poursuite et sanction. Les organes de l'UEMOA complètent le contrôle déjà décrit dans [[Ententes anticoncurrentielles et abus de position dominante]].",
+     "title": "Section 3 - La régulation et la sanction des pratiques anticoncurrentielles",
+     "note": "**En bref :** Le contrôle relève d'organes communautaires (Conseil des ministres, Commission et Cour de justice de l'UEMOA) et nationaux (commission de la concurrence et de la lutte contre la vie chère, direction de la concurrence, juges). L'enquête est menée par les agents de l'art. 30, dont ==les procès-verbaux font foi jusqu'à inscription de faux.== L'action publique, que la transaction peut éteindre, aboutit à des sanctions pécuniaires, à la fermeture ou à la saisie.",
      "ref": "m-b-c2-s3"
     }
    ],
    "edges": [
     {
+     "id": "e0",
+     "from": "r",
+     "to": "p0",
+     "kind": "tree",
+     "label": "part du principe de libre concurrence posé dans"
+    },
+    {
      "id": "e1",
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "vise d'abord les atteintes au marché :"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "réprime ensuite les comportements isolés :"
     },
     {
      "id": "e3",
      "from": "r",
      "to": "p3",
      "kind": "tree",
-     "label": ""
+     "label": "confie le contrôle et la répression à"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "se distingue de"
+     "label": "des atteintes au marché, passe aux fautes condamnées en elles-mêmes :"
     },
     {
      "id": "l2",
-     "from": "p3",
+     "from": "p2",
+     "to": "p3",
+     "kind": "link",
+     "label": "les pratiques identifiées, décrit qui les contrôle et les punit :"
+    },
+    {
+     "id": "l0",
+     "from": "p0",
      "to": "p1",
      "kind": "link",
-     "label": "complète"
+     "label": "la liberté posée, en vient aux atteintes concertées au marché :"
     }
    ]
   },
@@ -10794,7 +11290,7 @@
    "folderId": "f-b-c2-s1",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Section 1 - Les ententes anticoncurrentielles et les abus de position dominante",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -10802,35 +11298,35 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "Ententes anticoncurrentielles et abus de position dominante",
-     "note": "Section 1, « Les ententes anticoncurrentielles et les abus de position dominante » *(intitulé abrégé)*. ==Les deux pratiques d'abord, leurs sanctions ensuite, leur contrôle enfin.== La dépendance économique, annoncée avec l'abus de domination, n'est pas développée."
+     "title": "Section 1 - Les ententes anticoncurrentielles et les abus de position dominante",
+     "note": "Deux pratiques faussent le marché : l'entente illicite (§ 1) et l'abus de position dominante (§ 2). Elles partagent une même sanction et ses justifications (§ 3), et un même contrôle par la Commission de l'UEMOA (§ 4)."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "L'entente illicite",
-     "note": "Pourquoi ici : la pratique collective vient d'abord : plusieurs entreprises agissent de concert. Elle se distingue de [[L'abus de position dominante]], qui peut être le fait d'une seule entreprise.",
+     "title": "Paragraphe 1 - L'entente illicite",
+     "note": "**En bref :** L'art. 11 interdit toute action concertée susceptible de restreindre ou de fausser le jeu de la concurrence, quelle que soit sa forme. L'entente suppose ==une action concertée== de plusieurs entreprises, prouvée par écrit, aveu ou indices. Son résultat est illicite s'il limite l'accès au marché, fait obstacle à la libre fixation des prix, limite la production ou répartit les marchés.",
      "ref": "m-b-c2-s1-p1"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "L'abus de position dominante",
-     "note": "Pourquoi ici : seconde pratique annoncée : une entreprise ou un groupe domine le marché et en abuse.",
+     "title": "Paragraphe 2 - L'abus de position dominante",
+     "note": "**En bref :** L'art. 12 exige deux éléments : détenir une position dominante et en user abusivement. La position dominante (art. 8) naît d'un monopole ou d'une concentration et se mesure surtout par la part de marché ; ==elle n'est pas interdite en elle-même.== L'abus suppose une entrave au fonctionnement normal du marché causée par ce pouvoir (refus de vente, ventes liées ou discriminatoires, ruptures abusives).",
      "ref": "m-b-c2-s1-p2"
     },
     {
      "id": "p3",
      "type": "lecon",
-     "title": "Sanctions et justification : ententes et position dominante",
-     "note": "Pourquoi ici : les deux pratiques définies, la loi leur applique une sanction commune, la nullité, et des faits justificatifs communs.",
+     "title": "Paragraphe 3 - Les sanctions et justification des ententes et de la position dominante",
+     "note": "**En bref :** Les engagements, conventions ou clauses anticoncurrentiels sont ==nuls et de nul effet==, ce qui efface rétroactivement l'entente. La pratique échappe à la sanction si elle résulte d'un texte législatif ou réglementaire, ou assure le progrès économique. Sont aussi exemptés les accords qui améliorent la production ou la distribution en réservant aux utilisateurs une part équitable du profit, sans restriction inutile ni élimination de la concurrence.",
      "ref": "m-b-c2-s1-p3"
     },
     {
      "id": "p4",
      "type": "lecon",
-     "title": "Le contrôle des ententes et des positions dominantes",
-     "note": "Pourquoi ici : après la sanction civile, le contrôle relève de la Commission de l'UEMOA, avant et après la pratique. Il prolonge [[Sanctions et justification : ententes et position dominante]] par des amendes et astreintes.",
+     "title": "Paragraphe 4 - Le contrôle des ententes et des positions dominantes",
+     "note": "**En bref :** L'art. 14 renvoie à la législation de l'UEMOA, dont le Règlement n° 02/2002 reprend les éléments des art. 11 et 12. Le contrôle se fait en deux phases. ==La Commission de l'UEMOA== atteste, enjoint ou prend des mesures provisoires à titre préventif, puis instruit les plaintes et prononce amendes et astreintes a posteriori.",
      "ref": "f-b-c2-s1-p4"
     }
    ],
@@ -10840,42 +11336,49 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "interdit d'abord l'action concertée dans"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "interdit aussi la domination abusive dans"
     },
     {
      "id": "e3",
      "from": "r",
      "to": "p3",
      "kind": "tree",
-     "label": ""
+     "label": "frappe les deux de nullité dans"
     },
     {
      "id": "e4",
      "from": "r",
      "to": "p4",
      "kind": "tree",
-     "label": ""
+     "label": "confie leur surveillance à l'UEMOA dans"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "se distingue de"
+     "label": "de l'accord entre plusieurs, passe au pouvoir d'une seule entreprise :"
     },
     {
      "id": "l2",
-     "from": "p4",
+     "from": "p2",
      "to": "p3",
      "kind": "link",
-     "label": "prolonge"
+     "label": "les deux pratiques définies, en fixe la sanction commune :"
+    },
+    {
+     "id": "l3",
+     "from": "p3",
+     "to": "p4",
+     "kind": "link",
+     "label": "après la nullité, précise qui contrôle et comment :"
     }
    ]
   },
@@ -10885,7 +11388,7 @@
    "folderId": "f-b-c2-s1-p4",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Paragraphe 4 - Le contrôle des ententes et des positions dominantes",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -10893,21 +11396,21 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "Le contrôle des ententes et des positions dominantes",
-     "note": "Paragraphe 4. L'article 14 de l'ordonnance renvoie à la législation de l'UEMOA (Règlement 02/2002). ==Le contrôle se déroule en deux phases : préventive, puis a posteriori.=="
+     "title": "Paragraphe 4 - Le contrôle des ententes et des positions dominantes",
+     "note": "Le contrôle, confié à la Commission de l'UEMOA par renvoi de l'art. 14, se déroule en deux phases : le contrôle préventif, puis le contrôle a posteriori."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "Le contrôle préventif",
-     "note": "Pourquoi ici : avant toute sanction, la Commission peut attester, enjoindre ou prendre des mesures provisoires. Cette phase prépare [[Le contrôle a posteriori]].",
+     "title": "A - Le contrôle préventif",
+     "note": "**En bref :** Avant toute sanction, la Commission peut délivrer une attestation négative (art. 3-1), sur notification de l'accord. Elle peut enjoindre de mettre fin à l'infraction (art. 4) après une procédure contradictoire ; ==douze mois de silence valent attestation négative ou exemption.== En urgence, elle prend des mesures provisoires contre une atteinte grave, irréparable et immédiate.",
      "ref": "m-b-c2-s1-p4a"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "Le contrôle a posteriori",
-     "note": "Pourquoi ici : une fois la pratique réalisée, la Commission saisie par plainte instruit puis sanctionne.",
+     "title": "B - Le contrôle a posteriori",
+     "note": "**En bref :** Le contrôle a posteriori suit trois temps : plainte, instruction, sanctions. Toute personne physique ou morale peut saisir la Commission (art. 12 du règlement) ; la Commission entend les parties, recueille des renseignements et fait vérifier sur place. Les sanctions sont ==essentiellement pécuniaires== : amendes de 500 000 à 100 000 000 FCFA, jusqu'à 10 % du chiffre d'affaires, et astreintes par jour de retard.",
      "ref": "m-b-c2-s1-p4b"
     }
    ],
@@ -10917,21 +11420,21 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "agit d'abord en amont par"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "réprime ensuite l'infraction par"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "prépare"
+     "label": "si la prévention échoue, la plainte ouvre"
     }
    ]
   },
@@ -10941,7 +11444,7 @@
    "folderId": "f-b-c2-s2",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Section 2 - Les pratiques restrictives de la concurrence",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -10949,21 +11452,21 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "Les pratiques restrictives de la concurrence",
-     "note": "Section 2. La loi interdit des comportements individuels condamnables en eux-mêmes, indépendamment de leurs incidences sur un marché. ==Les infractions pénales d'abord, les simples fautes civiles ensuite.=="
+     "title": "Section 2 - Les pratiques restrictives de la concurrence",
+     "note": "Le législateur interdit des comportements individuels condamnables en eux-mêmes, indépendamment de leur effet sur le marché : les uns sont des infractions pénales (§ 1), les autres de simples fautes civiles (§ 2)."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "Pratiques restrictives constitutives d'infractions pénales",
-     "note": "Pourquoi ici : les pratiques les plus graves, punies d'amende par l'article 18, viennent d'abord. Elles se distinguent de [[Pratiques restrictives constitutives de fautes civiles]], qui n'engagent que la responsabilité civile.",
+     "title": "Paragraphe 1 - Les pratiques restrictives constitutives d'infractions pénales",
+     "note": "**En bref :** Six pratiques sont des délits : vente à perte, ventes subordonnées, vente à la boule de neige, vente à prime, imposition de prix minima, refus de vente au consommateur. ==L'art. 18 les punit== d'une amende de 100 000 à 50 000 000 FCFA. Le dumping, vente sous le prix de revient pour éliminer la concurrence, s'y ajoute.",
      "ref": "f-b-c2-s2-p1"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "Pratiques restrictives constitutives de fautes civiles",
-     "note": "Pourquoi ici : viennent ensuite les pratiques dépénalisées : discriminations et refus de vente entre professionnels.",
+     "title": "Paragraphe 2 - Les pratiques restrictives constitutives de fautes civiles",
+     "note": "**En bref :** L'art. 22 interdit les pratiques discriminatoires, conditions inégales pour des prestations équivalentes, sauf ==contrepartie réelle==. Il engage aussi la responsabilité civile de qui refuse une demande normale et faite de bonne foi. Ce refus est justifié par une demande anormale, la mauvaise foi du demandeur ou une autorisation légale ; opposé à un consommateur, il reste un délit.",
      "ref": "m-b-c2-s2-p2"
     }
    ],
@@ -10973,21 +11476,21 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "punit pénalement six ventes dans"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "laisse à la responsabilité civile"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "se distingue de"
+     "label": "des délits, passe aux pratiques que seul le juge civil sanctionne :"
     }
    ]
   },
@@ -10997,7 +11500,7 @@
    "folderId": "f-b-c2-s2-p1",
    "role": "plan",
    "order": 0,
-   "title": "Plan",
+   "title": "Paragraphe 1 - Les pratiques restrictives constitutives d'infractions pénales",
    "needsLayout": true,
    "layout": "down",
    "layoutPick": "down",
@@ -11005,22 +11508,56 @@
     {
      "id": "r",
      "type": "chapitre",
-     "title": "Pratiques restrictives constitutives d'infractions pénales",
-     "note": "Paragraphe 1, « Les pratiques restrictives constitutives d'infractions pénales » *(intitulé abrégé)*. ==Six formes de vente ou pratiques incriminées (A à F), toutes punies par l'article 18.== Le dumping s'y ajoute."
+     "title": "Paragraphe 1 - Les pratiques restrictives constitutives d'infractions pénales",
+     "note": "Six formes de vente ou pratiques commerciales sont des infractions pénales, punies par l'art. 18 de l'ordonnance : vente à perte, ventes subordonnées, boule de neige, vente à prime, prix minima imposés et refus de vente au consommateur."
     },
     {
      "id": "p1",
      "type": "lecon",
-     "title": "Vente à perte, ventes subordonnées, boule de neige",
-     "note": "Pourquoi ici : les trois premières pratiques (A à C) touchent la manière de vendre : sous le prix d'achat, par lots imposés, en chaîne.",
-     "ref": "m-b-c2-s2-p1ac"
+     "title": "A - La vente à perte",
+     "note": "**En bref :** Revendre un produit en l'état sous son ==prix d'achat effectif== est interdit, pour protéger les détaillants et la libre concurrence (art. 1er de l'ordonnance n° 2013-662). Ce prix est présumé égal au prix de facture, taxes comprises, rabais et remises déduits. La vente reste permise pour éviter une perte plus grande et dans les six cas de l'art. 15 : produits périssables, saisonniers, démodés, réapprovisionnés en baisse, cessation d'activité, soldes.",
+     "ref": "m-b-c2-s2-p1ac",
+     "refNode": "n5"
     },
     {
      "id": "p2",
      "type": "lecon",
-     "title": "Vente à prime, prix minima, refus de vente",
-     "note": "Pourquoi ici : les trois suivantes (D à F) touchent la prime, le prix imposé et le refus au consommateur ; la sanction commune de l'article 18 suit. Elles complètent [[Vente à perte, ventes subordonnées, boule de neige]].",
-     "ref": "m-b-c2-s2-p1df"
+     "title": "B - Les ventes et prestations de services subordonnées",
+     "note": "**En bref :** Il est interdit de ==lier une vente== à l'achat d'une quantité imposée ou d'un autre produit, ou une prestation à une autre (art. 1er). Le client ne doit pas être contraint d'acheter plus qu'il ne veut. L'art. 16 prohibe ces pratiques.",
+     "ref": "m-b-c2-s2-p1ac",
+     "refNode": "n23"
+    },
+    {
+     "id": "p3",
+     "type": "lecon",
+     "title": "C - La vente à la boule de neige",
+     "note": "**En bref :** Le vendeur fait espérer la gratuité ou un prix réduit au client qui place des bons ou recrute d'autres adhérents (art. 28-2, repris par l'art. 1). Trois conditions : offre au public, espoir de gratuité ou de réduction, collecte d'adhésions. ==La progression géométrique== mène à la saturation du marché ou à l'impossibilité de livrer.",
+     "ref": "m-b-c2-s2-p1ac",
+     "refNode": "n27"
+    },
+    {
+     "id": "p4",
+     "type": "lecon",
+     "title": "D - La vente à prime",
+     "note": "**En bref :** La vente à prime donne droit gratuitement, immédiatement ou à terme, à ==une prime== en produits, biens ou services différents de l'objet vendu (art. 1). Les menus objets, services de faible valeur et échantillons sont exclus. La prime est offerte par un professionnel au consommateur final, à l'occasion d'une vente ou d'un achat.",
+     "ref": "m-b-c2-s2-p1df",
+     "refNode": "n2"
+    },
+    {
+     "id": "p5",
+     "type": "lecon",
+     "title": "E - L'imposition de prix minima",
+     "note": "**En bref :** Il est interdit d'imposer, directement ou indirectement, ==un minimum au prix ou à la marge==, sans exception (art. 1 et 16). La prohibition vise organisations professionnelles, producteurs isolés, ententes et barèmes communs. Le prix conseillé reste libre, mais généralisé il peut aboutir à un prix unifié contraire au droit des ententes.",
+     "ref": "m-b-c2-s2-p1df",
+     "refNode": "n8"
+    },
+    {
+     "id": "p6",
+     "type": "lecon",
+     "title": "F - Le refus de vente ou de prestation de service à un consommateur",
+     "note": "**En bref :** ==Refuser sans motif légitime== de vendre ou de servir un consommateur est une infraction pénale (art. 1 et 16). L'interdiction combat les rétentions en période de pénurie et assure à tous l'approvisionnement. Le juge pénal apprécie largement le motif légitime, comme l'absence de permis de port d'armes.",
+     "ref": "m-b-c2-s2-p1df",
+     "refNode": "n19"
     }
    ],
    "edges": [
@@ -11029,21 +11566,77 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": ""
+     "label": "commence par le prix trop bas de"
     },
     {
      "id": "e2",
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": ""
+     "label": "interdit l'achat forcé dans"
+    },
+    {
+     "id": "e3",
+     "from": "r",
+     "to": "p3",
+     "kind": "tree",
+     "label": "proscrit le recrutement en chaîne de"
+    },
+    {
+     "id": "e4",
+     "from": "r",
+     "to": "p4",
+     "kind": "tree",
+     "label": "vise le cadeau attaché à l'achat dans"
+    },
+    {
+     "id": "e5",
+     "from": "r",
+     "to": "p5",
+     "kind": "tree",
+     "label": "bannit le prix plancher imposé dans"
+    },
+    {
+     "id": "e6",
+     "from": "r",
+     "to": "p6",
+     "kind": "tree",
+     "label": "s'achève sur le refus opposé au client dans"
     },
     {
      "id": "l1",
-     "from": "p2",
-     "to": "p1",
+     "from": "p1",
+     "to": "p2",
      "kind": "link",
-     "label": "complète"
+     "label": "après le prix cassé, vise la quantité ou l'achat imposé :"
+    },
+    {
+     "id": "l2",
+     "from": "p2",
+     "to": "p3",
+     "kind": "link",
+     "label": "de l'achat imposé, passe à l'achat promis contre recrutement :"
+    },
+    {
+     "id": "l3",
+     "from": "p3",
+     "to": "p4",
+     "kind": "link",
+     "label": "après la gratuité espérée, vise l'avantage offert avec la vente :"
+    },
+    {
+     "id": "l4",
+     "from": "p4",
+     "to": "p5",
+     "kind": "link",
+     "label": "du prix allégé par la prime, passe au prix plancher imposé :"
+    },
+    {
+     "id": "l5",
+     "from": "p5",
+     "to": "p6",
+     "kind": "link",
+     "label": "après le prix imposé, sanctionne le refus pur et simple de vendre :"
     }
    ]
   }
