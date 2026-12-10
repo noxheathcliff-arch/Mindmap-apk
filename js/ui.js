@@ -369,6 +369,9 @@
 
   ui.form = function ({ title, icon, fields, ok = 'Créer', origin, lead, cls, outlined = false }) {
     const inputs = {};
+    // au doigt, un formulaire qui propose d'abord un autre départ (lead) ne sort pas le clavier
+    // d'office : le clavier cacherait ce choix et la moitié du dialogue
+    const auto = !(lead && matchMedia('(pointer: coarse)').matches);
     const body = h('div.form');
     let closeFn = null;
     // lead(close) : bloc posé avant les champs (ex. « importer à la place »)
@@ -429,12 +432,12 @@
     };
     const collect = () => Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, v.value]));
     return ui.dialog({
-      title, icon, body, origin, cls,
+      title, icon, body, origin, cls, autoFocus: auto,
       actions: [
         { label: 'Annuler', value: null },
         { label: ok, value: collect, validate, variant: 'filled', primary: true },
       ],
-      onOpen: (box, close) => { closeFn = close; const first = Object.values(inputs)[0]; if (first) { first.focus(); first.select(); } },
+      onOpen: (box, close) => { closeFn = close; const first = Object.values(inputs)[0]; if (first && auto) { first.focus(); first.select(); } },
     });
   };
 

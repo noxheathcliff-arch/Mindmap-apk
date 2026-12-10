@@ -585,3 +585,5 @@
 .slider:active::-moz-range-thumb { width: 2px; }
 .slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary); }
 @media (prefers-reduced-motion: reduce) { .slider::-webkit-slider-thumb { transition: none; } }
+/* le dialogue lui-même prend le focus (pas de clavier d office) : pas d anneau autour */
+.dialog[tabindex="-1"]:focus { outline: none; }

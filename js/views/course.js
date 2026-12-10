@@ -412,9 +412,13 @@
   }
 
   /** Carte du plan : un sommaire lisible (parties numérotées et leurs sous-parties), pas une miniature */
-  function planCard(plan, title) {
+  /* heroTitle : intitulé déjà affiché en grand au-dessus ; s'il est celui de la racine du plan,
+     la carte ne le répète pas (ni son résumé) et va droit aux parties */
+  function planCard(plan, title, heroTitle) {
     const root = S.roots(plan)[0];
-    const why = root && root.note ? plain(root.note) : '';
+    const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const dup = !!(root && heroTitle && norm(root.title) === norm(heroTitle));
+    const why = !dup && root && root.note ? plain(root.note) : '';
     const links = plan.edges.filter((e) => e.kind === 'link' && e.label && !S.isHierEdge(plan, e)).length;
     const parts = root ? S.childrenOf(plan, root.id) : [];
     const MAX = 3;
@@ -429,7 +433,7 @@
     return h('a.plan-card.ripple', { href: '#/carte/' + plan.id },
       h('span.pc-head',
         h('span.overline', R.icon('outline', 14), title),
-        h('span.plan-title', h('span', { dataset: { hero: 'map:' + plan.id + ':title' } }, root ? root.title : plan.title)),
+        dup ? null : h('span.plan-title', h('span', { dataset: { hero: 'map:' + plan.id + ':title' } }, root ? root.title : plan.title)),
         why ? h('span.plan-why', why) : null),
       parts.length ? h('ol.pc-parts', parts.map(part)) : null,
       h('span.plan-foot',
@@ -506,7 +510,7 @@
 
         const layout = h('div.course-layout.course-scope');
         const reviewBase = '#/reviser/cours/' + course.id;
-        if (st.reviewable || plan) layout.appendChild(h('div.deck', { class: plan ? '' : 'solo' }, plan ? planCard(plan, 'Plan du cours') : null, st.reviewable ? resumeCard({ courseId: course.id }, reviewBase) : null));
+        if (st.reviewable || plan) layout.appendChild(h('div.deck', { class: plan ? '' : 'solo' }, plan ? planCard(plan, 'Plan du cours', course.title) : null, st.reviewable ? resumeCard({ courseId: course.id }, reviewBase) : null));
 
         if (planned) {
           const stored = readOpen(course.id);
@@ -614,18 +618,19 @@
         const at = siblings.indexOf(f);
         const hero = R.courseArt.tint(h('header.course-hero.folder-hero', { dataset: { hero: 'folder:' + f.id + ':band' } },
           h('div.course-hero-in',
-            h('p.overline', [course.title, ...ancestors.map(kindLabel)].join(' · ')),
+            // une seule ligne de repère (cours · parents · niveau) : le niveau n'est plus répété
+            // sous le grand chiffre, la barre du haut le porte déjà
+            h('p.overline', [course.title, ...ancestors.map(kindLabel), kindLabel(f)].join(' · ')),
             h('div.folder-id',
               h('span.folder-num', { 'aria-hidden': 'true' }, numeral(f.label, Math.max(0, at))),
               h('div.folder-titles',
-                h('p.folder-label', kindLabel(f)),
                 h('h1.course-title', f.title))),
             f.note ? h('p.course-desc.folder-why', plain(f.note)) : null,
             statsRow(st))), course);
 
         const ctx = { open: readOpen(course.id) || new Set(items.filter((x) => x.folder).map((x) => x.folder.id)), rerender: draw, sub: true };
         const layout = h('div.course-layout.course-scope');
-        if (st.reviewable || plan) layout.appendChild(h('div.deck', { class: plan ? '' : 'solo' }, plan ? planCard(plan, 'Plan ' + KIND_OF[f.kind]) : null, st.reviewable ? resumeCard({ folderId: f.id }, '#/reviser/dossier/' + f.id) : null));
+        if (st.reviewable || plan) layout.appendChild(h('div.deck', { class: plan ? '' : 'solo' }, plan ? planCard(plan, 'Plan ' + KIND_OF[f.kind], f.title) : null, st.reviewable ? resumeCard({ folderId: f.id }, '#/reviser/dossier/' + f.id) : null));
 
         const body = items.length
           ? (items.some((x) => x.folder) ? levelBlocks(course.id, f.id, ctx) : unitList(course.id, f.id, draw, 'roomy'))

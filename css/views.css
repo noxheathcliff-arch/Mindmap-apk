@@ -1580,7 +1580,19 @@ a.resume:active { transform: none; }
 }
 .folder-label { font: var(--label-l); letter-spacing: .01em; text-transform: none; color: var(--c-pri, var(--primary)); opacity: 1; }
 .folder-why { font: var(--body-l); color: var(--on-surface-variant); opacity: 1; border: 0; padding: 0; margin-top: var(--sp-1); }
-@media (max-width: 599.98px) { .folder-num { min-width: 64px; height: 64px; font-size: 36px; line-height: 44px; border-radius: var(--shape-l); } }
+/* téléphone : un en-tête qui tient en un tiers d'écran — chiffre posé contre le titre, titre à taille
+   de titre (pas d'affiche), chiffres en bande compacte, maîtrise sur une ligne avec sa barre */
+@media (max-width: 599.98px) {
+  .folder-hero .folder-id { align-items: flex-start; gap: var(--sp-3); }
+  .folder-num { min-width: 48px; height: 48px; padding: 0 var(--sp-2); font-size: 26px; line-height: 32px; border-radius: var(--shape-m); }
+  .folder-hero .course-title { font: var(--headline-s); text-wrap: balance; padding-top: 6px; }
+  .folder-hero .folder-why { font: var(--body-m); margin-top: 0; }
+  .course-hero .course-stats { margin-top: var(--sp-2); gap: var(--sp-2); }
+  .course-hero .stat { min-height: 0; padding: var(--sp-2) var(--sp-3); align-content: start; gap: 0; }
+  .course-hero .stat-n { font-size: 20px; line-height: 28px; }
+  .course-hero .stat-progress { grid-template-columns: auto auto 1fr; align-items: center; column-gap: var(--sp-2); }
+  .course-hero .stat-progress .progress { grid-column: auto; margin-top: 0; align-self: center; }
+}
 
 /* 9. Voisins : boutons à contour, cible large */
 .pager { gap: var(--sp-2); }
@@ -1600,6 +1612,23 @@ a.resume:active { transform: none; }
 .dialog.m3-form .form { gap: 20px; }
 .dialog.m3-form .field-label { font: var(--title-s); color: var(--on-surface); padding-left: 4px; }
 .dialog.m3-form .dialog-actions { margin-top: 24px; gap: 8px; }
+/* le titre et les boutons restent visibles, seul le milieu défile (clavier sorti : place comptée) */
+.dialog.m3-form { display: flex; flex-direction: column; overflow: hidden; }
+.dialog.m3-form > .dialog-icon, .dialog.m3-form > .dialog-title, .dialog.m3-form > .dialog-actions { flex: none; }
+.dialog.m3-form > .dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  margin: -8px -8px 0; padding: 8px 8px 0; }
+.dialog.m3-form .dialog-actions { margin-top: 16px; }
+/* peu de hauteur (clavier du téléphone) : dialogue compact ; si l'on tape le titre d'un nouveau
+   cours, la carte « Importer » s'efface — le choix « partir de zéro » est fait */
+@media (max-height: 520px) {
+  .dialog-wrap:has(.dialog.m3-form) { padding: 8px 16px; }
+  .dialog.m3-form { padding: 16px 20px; max-height: calc(100dvh - 16px); }
+  .dialog.m3-form > .dialog-icon { display: none; }
+  .dialog.m3-form > .dialog-title { font: var(--title-l); margin-bottom: 8px; text-align: left; }
+  .dialog.m3-form .form { gap: 16px; }
+  .dialog.m3-form .dialog-actions { margin-top: 8px; }
+  .dialog.new-course:focus-within .nc-start { display: none; }
+}
 
 /* champ outlined : 56 de haut, coin 4, label qui monte sur le contour */
 .fo { display: grid; gap: 4px; }
