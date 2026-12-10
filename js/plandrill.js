@@ -1,7 +1,9 @@
 /* Pioneer — « Remettre le plan en ordre » : on retrouve l'ordre des parties d'un plan.
  *
- * Une manche par nœud du plan qui a au moins deux enfants : ses enfants arrivent mélangés,
- * on les touche dans l'ordre. Quand tout est posé, correction : bien placé, mal placé (et la
+ * Une manche par nœud du plan qui a au moins deux enfants : on reconstruit ce bout de carte.
+ * Le parent est en haut, ses branches sont vides (numérotées, avec le libellé de la flèche en
+ * indice) ; ses enfants mélangés attendent en bas et se glissent au doigt sur leur branche
+ * (un appui simple pose au premier emplacement libre). « Vérifier » donne la correction : bien placé, mal placé (et la
  * bonne place), puis le plan juste avec les liens qui disent pourquoi on passe à la suivante.
  * Portée : une carte du plan (depuis l'éditeur), ou tous les plans d'un cours ou d'un dossier.
  * Rien n'est modifié dans les cartes.
@@ -66,39 +68,112 @@
     if (!rounds.length) { ui.snack('Ce plan n’a pas encore de parties à remettre en ordre.'); return; }
     const body = h('div.pd');
     let close = () => {};
-    let i = 0, picked = [], deck = [], checked = false;
+    let i = 0, slots = [], deck = [], checked = false;
     let misses = []; // manches ratées (pour « Refaire les erreurs »)
     let clean = 0;
 
     const start = (list) => { rounds = list; i = 0; misses = []; clean = 0; begin(); };
-    const begin = () => { picked = []; checked = false; deck = shuffled(rounds[i].kids); draw(); };
+    const begin = () => { checked = false; deck = shuffled(rounds[i].kids); slots = deck.map(() => null); draw(); };
+    const full = () => slots.every(Boolean);
+    const isRight = () => slots.every((n, k) => n === rounds[i].kids[k]);
+    /* libellé de la flèche parent → enfant : l'indice qui fait lire la branche comme une phrase */
+    const branch = (R0, n) => {
+      const e = R0.map.edges.find((x) => x.from === R0.parent.id && x.to === n.id);
+      return e && e.label ? e.label.trim() : '';
+    };
 
     function check() {
       checked = true;
       const R0 = rounds[i];
-      const ok = picked.every((n, k) => n === R0.kids[k]);
+      const ok = isRight();
       if (ok) { clean++; motion.haptic(6); } else { misses.push(R0); motion.haptic(14); }
       draw();
       if (ok) {
-        const el = body.querySelector('.pd-slots');
-        if (el && motion.burst) { const r = el.getBoundingClientRect(); motion.burst(r.left + r.width / 2, r.top + r.height / 2); }
+        const el = body.querySelector('.pd-tree');
+        if (el && motion.burst) { const r = el.getBoundingClientRect(); motion.burst(r.left + r.width / 2, r.top + r.height / 3); }
       }
     }
-    function pick(n) {
-      if (checked || picked.includes(n)) return;
-      picked.push(n);
-      motion.haptic(6);
-      if (picked.length === deck.length) check(); else draw();
-    }
-    function unpick(n) {
+    /* pose n dans l'emplacement k (null = retour au tas) ; l'occupant prend la place que n quitte */
+    function place(n, k) {
       if (checked) return;
-      const k = picked.indexOf(n);
-      if (k >= 0) picked.splice(k, 1);
+      const from = slots.indexOf(n);
+      if (k == null) { if (from >= 0) slots[from] = null; }
+      else {
+        const prev = slots[k];
+        if (from >= 0) slots[from] = prev || null;
+        slots[k] = n;
+      }
+      motion.haptic(6);
       draw();
     }
     function next() {
       if (i < rounds.length - 1) { i++; begin(); return; }
       i = rounds.length; draw();
+    }
+
+    /* Glisser au doigt (souris et clavier passent par l'appui simple) */
+    function draggable(el, n) {
+      el.addEventListener('pointerdown', (ev) => {
+        if (checked || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+        const x0 = ev.clientX, y0 = ev.clientY;
+        let ghost = null, over = null, dx = 0, dy = 0, raf = 0, lastY = y0;
+        const scroller = el.closest('.dialog-body') || body.parentElement;
+        const hit = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest('.pd-drop'); };
+        const scrollTick = () => {
+          if (!ghost || !scroller) return;
+          const r = scroller.getBoundingClientRect();
+          const v = lastY < r.top + 56 ? -8 : lastY > r.bottom - 56 ? 8 : 0;
+          if (v) scroller.scrollTop += v;
+          raf = requestAnimationFrame(scrollTick);
+        };
+        const move = (e) => {
+          lastY = e.clientY;
+          if (!ghost) {
+            if (Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+            const r = el.getBoundingClientRect();
+            dx = x0 - r.left; dy = y0 - r.top;
+            ghost = el.cloneNode(true);
+            ghost.classList.add('pd-ghost');
+            Object.assign(ghost.style, { width: r.width + 'px', height: r.height + 'px' });
+            document.body.appendChild(ghost);
+            el.classList.add('pd-lifted');
+            body.classList.add('pd-dragging');
+            motion.haptic(4);
+            raf = requestAnimationFrame(scrollTick);
+          }
+          e.preventDefault();
+          ghost.style.transform = `translate(${e.clientX - dx}px, ${e.clientY - dy}px) rotate(-1.5deg)`;
+          const t = hit(e.clientX, e.clientY);
+          if (t !== over) { over && over.classList.remove('pd-over'); over = t; over && over.classList.add('pd-over'); }
+        };
+        const up = (e) => {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+          window.removeEventListener('pointercancel', up);
+          cancelAnimationFrame(raf);
+          if (!ghost) return; // simple appui : géré par click
+          el.dataset.dragged = '1';
+          setTimeout(() => { delete el.dataset.dragged; }, 0);
+          ghost.remove(); el.classList.remove('pd-lifted'); body.classList.remove('pd-dragging');
+          over && over.classList.remove('pd-over');
+          if (e.type === 'pointercancel' || !over) { draw(); return; }
+          place(n, over.dataset.k != null ? +over.dataset.k : null);
+        };
+        window.addEventListener('pointermove', move, { passive: false });
+        window.addEventListener('pointerup', up);
+        window.addEventListener('pointercancel', up);
+      });
+    }
+    function card(n, where) {
+      const b = h('button.pd-card', { type: 'button' }, h('span.pd-t', n.title));
+      draggable(b, n);
+      b.addEventListener('click', () => {
+        if (b.dataset.dragged) return;
+        if (where === 'tray') { const k = slots.indexOf(null); if (k >= 0) place(n, k); }
+        else place(n, null);
+      });
+      b.setAttribute('aria-label', where === 'tray' ? `${n.title} : poser au premier emplacement libre` : `${n.title} : retirer`);
+      return b;
     }
 
     function draw() {
@@ -116,52 +191,49 @@
         return;
       }
       const R0 = rounds[i];
+      const ok = checked && isRight();
       body.appendChild(h('div.pd-head',
         h('div.pd-progress', { role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': rounds.length, 'aria-valuenow': i },
           h('span', { style: { width: `${(i / rounds.length) * 100}%` } })),
         h('p.pd-count', `${i + 1} / ${rounds.length}`),
-        R0.path.length ? h('p.pd-path', R0.path.join(' › ')) : null,
-        h('h3.pd-parent', R0.parent.title),
-        h('p.pd-ask', checked ? (picked.every((n, k) => n === R0.kids[k]) ? 'Bien joué : tout est à sa place.' : 'Correction : voici le bon ordre.')
-          : picked.length ? 'Continue. Touche une partie posée pour la retirer.' : `Touche ses ${R0.kids.length} parties dans l’ordre du plan.`)));
+        h('p.pd-ask', checked ? (ok ? 'Bien joué : la carte est reconstruite.' : 'Correction : voici la carte juste.')
+          : full() ? 'Tout est posé. Vérifie, ou déplace encore.' : 'Glisse chaque partie sur sa branche. Les flèches donnent un indice.')));
 
-      // emplacements numérotés
-      const slots = h('ol.pd-slots');
-      const order = checked ? R0.kids : picked;
+      // la carte à reconstruire : le parent, puis une branche par enfant
+      const tree = h('div.pd-tree');
+      if (R0.path.length) tree.appendChild(h('p.pd-path', R0.path.join(' › ')));
+      tree.appendChild(h('div.pd-root', R.icon('outline', 16), h('span', R0.parent.title)));
+      const list = h('ol.pd-branches');
+      const order = checked ? R0.kids : slots;
       order.forEach((n, k) => {
-        const yours = checked ? picked.indexOf(n) : k;
+        const yours = checked ? slots.indexOf(n) : k;
         const good = checked && yours === k;
-        const li = h('li.pd-slot', { class: checked ? (good ? 'ok' : 'ko') : '' },
+        const hint = branch(R0, checked ? n : R0.kids[k]);
+        const drop = h('div.pd-drop', { class: [n ? 'filled' : 'empty', checked ? (good ? 'ok' : 'ko') : ''].join(' '), dataset: { k: String(k) } },
           h('span.pd-num', String(k + 1)),
-          h('span.pd-t', n.title),
-          checked && !good ? h('span.pd-was', { title: 'Ta place' }, `tu l’avais en ${yours + 1}`) : null,
-          checked && good ? R.icon('check', 18) : null);
-        if (!checked) { li.classList.add('ripple'); li.tabIndex = 0; li.setAttribute('role', 'button'); li.addEventListener('click', () => unpick(n)); }
-        slots.appendChild(li);
-        // pourquoi on passe à la suivante (une fois corrigé)
+          n ? (checked ? h('span.pd-t', n.title) : card(n, 'slot')) : h('span.pd-empty', 'à placer'),
+          checked && !good ? h('span.pd-was', `tu l’avais en ${yours + 1}`) : null,
+          good ? R.icon('check', 18) : null);
+        list.appendChild(h('li.pd-branch', hint ? h('span.pd-hint', hint) : null, drop));
         if (checked && k < order.length - 1) {
           const w = why(R0.map, n, order[k + 1]);
-          if (w) slots.appendChild(h('li.pd-why', { 'aria-hidden': 'false' }, R.icon('chevronDown', 14), w));
+          if (w) list.appendChild(h('li.pd-why', R.icon('chevronDown', 14), w));
         }
       });
-      for (let k = order.length; k < R0.kids.length; k++) slots.appendChild(h('li.pd-slot.pd-hole', h('span.pd-num', String(k + 1))));
-      body.appendChild(slots);
+      tree.appendChild(list);
+      body.appendChild(tree);
 
       if (!checked) {
-        const pool = h('div.pd-pool');
-        for (const n of deck) {
-          const used = picked.includes(n);
-          const b = h('button.pd-chip', { type: 'button', disabled: used, class: used ? 'used' : '' }, n.title);
-          b.addEventListener('click', () => pick(n));
-          pool.appendChild(b);
-        }
-        body.appendChild(pool);
-        body.appendChild(h('div.pd-actions',
-          picked.length ? ui.btn('Effacer', { variant: 'text', onClick: () => { picked = []; draw(); } }) : null,
-          ui.btn('Passer', { variant: 'text', onClick: () => { misses.push(R0); next(); } })));
+        const left = deck.filter((n) => !slots.includes(n));
+        body.appendChild(h('div.pd-tray.pd-drop', { dataset: { tray: '1' } },
+          h('p.pd-tray-t', left.length ? `À placer · ${left.length}` : 'Rien à placer'),
+          h('div.pd-pool', left.map((n) => card(n, 'tray'))),
+          h('div.pd-actions',
+            slots.some(Boolean) ? ui.btn('Tout reprendre', { variant: 'text', onClick: () => { slots = slots.map(() => null); draw(); } }) : null,
+            ui.btn('Passer', { variant: 'text', onClick: () => { misses.push(R0); next(); } }),
+            full() ? ui.btn('Vérifier', { variant: 'filled', icon: 'check', onClick: check }) : null)));
       } else {
         const last = i === rounds.length - 1;
-        const ok = picked.every((n, k) => n === R0.kids[k]);
         body.appendChild(h('div.pd-actions',
           ok ? null : ui.btn('Réessayer', { variant: 'text', onClick: () => { misses.pop(); begin(); } }),
           ui.btn(last ? 'Voir le bilan' : 'Suivant', { variant: 'filled', icon: last ? null : 'chevronRight', onClick: next })));
