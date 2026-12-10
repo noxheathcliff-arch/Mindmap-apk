@@ -322,6 +322,7 @@
         if (mode === 'bottom') hgt = Math.max(160, pane.getBoundingClientRect().top - r.top);
       }
       if (U.isCompact()) hgt -= 8;
+      if (st.rb && !tray.hidden) hgt = Math.max(160, tray.getBoundingClientRect().top - r.top);
       return { x: 0, y: 0, w, h: hgt };
     }
     function bbox(ids) {
@@ -515,6 +516,7 @@
       el.setAttribute('aria-selected', String(st.sel.has(n.id)));
       el.setAttribute('aria-label', `${ctx.kicker && T.rank ? ctx.kicker : T.label} : ${n.title || 'Sans titre'}`);
       el.style.transform = `translate(${n.x}px, ${n.y}px)`;
+      paintRb(el, n);
     }
 
     function render() {
@@ -584,6 +586,8 @@
       updateBanner();
       paintLinkPreview();
       canvas.classList.toggle('is-masked', st.masked);
+      canvas.classList.toggle('is-rb', !!st.rb);
+      if (st.rb) paintTray();
       canvas.classList.toggle('is-linking', !!st.linking);
     }
 
@@ -2661,7 +2665,7 @@
       add('tidy', 'Ranger la carte', () => tidy(), 'R', 'vt-edit');
       add('fit', 'Ajuster à l’écran', () => fit(), 'F');
       ed._maskBtn = add('eyeOff', 'Carte à trous (révision)', () => toggleMask(), 'H');
-      if (map.role === 'plan') add('swap', 'Remettre le plan en ordre', (e) => R.planDrill.open({ map }, { origin: e.currentTarget }));
+      add('swap', 'Reconstruire la carte (exercice)', () => toggleRebuild());
       t.appendChild(h('div.vt-sep'));
       add('zoomIn', 'Zoom avant', () => zoomTo(st.view.k * 1.25), '+');
       t.appendChild(zoomLabel);
@@ -2713,7 +2717,7 @@
         ] : [
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
           { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
-          map.role === 'plan' ? { icon: 'swap', label: 'Ordre', act: (b) => R.planDrill.open({ map }, { origin: b }), tip: 'Remettre le plan en ordre' } : null,
+          { icon: 'swap', label: 'Refaire', act: toggleRebuild, tip: 'Reconstruire la carte' },
           { icon: 'lockOpen', label: 'Modifier', act: () => S.setReadOnly(map.id, false), tip: 'Autoriser les modifications' },
         ].filter(Boolean);
       }
@@ -2737,7 +2741,7 @@
       } else {
         items = [
           { icon: 'plus', label: 'Nœud', act: addFreeCenter },
-          map.role === 'plan' ? { icon: 'swap', label: 'Ordre', act: (b) => R.planDrill.open({ map }, { origin: b }), tip: 'Remettre le plan en ordre' } : { icon: 'tidy', label: 'Ranger', act: tidy },
+          map.role === 'plan' ? { icon: 'swap', label: 'Refaire', act: toggleRebuild, tip: 'Reconstruire la carte' } : { icon: 'tidy', label: 'Ranger', act: tidy },
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
           { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
           { icon: 'undo', label: 'Annuler', act: undo, id: 'undo' },
@@ -2972,6 +2976,197 @@
       ui.snack(S2.ko ? `${S2.ok} sur ${S2.total} retrouvés. Les oubliés reviendront en révision.` : `Sans faute : ${S2.total} sur ${S2.total} !`);
     }
 
+    /* Reconstruire la carte : la vraie carte reste en place (liens, libellés, disposition),
+       mais les titres (hors racines) sont vides. Les titres attendent mélangés en bas ; on les
+       glisse au doigt sur leur emplacement (ou : toucher un titre, puis l'emplacement).
+       « Vérifier » : les justes se verrouillent, les faux reviennent en bas. */
+    const tray = h('div.rb-tray', { hidden: true, role: 'region', 'aria-label': 'Titres à replacer' });
+    stage.appendChild(tray);
+    const rbTitle = (id) => { const n = S.node(map, id); return n ? n.title.trim() : ''; };
+    function toggleRebuild() {
+      flushEdit();
+      if (st.rb) { st.rb = null; tray.hidden = true; root.classList.remove('rb-on'); render(); return; }
+      if (st.masked) toggleMask();
+      select(null); closePaneIfOverlay();
+      const hidden = S.hiddenSet(map);
+      const roots = new Set(S.roots(map).map((r) => r.id));
+      const rank = S.readingOrder(map);
+      const ids = map.nodes.filter((n) => !roots.has(n.id) && !hidden.has(n.id) && n.title.trim())
+        .sort((x, y) => rank.get(x.id) - rank.get(y.id)).map((n) => n.id);
+      if (ids.length < 2) { ui.snack('Pas assez d’éléments à replacer sur cette carte.'); return; }
+      const deck = ids.slice();
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      st.rb = { set: new Set(ids), slot: new Map(ids.map((id) => [id, null])), deck, locked: new Set(), missed: new Set(), pick: null, ko: new Set(), tries: 0 };
+      root.classList.add('rb-on');
+      tray.hidden = false;
+      render();
+      requestAnimationFrame(rbView);
+    }
+    const rbFree = () => st.rb.deck.filter((c) => ![...st.rb.slot.values()].includes(c));
+    /** pose la carte c sur l'emplacement k (null = retour en bas) ; l'occupant prend la place quittée */
+    function rbPlace(c, k) {
+      const B = st.rb;
+      if (!B || (k && (!B.set.has(k) || B.locked.has(k)))) return;
+      let from = null;
+      for (const [sid, cid] of B.slot) if (cid === c) from = sid;
+      if (from && B.locked.has(from)) return;
+      if (k == null) { if (from) B.slot.set(from, null); }
+      else {
+        const prev = B.slot.get(k);
+        if (from) B.slot.set(from, prev || null);
+        B.slot.set(k, c);
+        B.ko.delete(k);
+      }
+      B.pick = null;
+      motion.haptic(6);
+      render();
+    }
+    function rbCheck() {
+      const B = st.rb;
+      if (!B) return;
+      B.tries++;
+      let bad = 0;
+      for (const [sid, cid] of B.slot) {
+        if (B.locked.has(sid) || !cid) continue;
+        if (rbTitle(cid) === rbTitle(sid)) {
+          B.locked.add(sid);
+          const n = S.node(map, sid);
+          if (n && S.isReviewable(map, n)) S.rate(map, n, B.missed.has(sid) ? 'revoir' : 'compris');
+        } else { bad++; B.missed.add(sid); B.ko.add(sid); B.slot.set(sid, null); }
+      }
+      motion.haptic(bad ? 14 : 6);
+      render();
+      if (B.locked.size === B.set.size) {
+        const r = canvas.getBoundingClientRect();
+        if (!B.missed.size) motion.burst(r.left + r.width / 2, r.top + r.height / 3);
+        ui.snack(B.missed.size ? `Carte reconstruite. ${B.missed.size} à revoir.` : 'Sans faute : la carte est reconstruite !');
+      } else if (bad) ui.snack(`${bad} mal placé${bad > 1 ? 's' : ''} : ${bad > 1 ? 'ils reviennent' : 'il revient'} en bas.`);
+    }
+    function paintTray() {
+      const B = st.rb;
+      if (!B) return;
+      U.clear(tray);
+      const free = rbFree();
+      const done = B.locked.size === B.set.size;
+      const placed = B.set.size - free.length;
+      const head = h('div.rb-head',
+        h('p.rb-t', done ? `Reconstruite : ${B.set.size - B.missed.size}/${B.set.size} du premier coup`
+          : free.length ? `Replace les titres · ${placed}/${B.set.size}` : 'Tout est posé'),
+        done ? ui.btn('Refaire', { variant: 'text', onClick: () => { toggleRebuild(); toggleRebuild(); } }) : null,
+        !done && !free.length ? ui.btn('Vérifier', { variant: 'filled', icon: 'check', onClick: rbCheck }) : null,
+        ui.btn(done ? 'Terminer' : 'Quitter', { variant: done ? 'filled' : 'text', onClick: toggleRebuild }));
+      tray.appendChild(head);
+      if (done) return;
+      if (free.length) {
+        tray.appendChild(h('p.rb-sub', B.pick ? 'Touche maintenant son emplacement sur la carte.' : 'Glisse chaque titre sur son emplacement vide. Les libellés des flèches t’aident.'));
+        tray.appendChild(h('div.rb-pool', free.map((c) => rbCard(c))));
+      }
+    }
+    function rbCard(c) {
+      const b = h('button.rb-card', { type: 'button', class: st.rb.pick === c ? 'picked' : '' }, rbTitle(c));
+      b.addEventListener('pointerdown', (e) => rbDrag(e, c, b));
+      b.addEventListener('click', () => { if (b._dragged) return; st.rb.pick = st.rb.pick === c ? null : c; motion.haptic(4); render(); });
+      return b;
+    }
+    /** cadrage de l'exercice : tout si lisible, sinon la racine et deux niveaux, lisibles (on fait glisser la carte pour le reste) */
+    function rbView() {
+      const b = bbox(); if (!b) return;
+      const r = visibleRect(), pad = U.isCompact() ? 24 : 64;
+      const k = Math.min((r.w - pad * 2) / (b.x1 - b.x0), (r.h - pad * 2) / (b.y1 - b.y0));
+      if (k >= 0.6) { fit(true, 1); return; }
+      const rt = S.roots(map)[0]; const ids = new Set([rt.id]);
+      for (const c of S.childrenOf(map, rt.id)) { ids.add(c.id); for (const g of S.childrenOf(map, c.id)) ids.add(g.id); }
+      const fb = bbox(ids);
+      const kf = fb ? Math.min((r.w - pad * 2) / (fb.x1 - fb.x0), (r.h - pad * 2) / (fb.y1 - fb.y0)) : 0;
+      if (kf >= 0.6) { fit(true, 1, ids); return; }
+      const rb = bbox(new Set([rt.id])); const kk = 0.75;
+      animateView({ k: kk, x: r.w / 2 - (rb.x0 + rb.x1) / 2 * kk, y: pad + 8 - rb.y0 * kk });
+    }
+    /** pendant un glisser : le doigt près d'un bord fait défiler la carte */
+    function rbEdgePan(x, y) {
+      const r = canvas.getBoundingClientRect(), v = visibleRect(), m = 44, sp = 9;
+      let vx = 0, vy = 0;
+      if (x < r.left + m) vx = sp; else if (x > r.left + v.w - m) vx = -sp;
+      if (y < r.top + m) vy = sp; else if (y > r.top + v.h - m && y < r.top + v.h + 4) vy = -sp;
+      if (!vx && !vy) return false;
+      st.view.x += vx; st.view.y += vy; applyView(); return true;
+    }
+    /** Glisser une carte (depuis le bas ou depuis un emplacement) ; un simple appui retombe sur onTap */
+    function rbDrag(e, c, src, onTap) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return false;
+      const x0 = e.clientX, y0 = e.clientY;
+      let ghost = null, over = null, dx = 0, dy = 0, lx = 0, ly = 0, raf = 0;
+      const tick = () => { raf = 0; if (!ghost) return; if (rbEdgePan(lx, ly)) { hover(lx, ly); raf = requestAnimationFrame(tick); } };
+      const hover = (x, y) => { const t = target(x, y); if (t !== over) { if (over) over.classList.remove('rb-over'); over = t; if (over) over.classList.add('rb-over'); } };
+      const target = (x, y) => {
+        const t = document.elementFromPoint(x, y);
+        if (!t) return null;
+        if (t.closest('.rb-tray')) return tray;
+        const id = hitNode(t);
+        return id && st.rb.set.has(id) && !st.rb.locked.has(id) ? st.els.get(id) : null;
+      };
+      const move = (ev) => {
+        if (!ghost) {
+          if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+          const r = src.getBoundingClientRect();
+          dx = Math.min(x0 - r.left, 140); dy = Math.min(y0 - r.top, 30);
+          ghost = h('div.rb-ghost', rbTitle(c));
+          document.body.appendChild(ghost);
+          src.classList.add('rb-lifted');
+          root.classList.add('rb-dragging');
+          motion.haptic(4);
+        }
+        ev.preventDefault();
+        ghost.style.transform = `translate(${ev.clientX - dx}px, ${ev.clientY - dy}px) rotate(-2deg)`;
+        lx = ev.clientX; ly = ev.clientY; hover(lx, ly);
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+      const up = (ev) => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        if (raf) cancelAnimationFrame(raf);
+        if (!ghost) { if (onTap && ev.type === 'pointerup') onTap(); return; }
+        src._dragged = true; setTimeout(() => { src._dragged = false; }, 0);
+        ghost.remove(); src.classList.remove('rb-lifted'); root.classList.remove('rb-dragging');
+        if (over) over.classList.remove('rb-over');
+        if (ev.type === 'pointercancel' || !over) { render(); return; }
+        rbPlace(c, over === tray ? null : over.dataset.id);
+      };
+      window.addEventListener('pointermove', move, { passive: false });
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      return true;
+    }
+    /** appui sur un emplacement de la carte : y poser le titre choisi, ou reprendre celui qui y est */
+    function rbDown(e, id) {
+      const B = st.rb;
+      if (!B.set.has(id) || B.locked.has(id)) return;
+      const c = B.slot.get(id);
+      if (c) {
+        e.preventDefault();
+        rbDrag(e, c, st.els.get(id), () => { if (B.pick) rbPlace(B.pick, id); else rbPlace(c, null); });
+      } else if (B.pick) rbPlace(B.pick, id);
+    }
+    function paintRb(el, n) {
+      const B = st.rb;
+      const on = !!B && B.set.has(n.id);
+      const c = on ? B.slot.get(n.id) : null;
+      const key = on ? [c || '', B.locked.has(n.id), B.ko.has(n.id), !!B.pick].join('|') : '';
+      if (el._rb === key) return;
+      el._rb = key;
+      el.classList.toggle('rb-slot', on);
+      el.classList.toggle('rb-empty', on && !c);
+      el.classList.toggle('rb-ok', on && B.locked.has(n.id));
+      el.classList.toggle('rb-ko', on && !c && B.ko.has(n.id));
+      el.classList.toggle('rb-target', on && !c && !!B.pick);
+      let lab = el.querySelector(':scope > .rb-label');
+      if (on && c) {
+        if (!lab) { lab = h('span.rb-label'); el.appendChild(lab); }
+        lab.textContent = rbTitle(c);
+      } else if (lab) lab.remove();
+    }
+
     /* ------------------------------------------------------------------ */
     /* Gestes (souris, tactile, stylet)                                   */
     /* ------------------------------------------------------------------ */
@@ -3002,6 +3197,7 @@
       if (camStop) { camStop(); camStop = null; }
       if (flingStop) { flingStop(); flingStop = null; }
       if (tidyStop) { tidyStop(); tidyStop = null; S.touchMap(map, 'edit'); render(); }
+      if (st.rb && pointers.size === 0) { const id = hitNode(e.target); if (id) { rbDown(e, id); return; } }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       panVel.reset(); panVel.add(e.clientX, e.clientY);
       try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
@@ -3557,7 +3753,7 @@
           ro() ? null : { label: 'Ranger la carte', icon: 'tidy', hint: 'R', onClick: tidy },
           { label: 'Ajuster à l’écran', icon: 'fit', hint: 'F', onClick: () => fit() },
           { label: st.masked ? 'Quitter la carte à trous' : 'Carte à trous', icon: 'eyeOff', hint: 'H', onClick: toggleMask },
-          map.role === 'plan' ? { label: 'Remettre le plan en ordre', icon: 'swap', onClick: () => R.planDrill.open({ map }) } : null,
+          { label: st.rb ? 'Quitter l’exercice' : 'Reconstruire la carte', icon: 'swap', onClick: toggleRebuild },
           ro() ? { divider: true } : null,
           ro() ? { label: 'Autoriser les modifications', icon: 'lockOpen', onClick: () => S.setReadOnly(map.id, false) } : null,
         ].filter(Boolean), { align: 'start' });
@@ -3592,11 +3788,13 @@
       if (st.linking && k === 'Enter') { e.preventDefault(); finishLinking(); return; }
       if (k === 'Escape') {
         if (st.linking) stopLinking();
+        else if (st.rb) toggleRebuild();
         else if (st.masked) toggleMask();
         else if (isPaneShown() && paneMode() !== 'docked') closePane();
         else select(null);
         return;
       }
+      if (st.rb) { if (k === 'f' || k === 'F') { e.preventDefault(); fit(); } return; }
       if (k === 'h' || k === 'H') { e.preventDefault(); toggleMask(); return; }
       if (st.masked && st.holes) {
         const H = st.holes;
@@ -4461,7 +4659,8 @@
         showCoach();
       }
       if (route.q.print && st.mode === 'plan') setTimeout(() => window.print(), 300);
-      if (route.q.n || route.q.new || route.q.print) history.replaceState(null, '', '#/carte/' + map.id + (st.mode === 'plan' ? '/plan' : ''));
+      if (route.q.refaire && st.mode === 'map') setTimeout(toggleRebuild, 350);
+      if (route.q.n || route.q.new || route.q.print || route.q.refaire) history.replaceState(null, '', '#/carte/' + map.id + (st.mode === 'plan' ? '/plan' : ''));
     })();
     setMode(st.mode, true);
     updateHistoryBtns();

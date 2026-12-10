@@ -514,8 +514,12 @@
       drill || null);
   }
   function drillBtn(scope) {
-    const b = ui.btn('Remettre le plan en ordre', { variant: 'tonal', icon: 'swap', cls: 'ci-drill' });
-    b.addEventListener('click', () => R.planDrill.open(scope, { origin: b }));
+    const b = ui.btn('Reconstruire le plan', { variant: 'tonal', icon: 'swap', cls: 'ci-drill' });
+    // l'exercice se fait dans la vraie carte du plan : titres vides, à replacer au doigt
+    b.addEventListener('click', () => {
+      const m = R.planDrill.plansOf(scope.courseId, scope.folderId || null)[0];
+      if (m) R.app.go('#/carte/' + m.id + '?refaire=1'); else ui.snack('Ce plan n’a pas encore de carte.');
+    });
     return b;
   }
   /** Infos d'un cours ou d'un dossier : les chiffres, rangés hors de la page */

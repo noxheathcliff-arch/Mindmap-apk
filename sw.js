@@ -1,5 +1,5 @@
 /* Pioneer — service worker : coque applicative hors-ligne + polices en cache */
-const VERSION = 'pioneer-v4.4.3';
+const VERSION = 'pioneer-v4.4.4';
 const SHELL = [
   './',
   'index.html',
