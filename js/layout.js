@@ -1129,9 +1129,12 @@
     return { byId, kids, roots: S.roots(map).map((n) => n.id), labels, labelTo, links };
   }
   /** Écart en profondeur réservé aux libellés des liens parent → enfant (0 si aucun, multiple de 8) */
-  function labelExtra(T, parentId) {
+  function labelExtra(T, parentId, wide = T.depthX) {
     const L = T.labels && T.labels.get(parentId);
-    return (L ? Math.ceil(Math.min(64, 16 + L * 6) / 8) * 8 : 0) + ((T.boost && T.boost.get(parentId)) || 0);
+    // vers la droite / centrée : le libellé se lit sur le bras propre de l'enfant (après le tronc
+    // commun, posé à ≤ 60 px du parent) → l'écart réserve sa vraie largeur, pas un forfait
+    const base = !L ? 0 : wide ? Math.max(0, labelSize('x'.repeat(L)).w + 84 - P.depthGap) : Math.min(64, 16 + L * 6);
+    return Math.ceil(base / 8) * 8 + ((T.boost && T.boost.get(parentId)) || 0);
   }
   /** Air ajouté avant un enfant dont le libellé (ou celui de son voisin) manquait de place */
   const sibExtra = (T, id) => (T.sib && T.sib.get(id)) || 0;
@@ -1293,6 +1296,7 @@
     const out = {};
     const root = T.byId.get(rootId);
     const rs = size(root);
+    T.depthX = mode !== 'down' && mode !== 'tree' && !prm.organic;
     if (mode === 'tree') return layoutDown(rootId, T, size, prm);
     if (mode === 'down') {
       const cfg = { ax: 'w', leafCol: true, gap: prm.downGap, leafGap: prm.downSibGap, sibGap: prm.downSibGap, structGap: prm.downSibGap + 16, cousinGap: prm.downSibGap, satGap: prm.downSibGap, summaryGap: prm.downSibGap + 12 };
@@ -1322,10 +1326,12 @@
       const st = stack(subs, (i, la, lb) => (la === 0 && lb === 0 ? sepFor(cfg, subs[i - 1], subs[i]) + linkGap(T, side.ids[i - 1], side.ids[i]) + sibExtra(T, side.ids[i]) : cfg.cousinGap + sibExtra(T, side.ids[i])));
       const first = st.offs[0] + subs[0].c, last = st.offs[subs.length - 1] + subs[subs.length - 1].c;
       const shift = rs.h / 2 - (first + last) / 2; // la racine au milieu de ses branches
+      // racine → enfants : même réserve de libellé qu'entre deux colonnes
+      const g0 = prm.depthGap + (prm.organic ? 0 : labelExtra(T, rootId));
       subs.forEach((s, i) => {
         for (const [id, v] of s.pos) {
           const w = size(T.byId.get(id)).w;
-          const x = side.dir > 0 ? rs.w + prm.depthGap + v.d : -prm.depthGap - v.d - w;
+          const x = side.dir > 0 ? rs.w + g0 + v.d : -g0 - v.d - w;
           out[id] = { x, y: v.b + st.offs[i] + shift };
         }
       });
@@ -1556,7 +1562,7 @@
         const side = cx(k, base) >= cx(pid, base) ? 1 : -1;
         // une grande fratrie a besoin de longueur pour que ses courbes s'écartent (bouquet)
         const nk = (T.kids.get(pid) || []).length;
-        const need = Math.min(120, ORG.gapMin + Math.max(0, nk - 4) * 7) + labelExtra(T, pid);
+        const need = Math.min(120, ORG.gapMin + Math.max(0, nk - 4) * 7) + labelExtra(T, pid, false);
         const gap = side > 0 ? pos[k].x - (pos[pid].x + sz(pid).w) : pos[pid].x - (pos[k].x + sz(k).w);
         if (gap < need) { const d = side * (need - gap); for (const id of sub(k)) pos[id].x += d; }
         nx.push(k);
@@ -1866,27 +1872,41 @@
     // place des libellés : là où un libellé ne tient pas sur son lien (il recouvrirait un nœud, un
     // autre libellé ou un trait), on donne de l'air — plus de longueur au lien, plus d'écart entre
     // l'enfant et ses voisins — et on refait la disposition ; on garde la meilleure, en peu de tours
-    if (opts.labelFit !== false && map.edges.some((e) => e.label)) {
+    // indices venus du rendu réel (l'éditeur a vu un libellé décalé, un trait qui traverse un nœud…) :
+    // arêtes « from|to » → nombre de fois signalées ; on leur donne d'emblée l'air correspondant
+    const hints = opts.hints && opts.hints.size ? opts.hints : null;
+    if (opts.labelFit !== false && (hints || map.edges.some((e) => e.label))) {
       let bad = labelClashes(map, pos, size, best.mode);
       T.boost = new Map(); T.sib = new Map();
       const parentOf = new Map();
       for (const [pid, ks] of T.kids) for (const k of ks) parentOf.set(k, pid);
-      for (let round = 0, R2 = map.nodes.length > 150 ? 2 : map.nodes.length > 60 ? 4 : 6; round < R2 && bad.length; round++) {
-        for (const e of bad) {
-          const ls = labelSize(e.label);
-          // renvoi : on écarte ses deux bouts (la place réservée au libellé grandit)
-          if (e._link) {
-            for (const k of [e.from + '|' + e.to, e.to + '|' + e.from]) { const o = T.links.get(k) || { w: 16, h: 16 }; T.links.set(k, { w: Math.min(o.w + 32, ls.w + 120), h: Math.min(o.h + 20, ls.h + 80) }); }
-            continue;
-          }
-          T.boost.set(e.from, Math.min(160, (T.boost.get(e.from) || 0) + (best.mode === 'tree' ? 16 : 24)));
-          const add = Math.ceil(ls.h / 2 + 6);
-          T.sib.set(e.to, Math.min(96, (T.sib.get(e.to) || 0) + add));
-          // le voisin qui suit s'écarte aussi : le libellé a de l'air des deux côtés
-          const ks = T.kids.get(parentOf.get(e.to)) || [];
-          const nx = ks[ks.indexOf(e.to) + 1];
-          if (nx) T.sib.set(nx, Math.min(96, (T.sib.get(nx) || 0) + add));
+      const grow = (e) => {
+        const ls = e.label ? labelSize(e.label) : { w: 40, h: 20 };
+        // renvoi : on écarte ses deux bouts (la place réservée au libellé grandit)
+        if (e._link) {
+          for (const k of [e.from + '|' + e.to, e.to + '|' + e.from]) { const o = T.links.get(k) || { w: 16, h: 16 }; T.links.set(k, { w: Math.min(o.w + 32, ls.w + 160), h: Math.min(o.h + 20, ls.h + 100) }); }
+          return;
         }
+        T.boost.set(e.from, Math.min(200, (T.boost.get(e.from) || 0) + (best.mode === 'tree' ? 16 : 24)));
+        const add = Math.ceil(ls.h / 2 + 6);
+        T.sib.set(e.to, Math.min(128, (T.sib.get(e.to) || 0) + add));
+        // le voisin qui suit s'écarte aussi : le libellé a de l'air des deux côtés
+        const ks = T.kids.get(parentOf.get(e.to)) || [];
+        const nx = ks[ks.indexOf(e.to) + 1];
+        if (nx) T.sib.set(nx, Math.min(128, (T.sib.get(nx) || 0) + add));
+      };
+      if (hints) {
+        for (const e of map.edges) {
+          const n = hints.get(e.from + '|' + e.to) || hints.get(e.to + '|' + e.from);
+          if (!n) continue;
+          e._link = e.kind !== 'tree';
+          for (let i = 0; i < Math.min(6, n); i++) grow(e);
+        }
+        pos = finish(run({ mode: best.mode, split: best.split }, best.prm).pos);
+        bad = labelClashes(map, pos, size, best.mode);
+      }
+      for (let round = 0, R2 = map.nodes.length > 150 ? 2 : map.nodes.length > 60 ? 4 : 6; round < R2 && bad.length; round++) {
+        for (const e of bad) grow(e);
         const again = finish(run({ mode: best.mode, split: best.split }, best.prm, true).pos);
         const b2 = labelClashes(map, again, size, best.mode);
         const sum = (l) => l.reduce((t, e) => t + e._sev, 0);

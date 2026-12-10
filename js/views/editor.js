@@ -924,6 +924,62 @@
       el.classList.toggle('logic', !!logic);
     }
 
+    /* Vérification automatique du rangement, sur le rendu réel : tant qu'un libellé est décalé, posé
+       sur un nœud ou coupé, ou qu'un trait traverse un nœud, on range à nouveau en donnant de l'air
+       aux liens fautifs (indices), on garde le meilleur rendu — sans clic, quelle que soit la
+       disposition. Cartes à positions manuelles (atelier, faites main) : jamais touchées. */
+    const checkKey = () => R.layout.ENGINE + ':' + (map.layoutPick || map.layout || 'organic');
+    const canCheck = () => {
+      if (map.readOnly || map.keepPos || map.arranged || map.nodes.length < 2 || st.mode !== 'map') return false;
+      const c = S.data.courses.find((x) => x.id === map.courseId);
+      return !(c && c.title === 'Atelier rangement');
+    };
+    let checking = null;
+    function selfCheck(force = false) {
+      if (st.destroyed || checking || !canCheck() || (!force && map.checked === checkKey())) return Promise.resolve(false);
+      renderEdges();
+      const posNow = () => { const o = {}; for (const n of map.nodes) o[n.id] = { x: n.x, y: n.y }; return o; };
+      let best = { score: ed.defectScore || 0, pos: posNow(), layout: map.layout };
+      const trace = [best.score];
+      R.lastCheck = { map: map.id, trace, defects: ed.defects };
+      if (best.score === 0) { map.checked = checkKey(); S.save(); return Promise.resolve(false); }
+      const badge = h('div.arrange-busy', { role: 'status', 'aria-live': 'polite' }, 'Rangement…');
+      canvas.parentNode.appendChild(badge);
+      canvas.classList.add('arranging');
+      const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+      const hints = new Map();
+      const MAX = map.nodes.length > 150 ? 3 : 7;
+      checking = (async () => {
+        try {
+          for (let i = 0; i < MAX && best.score > 0; i++) {
+            if (st.destroyed) return false;
+            badge.textContent = 'Rangement… ' + (i + 1) + '/' + MAX;
+            await frame();
+            if (st.destroyed) return false;
+            // 1er tour : rangement avec les vraies tailles ; ensuite : air pour les liens fautifs
+            if (i > 0) for (const d of ed.defects || []) { const k = d.from + '|' + d.to; hints.set(k, (hints.get(k) || 0) + (d.sev >= 3 ? 2 : 1)); }
+            const res = R.layout.arrange(map, sizeFn, { mode: map.layoutPick || 'organic', viewport: viewportSize(), hints });
+            for (const n of map.nodes) if (res.pos[n.id]) Object.assign(n, res.pos[n.id]);
+            map.layout = res.mode;
+            render(); renderEdges();
+            const sc = ed.defectScore || 0;
+            trace.push(sc);
+            if (sc < best.score) best = { score: sc, pos: posNow(), layout: map.layout };
+          }
+          for (const n of map.nodes) if (best.pos[n.id]) Object.assign(n, best.pos[n.id]);
+          map.layout = best.layout;
+          map.layoutVer = R.layout.ENGINE;
+          map.checked = checkKey();
+          S.save();
+          render(); renderEdges();
+          return true;
+        } finally {
+          badge.remove(); canvas.classList.remove('arranging'); checking = null;
+        }
+      })();
+      return checking;
+    }
+
     function renderEdges(hidden = S.hiddenSet(map)) {
       const alive = new Set();
       const byId = new Map(map.nodes.map((n) => [n.id, n]));
@@ -1271,6 +1327,48 @@
         if (x.spot.clash) clashes++;
       }
       ed.labelClashes = clashes;
+      // défauts du rendu réel (vérification automatique du rangement) : libellé sur un nœud, coupé
+      // par un trait, chassé de sa place ; trait qui traverse un nœud étranger
+      if (!st.fastEdges) {
+        const defects = [];
+        const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; const t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+        const ovA = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+        for (const x of lblRecs) {
+          const sp = x.spot;
+          const onNode = rects.some((r) => ovA(sp.box, r) > 4);
+          const drift = !!sp.shift || Math.abs((sp.t == null ? x.prefer : sp.t) - x.prefer) > 0.3;
+          // libellé loin de son propre trait (on ne sait plus à quel lien il appartient)
+          const c0 = [sp.box.x + sp.box.w / 2, sp.box.y + sp.box.h / 2];
+          const own = R.layout.sample(x.cv, 32);
+          let far = 1e9;
+          for (let i = 1; i < own.length; i++) far = Math.min(far, segDist(c0, own[i - 1], own[i]));
+          const isFar = far > Math.max(8, sp.box.h * 0.6);
+          // libellé traversé par un autre trait
+          const inn = { x: sp.box.x + 2, y: sp.box.y + 2, w: sp.box.w - 4, h: sp.box.h - 4 };
+          const inB = (q) => q[0] > inn.x && q[0] < inn.x + inn.w && q[1] > inn.y && q[1] < inn.y + inn.h;
+          const cut = polys.some((P) => {
+            if (!P.pts || (P.ends && P.ends.has(x.ends[0]) && P.ends.has(x.ends[1]))) return false;
+            let k = 0;
+            for (let i = 1; i < P.pts.length; i++) for (let j = 0; j < 4; j++) {
+              const a = P.pts[i - 1], b = P.pts[i], t = j / 4;
+              if (inB([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) && ++k >= 2) return true;
+            }
+            return false;
+          });
+          const sev = (onNode ? 4 : 0) + (sp.cut || cut ? 3 : 0) + (isFar ? 3 : 0) + (!onNode && sp.ov > 40 ? 1 : 0) + (drift ? 1 : 0);
+          if (sev) defects.push({ from: x.ends[0], to: x.ends[1], sev });
+        }
+        for (const P of polys) {
+          if (!P.ends || !P.pts || P.pts.length < 4) continue;
+          const inner = P.pts.slice(1, -1);
+          if (rects.some((r) => !P.ends.has(r.id) && inner.some((q) => q[0] > r.x + 4 && q[0] < r.x + r.w - 4 && q[1] > r.y + 4 && q[1] < r.y + r.h - 4))) {
+            const [from, to] = [...P.ends];
+            defects.push({ from, to, sev: 3 });
+          }
+        }
+        ed.defects = defects;
+        ed.defectScore = defects.reduce((t, d) => t + d.sev, 0);
+      }
       if (ed._newEdges) ed._newEdges.clear();
       positionHandles();
       for (const [id, rec] of st.edgeEls) {
@@ -1858,7 +1956,7 @@
       for (const n of map.nodes) from[n.id] = { x: n.x, y: n.y };
       const moved = map.nodes.some((n) => target[n.id] && (Math.abs(target[n.id].x - n.x) > 1 || Math.abs(target[n.id].y - n.y) > 1));
       const pickChanged = pick !== (map.layoutPick || 'organic');
-      if (!moved && !modeChanged && !pickChanged) { fit(); if (userTidy && !announce()) setTimeout(hintOrganize, 500); return; }
+      if (!moved && !modeChanged && !pickChanged) { fit(); if (userTidy && !announce()) setTimeout(hintOrganize, 500); selfCheck(true).then((d) => { if (d) fit(true); }); return; }
       if (!opts.noUndo) { st.undo.push(snapshot()); st.redo = []; st.coalesce = null; }
       // l'ordre de lecture suit la disposition : on la fixe avant l'animation (rien ne se renumérote en route)
       map.layout = res.mode;
@@ -1866,7 +1964,7 @@
       delete map.relaid;
       delete map.arranged; // rangement automatique choisi : la carte suit de nouveau le moteur
       if (pick === 'organic') delete map.layoutPick; else map.layoutPick = pick;
-      if (!moved) { S.touchMap(map, 'edit'); render(); fit(); announce(); return; }
+      if (!moved) { S.touchMap(map, 'edit'); render(); fit(); announce(); selfCheck(true).then((d) => { if (d) fit(true); }); return; }
       if (tidyStop) tidyStop();
       /* Overlapping action : chaque niveau de profondeur démarre 24 ms après son
          parent (plafond 120 ms). Arcs : x et y suivent des courbes différentes. */
@@ -1898,6 +1996,8 @@
           updateHistoryBtns();
           fit(true);
           if (userTidy && !announce()) setTimeout(hintOrganize, 700);
+          // le rendu réel est vérifié : libellés décalés, traits qui traversent → on corrige seul
+          selfCheck(true).then((d) => { if (d) fit(true); });
         },
       });
     }
@@ -4687,6 +4787,12 @@
       renderEdges();
       if (map.viewport && !route.q.n) { Object.assign(st.view, map.viewport); applyView(); }
       else initialView();
+      // vérification automatique du rangement sur le rendu réel (une fois par version du moteur et
+      // par disposition) — après le chargement des polices : les tailles doivent être les vraies
+      {
+        const go = () => { if (!st.destroyed) selfCheck().then((d) => { if (d && !route.q.n) { map.viewport = null; initialView(); } }); };
+        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => setTimeout(go, 0)); else setTimeout(go, 0);
+      }
       if (route.q.n && S.node(map, route.q.n)) {
         select(route.q.n);
         centerOn(route.q.n, { animate: false, minK: 0.9 });
