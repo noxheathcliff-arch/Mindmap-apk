@@ -1394,7 +1394,7 @@
  "changelog_4_4": [
   "Nouveau type paragraphe (22 types) : subdivision d'une sous-section — hiérarchie Chapitre › Section › Sous-section › Paragraphe ; aussi kind de dossier « paragraphe ».",
   "Libellés d'arête : 40 caractères conseillés (viser 20), 80 au maximum (limite de Pioneer, doublée) ; le validateur avertit au-delà de 40 et refuse au-delà de 80.",
-  "Pioneer 4.1 : trois apparences de nœud (notion, idée, référence) ; le niveau se lit par la typographie. Les champs de style par nœud (color, w, h, r, font, fs, bold, pre) et de lien (style, a1, a2, bend) sont réservés à l'utilisateur : le compilateur ne les écrit pas.",
+  "Pioneer 4.1 : trois apparences de nœud (notion, idée, référence) ; le niveau se lit par la typographie. Les champs de style par nœud (color, w, h, r, font, fs, bold, pre) et de lien (style, a1, a2, bend) sont réservés à l'utilisateur : le compilateur ne les écrit pas. v4.8 : la typographie se pose par niveau dans courses[0].look.typo (titres en gras, un cran de taille par niveau, une seule police de titre, clés de police de Pioneer) — voir SKILL.md, « Typographie du cours ».",
   "Fichier renommé pioneer_book_to_course_compiler_v4.4.json."
  ],
  "changelog_older": [

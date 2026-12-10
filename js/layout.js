@@ -253,14 +253,39 @@
      tracés sont échantillonnés à abscisse égale, mélangés, puis relissés (Catmull-Rom). */
   const snapDir = (v) => (Math.abs(v[0]) >= Math.abs(v[1]) ? [Math.sign(v[0]) || 1, 0] : [0, Math.sign(v[1]) || 1]);
   /** Coude orthogonal entre p1 (sortie d1) et p2 (entrée par d2, tourné vers l'extérieur du nœud) */
-  function orthoOf(p1, d1, p2, d2, r = 14) {
+  function orthoOf(p1, d1, p2, d2, r = 14, opt = {}) {
     const h1 = !!d1[0], h2 = !!d2[0];
     let pts;
-    if (h1 && h2) { const mx = (p1[0] + p2[0]) / 2; pts = [p1, [mx, p1[1]], [mx, p2[1]], p2]; }
-    else if (!h1 && !h2) { const my = (p1[1] + p2[1]) / 2; pts = [p1, [p1[0], my], [p2[0], my], p2]; }
+    // bus : coordonnée imposée du tronc (fratrie d'un même parent → un seul tronc, des embranchements nets)
+    // lanes : tronçons déjà tracés par d'autres liens → on décale le nôtre au lieu de le superposer
+    const lane = (v, axis, a, b) => {
+      const L = opt.lanes;
+      if (!L || !L.length) return v;
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      const busy = (x) => L.some((q) => q.axis === axis && q.src !== opt.src && Math.abs(q.v - x) < 9 && q.hi > lo + 4 && q.lo < hi - 4);
+      for (const k of [0, 12, -12, 24, -24, 36, -36]) if (!busy(v + k)) return v + k;
+      return v;
+    };
+    if (h1 && h2) {
+      let mx = opt.bus != null ? opt.bus : (p1[0] + p2[0]) / 2;
+      if (opt.bus == null) mx = lane(mx, 'v', p1[1], p2[1]);
+      pts = [p1, [mx, p1[1]], [mx, p2[1]], p2];
+    } else if (!h1 && !h2) {
+      let my = opt.bus != null ? opt.bus : (p1[1] + p2[1]) / 2;
+      if (opt.bus == null) my = lane(my, 'h', p1[0], p2[0]);
+      pts = [p1, [p1[0], my], [p2[0], my], p2];
+    }
     else if (h1) pts = [p1, [p2[0], p1[1]], p2];
     else pts = [p1, [p1[0], p2[1]], p2];
-    return elbow(pts.filter((q, i) => !i || Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) > 0.5), r);
+    pts = pts.filter((q, i) => !i || Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) > 0.5);
+    const o = elbow(pts, r);
+    // libellé : au milieu du dernier tronçon, propre à ce lien (jamais sur un tronc partagé)
+    let tot = 0;
+    for (let i = 1; i < pts.length; i++) tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const n = pts.length - 1, last = Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]);
+    o.stub = tot ? (tot - last / 2) / tot : 0.5;
+    o.pts = pts;
+    return o;
   }
   /** Points échantillonnés à abscisse curviligne régulière */
   function resample(cv, n) {
@@ -287,19 +312,26 @@
     const at = (t) => { const x = Math.max(0, Math.min(1, t)) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; };
     return { d, at, p1: pts[0], p2: pts[n] };
   }
-  function calm(cv, k, rects, ends) {
+  function calm(cv, k, rects, ends, opt = {}) {
     if (!(k > 0) || !cv || !cv.at) return cv;
     const p1 = cv.at(0), p2 = cv.at(1);
     if (Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) < 4) return cv;
     const d1 = cv.d1 || snapDir([cv.at(0.03)[0] - p1[0], cv.at(0.03)[1] - p1[1]]);
     const d2 = cv.d2 || snapDir([cv.at(0.97)[0] - p2[0], cv.at(0.97)[1] - p2[1]]);
-    const o = orthoOf(p1, snapDir(d1), p2, snapDir(d2), 6 + 14 * k);
+    const o = orthoOf(p1, snapDir(d1), p2, snapDir(d2), 6 + 14 * k, opt);
     // un coude qui traverserait un nœud (renvois contournants) : on garde le trajet calculé
     if (rects && sample(o, 24).some((q, i) => i > 1 && i < 23 && rects.some((r) => !(ends && ends.includes(r.id)) && inRect(q, r, -2)))) return cv;
-    if (k >= 0.97) return Object.assign(o, { d1, d2 });
+    // tronçons occupés : le suivant se range à côté
+    if (opt.lanes && o.pts) for (let i = 1; i < o.pts.length; i++) {
+      const a = o.pts[i - 1], b = o.pts[i];
+      if (Math.abs(a[0] - b[0]) < 0.5) opt.lanes.push({ axis: 'v', v: a[0], lo: Math.min(a[1], b[1]), hi: Math.max(a[1], b[1]), src: opt.src });
+      else if (Math.abs(a[1] - b[1]) < 0.5) opt.lanes.push({ axis: 'h', v: a[1], lo: Math.min(a[0], b[0]), hi: Math.max(a[0], b[0]), src: opt.src });
+    }
+    const lt = k >= 0.5 ? o.stub : null;
+    if (k >= 0.97) return Object.assign(o, { d1, d2, lt });
     const N = 24, A = resample(cv, N), B = resample(o, N);
     const out = through(A.map((a, i) => [a[0] + (B[i][0] - a[0]) * k, a[1] + (B[i][1] - a[1]) * k]));
-    return Object.assign(out, { d1, d2 });
+    return Object.assign(out, { d1, d2, lt });
   }
   /** Point d'ancrage choisi à la main : côté s (t|r|b|l) et position t (0–1) le long de ce côté */
   function anchorPoint(n, s, a) {
@@ -1877,7 +1909,7 @@
   /* Version du moteur de rangement : À INCRÉMENTER à chaque changement de disposition ou de
      rangement (layout.js, tailles, libellés…). Au chargement, toute carte rangée par une version
      antérieure est rangée à nouveau (store.load → relayout), avec « Annuler » à l'ouverture. */
-  const ENGINE = 3; // 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
+  const ENGINE = 4; // 4 : défaut « Vers la droite » (ordre du cours), liens porteurs tracés en arbre ; 3 : 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
 
   R.layout = {
     ENGINE, P, SEARCH, role, GAP_X, GAP_Y, GAP_ROOT,

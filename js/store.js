@@ -182,16 +182,18 @@
     caveat:       { name: 'Caveat', cat: 'Mono & main', cw: 0.4, spec: null, fb: 'cursive' },
     kalam:        { name: 'Kalam', cat: 'Mono & main', cw: 0.5, spec: null, fb: 'cursive' },
   };
-  /** Niveaux typographiques réglables (Réglages › Typographie des cartes) et leurs défauts, proches du rendu d'origine */
+  /** Niveaux typographiques réglables (Réglages › Typographie des cartes) et leurs défauts :
+      titres en gras, un cran de taille net par niveau (le titre se distingue du sous-titre, le
+      sous-titre du contenu), une seule police de titre ; les idées restent en maigre, les références en serif */
   const TYPO_LEVELS = {
-    chapitre:    { label: 'Chapitre',     font: 'jakarta', size: 26, bold: false, prefix: false },
-    section:     { label: 'Section',      font: 'jakarta', size: 21, bold: false, prefix: false },
-    soussection: { label: 'Sous-section', font: 'jakarta', size: 17, bold: true,  prefix: false },
-    paragraphe:  { label: 'Paragraphe',   font: 'jakarta', size: 15, bold: true,  prefix: false },
-    lecon:       { label: 'Leçon',        font: 'jakarta', size: 21, bold: false, prefix: false },
+    chapitre:    { label: 'Chapitre',     font: 'jakarta', size: 28, bold: true,  prefix: false },
+    section:     { label: 'Section',      font: 'jakarta', size: 23, bold: true,  prefix: false },
+    soussection: { label: 'Sous-section', font: 'jakarta', size: 19, bold: true,  prefix: false },
+    paragraphe:  { label: 'Paragraphe',   font: 'jakarta', size: 17, bold: true,  prefix: false },
+    lecon:       { label: 'Leçon',        font: 'jakarta', size: 22, bold: true,  prefix: false },
     notion:      { label: 'Notion',       font: 'jakarta', size: 16, bold: true },
     // une notion au centre d'une carte (introduction, thème qui n'est pas un chapitre) : grand titre, sans préfixe
-    centre:      { label: 'Notion centrale', font: 'jakarta', size: 24, bold: true },
+    centre:      { label: 'Notion centrale', font: 'jakarta', size: 26, bold: true },
     idee:        { label: 'Idée',         font: 'jakarta', size: 14, bold: false },
     ref:         { label: 'Référence',    font: 'serif4',  size: 15, bold: false },
     note:        { label: 'Notes',        font: 'jakarta', size: 15, bold: false },
@@ -451,7 +453,8 @@
   /** Apparence jointe à un cours partagé : complète (typo, couleurs, aides), elle remplace les réglages du lecteur */
   function cleanLook(l) {
     if (!l || typeof l !== 'object') return null;
-    return { typo: cleanTypo(l.typo), colors: cleanColors(l.colors) || { mode: 'off', intensity: 'doux', custom: {} }, readingAids: l.readingAids !== false };
+    // (une apparence sans couleurs — typographie seule, posée par le compilateur — garde celles du lecteur)
+    return { typo: cleanTypo(l.typo), ...(cleanColors(l.colors) ? { colors: cleanColors(l.colors) } : {}), readingAids: l.readingAids !== false };
   }
 
   /* sanitize(d, rep) : rep (facultatif) compte ce qui a été corrigé pendant la normalisation,
@@ -652,13 +655,13 @@
     /** Apparence effective : celle jointe au cours, sinon les réglages globaux */
     lookOf(courseId = this.lookCourse) {
       const L = this.lookTarget(courseId), s = this.data.settings;
-      if (L) return { typo: L.typo || {}, colors: L.colors || { mode: 'off', intensity: 'doux', custom: {} }, readingAids: L.readingAids !== false };
+      if (L) return { typo: L.typo || {}, colors: L.colors || s.colors || null, readingAids: L.readingAids !== false };
       return { typo: s.typo || {}, colors: s.colors || null, readingAids: s.readingAids !== false };
     },
     /** Apparence de l'utilisateur, jointe à un cours exporté (complète : le lecteur verra exactement celle-ci) */
     ownLook() {
       const s = this.data.settings;
-      return cleanLook({ typo: s.typo || {}, colors: s.colors || null, readingAids: s.readingAids !== false });
+      return cleanLook({ typo: s.typo || {}, colors: s.colors || { mode: 'off' }, readingAids: s.readingAids !== false });
     },
     /** « Utiliser mes réglages d'apparence » : le cours reprend les réglages globaux */
     dropLook(courseId) {
@@ -1672,7 +1675,7 @@
       const stacked = m.nodes.every((n) => n.x === m.nodes[0].x && n.y === m.nodes[0].y);
       if (!stacked && !force) return false;
       const vp = typeof window !== 'undefined' ? { w: window.innerWidth, h: window.innerHeight - 64 } : undefined;
-      const r = R.layout.arrange(m, (n) => R.layout.estimate(n, m), { mode: m.layoutPick || 'organic', viewport: vp, fast: true });
+      const r = R.layout.arrange(m, (n) => R.layout.estimate(n, m), { mode: m.layoutPick || 'right', viewport: vp, fast: true });
       for (const n of m.nodes) if (r.pos[n.id]) Object.assign(n, r.pos[n.id]);
       m.layout = r.mode;
       m.layoutVer = R.layout.ENGINE;
@@ -1695,7 +1698,8 @@
         for (const n of m.nodes) pos[n.id] = [n.x, n.y];
         const prev = { layout: m.layout || null, layoutPick: m.layoutPick || null, viewport: m.viewport || null, pos };
         // la disposition affichée est gardée (pas de bascule silencieuse vers le défaut)
-        if (!m.layoutPick && m.layout && m.layout !== 'organic') m.layoutPick = m.layout;
+        // (une carte en « Libre » — l'ancien défaut — passe à « Vers la droite », le défaut lisible ; Annuler la rend)
+        if (!m.layoutPick && m.layout && m.layout !== 'organic' && m.layout !== 'right') m.layoutPick = m.layout;
         m.needsLayout = true;
         try {
           if (this.prelayout(m, true)) { if (!m.relaid) m.relaid = prev; m.viewport = null; any = true; }
@@ -1716,38 +1720,18 @@
       return m;
     },
     /**
-     * Migration « liens = renvois, disposition libre » (une fois par carte, linkVer) :
-     *  a. carte rangée autrement qu'en « Libre » : rangée en libre avec l'arbre encore en place, les
-     *     positions d'avant gardées (relaid) → « Annuler » à l'ouverture rend positions ET disposition ;
-     *  b. puis tous ses liens hiérarchiques deviennent des renvois (toLinks).
-     * À faire AVANT relayoutOutdated : une carte n'est rangée qu'une fois (a pose la version du moteur ;
-     * une carte libre à jour avec le moteur précédent est marquée à jour, sans bouger). Le moteur suivant
-     * range la carte avec la hiérarchie dérivée, identique à l'arbre d'origine.
-     * Cartes keepPos et cours « Atelier rangement » : jamais touchées (données d'entraînement du rangement) ;
-     * cartes arranged (disposition faite main) non plus.
-     * Carte du plan d'un dossier : toujours en pyramide (seule l'étape b s'applique).
+     * Migration « liens = renvois » (une fois par carte, linkVer) : tous ses liens hiérarchiques
+     * deviennent des renvois (toLinks). La disposition n'est plus forcée (moteur 4 : le défaut est
+     * « Vers la droite ») ; le rangement suit le moteur (relayoutOutdated, avec « Annuler »).
+     * À faire AVANT relayoutOutdated : le moteur range alors la carte avec la hiérarchie dérivée,
+     * identique à l'arbre d'origine. Cartes keepPos, arranged et cours « Atelier rangement » : jamais touchées.
      */
     migrateLinks(maps = this.data.maps) {
       const atelier = new Set(this.data.courses.filter((c) => c.title === 'Atelier rangement').map((c) => c.id));
-      const E = R.layout && R.layout.ENGINE;
       let any = false;
       for (const m of maps) {
         if ((m.linkVer || 0) >= LINK_VER || m.keepPos || m.arranged || atelier.has(m.courseId)) continue;
-        const organic = (!m.layoutPick || m.layoutPick === 'organic') && (!m.layout || m.layout === 'organic');
-        if (!organic && m.role !== 'plan') {
-          if (m.nodes.length >= 2 && R.layout) {
-            const pos = {};
-            for (const n of m.nodes) pos[n.id] = [n.x, n.y];
-            const prev = { layout: m.layout || null, layoutPick: m.layoutPick || null, viewport: m.viewport || null, pos, why: 'links' };
-            const fresh = !!m.needsLayout; // jamais ouverte : ses positions n'ont pas été vues
-            delete m.layoutPick;
-            m.needsLayout = true;
-            try {
-              if (this.prelayout(m, true)) { if (!m.relaid && !fresh) m.relaid = prev; m.viewport = null; any = true; }
-              else if (!fresh) delete m.needsLayout;
-            } catch (e) { if (!fresh) delete m.needsLayout; }
-          } else { delete m.layoutPick; m.layout = 'organic'; }
-        } else if (E && m.layoutVer === E - 1) m.layoutVer = E; // le changement de moteur ne la concerne pas
+        // (le rangement, lui, suit le moteur : relayoutOutdated range la carte dans sa disposition, avec « Annuler »)
         this.toLinks(m);
         any = true;
       }

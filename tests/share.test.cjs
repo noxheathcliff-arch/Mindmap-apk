@@ -92,6 +92,8 @@ test('sauvegarde complète : look et arranged survivent', () => {
   // look invalide : nettoyé avec les règles des réglages
   const bad = S.sanitize({ courses: [{ id: 'x', look: { typo: { chapitre: { size: 999, font: 'nope', bold: true } }, colors: { mode: 'rouge', custom: { notion: 'red' } } } }] });
   same(bad.courses[0].look, { typo: { chapitre: { bold: true } }, colors: { mode: 'off', intensity: 'doux', custom: {} }, readingAids: true }, 'look mal validé');
+  const typoOnly = S.sanitize({ courses: [{ id: 'y', look: { typo: { section: { bold: true, size: 23 } } } }] });
+  ok(!('colors' in typoOnly.courses[0].look), 'apparence typo seule : couleurs du lecteur écrasées');
 });
 
 test('carte arranged : ignorée par relayoutOutdated et la migration des liens, même moteur différent', () => {

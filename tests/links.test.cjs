@@ -38,7 +38,7 @@ test('migration : liens hiérarchiques → renvois wasTree, positions intactes, 
   ok(kinds(m) === 'link*,link*,link*,link', 'liens : ' + kinds(m));
   ok(pos(m) === before, 'positions changées');
   ok(m.linkVer === 1 && !m.relaid && !m.needsLayout, 'drapeaux : ' + JSON.stringify({ lv: m.linkVer, relaid: !!m.relaid }));
-  ok(m.layoutVer === E, 'carte libre à jour avec le moteur précédent : marquée à jour sans bouger');
+  ok(m.layoutVer === E - 1, 'version posée par la migration : le rangement revient au moteur');
   // la hiérarchie dérivée retrouve l'arbre d'origine
   ok(S.parentOf(m, 'c').id === 'a' && S.childrenOf(m, 'r').map((x) => x.id).join() === 'a,b', 'hiérarchie perdue');
   ok(S.roots(m).length === 1 && S.roots(m)[0].id === 'r', 'racines : ' + S.roots(m).map((x) => x.id));
@@ -66,21 +66,16 @@ test('cartes de l’atelier et keepPos : intactes (liens, disposition, positions
   ok(S.map('k').layoutPick === 'right' && S.map('at').layout === 'tree', 'disposition changée');
 });
 
-test('carte rangée autrement qu’en libre : rangée en libre, « Annuler » rend positions et disposition', () => {
-  load([map('d', { layout: 'right', layoutPick: 'right' })]);
+test('migration des liens : disposition gardée, rangée une fois par le moteur, « Annuler » rend les positions', () => {
+  load([map('d', { layout: 'tree', layoutPick: 'tree' })]);
   S.migrateLinks();
   const m = S.map('d');
-  ok(!m.layoutPick && m.layout === 'organic', 'disposition : ' + m.layout + '/' + m.layoutPick);
-  ok(m.layoutVer === E && m.needsLayout, 'version / affinage à l’ouverture');
-  ok(m.relaid && m.relaid.layout === 'right' && m.relaid.layoutPick === 'right' && m.relaid.pos.a[0] === 300, 'relaid incomplet');
+  ok(m.layoutPick === 'tree' && m.layout === 'tree', 'disposition : ' + m.layout + '/' + m.layoutPick);
   ok(kinds(m) === 'link*,link*,link*,link', 'liens : ' + kinds(m));
-  // une seule remise en page : le moteur ne la range pas une deuxième fois
+  ok(S.relayoutOutdated() && m.layoutVer === E && m.relaid && m.relaid.pos.a[0] === 300, 'relaid incomplet');
+  ok(m.layoutPick === 'tree', 'disposition changée au rangement');
   const p = pos(m);
   ok(!S.relayoutOutdated() && pos(m) === p, 'rangée deux fois');
-  // sans choix explicite mais rangée « vers le bas » : idem
-  load([map('t', { layout: 'tree' })]);
-  S.migrateLinks();
-  ok(S.map('t').layout === 'organic' && S.map('t').relaid.layout === 'tree', 'ancienne disposition « vers le bas »');
 });
 
 test('carte d’un moteur plus ancien : migrée sans rangement, puis rangée une fois par relayoutOutdated', () => {

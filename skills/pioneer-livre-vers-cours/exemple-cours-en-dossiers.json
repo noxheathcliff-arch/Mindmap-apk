@@ -6,7 +6,61 @@
     {
       "id": "c-droit-travail",
       "title": "Droit du travail",
-      "description": "Exemple du skill v4 : cours rangé selon son plan réel (Partie › Chapitre › Section), avec ses cartes du plan."
+      "description": "Exemple du skill v4 : cours rangé selon son plan réel (Partie › Chapitre › Section), avec ses cartes du plan.",
+      "look": {
+        "typo": {
+          "chapitre": {
+            "font": "jakarta",
+            "size": 28,
+            "bold": true
+          },
+          "section": {
+            "font": "jakarta",
+            "size": 23,
+            "bold": true
+          },
+          "soussection": {
+            "font": "jakarta",
+            "size": 19,
+            "bold": true
+          },
+          "paragraphe": {
+            "font": "jakarta",
+            "size": 17,
+            "bold": true
+          },
+          "lecon": {
+            "font": "jakarta",
+            "size": 22,
+            "bold": true
+          },
+          "centre": {
+            "font": "jakarta",
+            "size": 26,
+            "bold": true
+          },
+          "notion": {
+            "font": "jakarta",
+            "size": 16,
+            "bold": true
+          },
+          "idee": {
+            "font": "jakarta",
+            "size": 14,
+            "bold": false
+          },
+          "ref": {
+            "font": "serif4",
+            "size": 15,
+            "bold": false
+          },
+          "note": {
+            "font": "jakarta",
+            "size": 15,
+            "bold": false
+          }
+        }
+      }
     }
   ],
   "folders": [
