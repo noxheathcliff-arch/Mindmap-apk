@@ -307,83 +307,148 @@
   const PLAN_OF = { partie: 'Plan de la partie', titre: 'Plan du titre', soustitre: 'Plan du sous-titre', chapitre: 'Plan du chapitre', section: 'Plan de la section', soussection: 'Plan de la sous-section', paragraphe: 'Plan du paragraphe', autre: 'Plan du dossier' };
   const editing = new Set(); // cours en mode « Modifier le plan » (le temps de la session)
 
+  /* ---- Mise en page du sommaire : liste, grille, petite grille, carrousel (retenue dans ce navigateur) ---- */
+  const LAYOUTS = [
+    { id: 'liste', label: 'Liste', icon: 'list', hint: 'déplier sur place' },
+    { id: 'grille', label: 'Grille', icon: 'grid' },
+    { id: 'mini', label: 'Petite grille', icon: 'gridSmall', hint: 'tout d’un coup d’œil' },
+    { id: 'carrousel', label: 'Carrousel', icon: 'carousel', hint: 'une partie à la fois' },
+  ];
+  const LAYOUT_KEY = 'ratio.sommaire.layout';
+  function readLayout() { try { const v = localStorage.getItem(LAYOUT_KEY); return LAYOUTS.some((l) => l.id === v) ? v : 'liste'; } catch { return 'liste'; } }
+  function writeLayout(v) { try { localStorage.setItem(LAYOUT_KEY, v); } catch { /* stockage indisponible */ } }
+
+  /** Couleur de l'onglet d'intercalaire n° i (la même suite que dans le classeur animé, js/binder.js) */
+  const TABS = ['#f4c6bf', '#f8d4ad', '#c7e5c2', '#b9e1dc', '#bcdcef', '#c4d4f3', '#d6cdf3', '#efc9e5'];
+  const tabTint = (i) => ((window.Binder && window.Binder.TABS) || TABS)[((i % TABS.length) + TABS.length) % TABS.length];
+
   function dueMark(n) {
-    return n ? h('span.toc-due', { title: `${n} à revoir` }, h('span.toc-sr', `, ${n} à revoir`)) : null;
+    return n ? h('span.bd-due', { title: `${n} à revoir` }, R.icon('clock', 14), h('span', String(n)), h('span.toc-sr', ' à revoir')) : null;
   }
   /** Tous les dossiers d'un sous-arbre (pour « Tout déplier ») */
   function allFolders(courseId, folderId, out = []) {
     for (const x of S.unitsIn(courseId, folderId).items) if (x.folder) { out.push(x.folder.id); allFolders(courseId, x.folder.id, out); }
     return out;
   }
-
-  /** Un niveau du sommaire : le plan de ce niveau, puis ses dossiers et ses cartes, dans l'ordre */
-  function tocList(courseId, folderId, ctx, depth) {
-    const { items, plan } = S.unitsIn(courseId, folderId);
-    const ul = h('ul.toc-list', { class: depth ? 'nested' : 'top', role: depth ? 'group' : null });
-    if (plan) {
-      const f = folderId && S.folder(folderId);
-      const more = ctx.edit ? ui.iconBtn('more', { title: 'Options de la carte', cls: 'toc-more' }) : null;
-      if (more) more.addEventListener('click', () => R.actions.mapMenu(more, plan, ctx.rerender));
-      ul.appendChild(h('li.toc-m.toc-plan', h('div.toc-row', h('span.toc-gap'),
-        h('a.toc-link.ripple', { href: '#/carte/' + plan.id },
-          h('span.toc-ic', R.icon('outline', 18)),
-          h('span.toc-txt', h('span.toc-title', f ? PLAN_OF[f.kind] || PLAN_OF.autre : 'Plan du cours'), h('span.toc-label', 'vue d’ensemble en une carte'))),
-        more)));
-    }
-    let nf = 0;
-    for (const x of items) {
-      if (x.folder) { ul.appendChild(tocFolder(x.folder, nf++, ctx, depth)); continue; }
-      const m = x.map, st = S.mapStats(m);
-      const more = ctx.edit ? ui.iconBtn('more', { title: 'Options de la carte', cls: 'toc-more' }) : null;
-      if (more) more.addEventListener('click', () => R.actions.mapMenu(more, m, ctx.rerender));
-      ul.appendChild(h('li.toc-m', h('div.toc-row', h('span.toc-gap'),
-        h('a.toc-link.ripple', { href: '#/carte/' + m.id },
-          h('span.toc-ic', R.icon('map', 18)),
-          h('span.toc-txt', m.label ? h('span.toc-label', m.label) : null, h('span.toc-title', h('span', { dataset: { hero: 'map:' + m.id + ':title' } }, m.title))),
-          m.readOnly ? h('span.toc-lock', { title: 'Lecture seule' }, R.icon('lock', 14)) : null,
-          dueMark(st.reviewable ? st.due : 0)),
-        more)));
-    }
-    return ul;
+  function moreBtn(ctx, title, onClick) {
+    if (!ctx.edit) return null;
+    const b = ui.iconBtn('more', { title, cls: 'bd-more' });
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); onClick(b); });
+    return b;
   }
 
-  function tocFolder(f, i, ctx, depth) {
+  /** Feuille blanche perforée : la carte du plan de ce niveau */
+  function planSheet(plan, f, ctx) {
+    return h('div.bd-item.bd-is-sheet',
+      h('a.bd-sheet.bd-plan.ripple', { href: '#/carte/' + plan.id },
+        h('span.bd-sheet-ic', R.icon('outline', 20)),
+        h('span.bd-txt', h('span.bd-title', f ? PLAN_OF[f.kind] || PLAN_OF.autre : 'Plan du cours'), h('span.bd-sub', 'vue d’ensemble en une carte'))),
+      moreBtn(ctx, 'Options de la carte', (b) => R.actions.mapMenu(b, plan, ctx.rerender)));
+  }
+  /** Feuille blanche perforée : une carte de contenu */
+  function mapSheet(m, ctx, thumb) {
+    const st = S.mapStats(m);
+    return h('div.bd-item.bd-is-sheet',
+      h('a.bd-sheet.ripple', { href: '#/carte/' + m.id, class: thumb ? 'has-thumb' : '' },
+        thumb ? h('span.bd-thumb', { dataset: { hero: 'map:' + m.id + ':thumb' } }, R.thumb(m)) : h('span.bd-sheet-ic', R.icon('map', 20)),
+        h('span.bd-txt',
+          h('span.bd-label', m.label || 'Carte', m.readOnly ? R.icon('lock', 12) : null),
+          h('span.bd-title', h('span', { dataset: { hero: 'map:' + m.id + ':title' } }, m.title)),
+          st.reviewable && st.due ? h('span.bd-meta', dueMark(st.due)) : null)),
+      moreBtn(ctx, 'Options de la carte', (b) => R.actions.mapMenu(b, m, ctx.rerender)));
+  }
+
+  /** Aperçu du contenu d'un dossier (carrousel) : ses premières divisions */
+  function peek(f) {
+    const { items } = S.unitsIn(f.courseId, f.id);
+    if (!items.length) return null;
+    let nf = 0;
+    const rows = items.slice(0, 4).map((x) => h('li', x.folder
+      ? [h('b', folderTag(x.folder, nf++)), ' ', x.folder.title]
+      : [R.icon('map', 14), ' ', x.map.title]));
+    if (items.length > 4) rows.push(h('li.bd-peek-more', `et ${items.length - 4} de plus`));
+    return h('ul.bd-peek', rows);
+  }
+
+  /** Intercalaire : carte teintée, onglet numéroté, perforation. En liste il se déplie sur place ;
+   *  dans les autres mises en page, il ouvre sa page. */
+  function divider(f, i, ctx, depth, layout) {
     const st = S.folderStats(f.id);
     const inner = S.unitsIn(f.courseId, f.id);
     const has = inner.items.length > 0 || !!inner.plan;
-    const open = has && ctx.open.has(f.id);
-    const li = h('li.toc-f', { class: (open ? 'open ' : '') + 'd' + Math.min(depth, 3) });
-    let sub = open ? tocList(f.courseId, f.id, ctx, depth + 1) : null;
-    let tg = h('span.toc-gap');
-    if (has) {
-      tg = h('button.toc-tg.icon-btn', { type: 'button', 'aria-expanded': String(open), 'aria-label': (open ? 'Replier ' : 'Déplier ') + folderTag(f, i) }, R.icon('chevronRight', 20));
+    const fold = layout === 'liste' && has;
+    const open = fold && ctx.open.has(f.id);
+    const tint = i + depth * 3;
+    const card = h('section.bd-card', { class: `bd-${layout} d${Math.min(depth, 2)}` + (open ? ' open' : ''), style: { '--tab': tabTint(tint), '--tab-at': i % 4 } });
+    const tag = folderTag(f, i);
+    const link = h('a.bd-link.ripple', { href: '#/dossier/' + f.id, dataset: { hero: 'folder:' + f.id + ':band' } },
+      h('span.bd-txt',
+        layout === 'mini' ? null : h('span.bd-label', tag),
+        h('span.bd-title', f.title),
+        (layout === 'liste' && depth === 0) || layout === 'carrousel' ? (f.note ? h('span.bd-note', plain(f.note)) : null) : null,
+        layout === 'carrousel' ? peek(f) : null,
+        h('span.bd-meta', layout === 'mini' ? null : h('span', contentsText(f.courseId, f.id)), dueMark(st.due))));
+    let tg = null, body = null;
+    if (fold) {
+      tg = h('button.bd-tg.icon-btn', { type: 'button', 'aria-expanded': String(open), 'aria-label': (open ? 'Replier ' : 'Déplier ') + tag }, R.icon('chevronDown', 22));
+      body = h('div.bd-body', open ? bdList(f.courseId, f.id, ctx, depth + 1) : null);
       tg.addEventListener('click', () => {
-        const now = !li.classList.contains('open');
-        li.classList.toggle('open', now);
+        const now = !card.classList.contains('open');
+        card.classList.toggle('open', now);
         tg.setAttribute('aria-expanded', String(now));
-        tg.setAttribute('aria-label', (now ? 'Replier ' : 'Déplier ') + folderTag(f, i));
-        if (now) { ctx.open.add(f.id); if (!sub) { sub = tocList(f.courseId, f.id, ctx, depth + 1); li.appendChild(sub); } }
-        else ctx.open.delete(f.id);
+        tg.setAttribute('aria-label', (now ? 'Replier ' : 'Déplier ') + tag);
+        if (now) { ctx.open.add(f.id); if (!body.firstChild) body.appendChild(bdList(f.courseId, f.id, ctx, depth + 1)); } else ctx.open.delete(f.id);
         writeOpen(f.courseId, ctx.open);
         if (ctx.onToggle) ctx.onToggle();
       });
     }
-    const more = ctx.edit ? ui.iconBtn('more', { title: 'Options du dossier', cls: 'toc-more' }) : null;
-    if (more) more.addEventListener('click', () => R.actions.folderMenu(more, f));
-    li.append(h('div.toc-row', tg,
-      h('a.toc-link.ripple', { href: '#/dossier/' + f.id, dataset: { hero: 'folder:' + f.id + ':band' } },
-        h('span.toc-txt', h('span.toc-label', folderTag(f, i)), h('span.toc-title', f.title)),
-        dueMark(st.due)),
-      more), sub || '');
-    return li;
+    card.append(
+      h('span.bd-tab', { 'aria-hidden': 'true' }, layout === 'mini' ? tag.replace(/^(\S)\S*\s/, '$1. ') : numeral(f.label, i)),
+      h('div.bd-head', link, h('div.bd-tools', tg, moreBtn(ctx, 'Options du dossier', (b) => R.actions.folderMenu(b, f)))),
+      body || '');
+    return card;
+  }
+
+  /** Mise en page « liste » : les intercalaires empilés, chacun dépliable, les feuilles rangées derrière */
+  function bdList(courseId, folderId, ctx, depth) {
+    const { items, plan } = S.unitsIn(courseId, folderId);
+    const f = folderId && S.folder(folderId);
+    const out = h('div.bd-stack', { class: depth ? 'nested' : 'top' });
+    if (plan) out.appendChild(planSheet(plan, f, ctx));
+    let nf = 0;
+    for (const x of items) out.appendChild(x.folder ? divider(x.folder, nf++, ctx, depth, 'liste') : mapSheet(x.map, ctx, false));
+    return out;
+  }
+  /** Mises en page « grille », « petite grille », « carrousel » : un niveau, chaque intercalaire ouvre sa page */
+  function bdGrid(courseId, folderId, ctx, layout) {
+    const { items, plan } = S.unitsIn(courseId, folderId);
+    const f = folderId && S.folder(folderId);
+    const folders = items.filter((x) => x.folder), maps = items.filter((x) => !x.folder);
+    const out = h('div.bd-grid-wrap');
+    if (plan) out.appendChild(h('div.bd-stack.top', planSheet(plan, f, ctx)));
+    if (folders.length) {
+      const grid = h('div.bd-grid', { class: 'bd-g-' + layout, role: 'list' }, folders.map((x, i) => h('div.bd-cell', { role: 'listitem' }, divider(x.folder, i, ctx, 0, layout))));
+      out.appendChild(grid);
+      if (layout === 'carrousel' && folders.length > 1) {
+        const dots = h('div.bd-dots', { 'aria-hidden': 'true' }, folders.map((_, i) => h('span', { class: i ? '' : 'on' })));
+        grid.addEventListener('scroll', () => {
+          const k = Math.round(grid.scrollLeft / Math.max(1, grid.firstChild.offsetWidth));
+          dots.querySelectorAll('span').forEach((d, j) => d.classList.toggle('on', j === k));
+        }, { passive: true });
+        out.appendChild(dots);
+      }
+    }
+    if (maps.length) out.appendChild(h('div.bd-grid.bd-sheets', { class: layout === 'mini' ? 'bd-g-mini' : 'bd-g-grille' }, maps.map((x) => mapSheet(x.map, ctx, layout !== 'mini'))));
+    return out;
   }
 
   /** Bloc « Sommaire » d'une page (cours ou dossier) */
   function tocSection(courseId, folderId, ctx, { title = 'Sommaire' } = {}) {
+    const layout = readLayout();
     const ids = allFolders(courseId, folderId);
     const nested = ids.some((id) => S.unitsIn(courseId, id).items.length);
     let allBtn = null;
-    if (nested) {
+    if (nested && layout === 'liste') {
       allBtn = ui.btn('', { variant: 'text', cls: 'toc-all' });
       const sync = () => {
         const all = ids.every((id) => ctx.open.has(id));
@@ -399,17 +464,22 @@
       });
       sync();
     }
-    const list = tocList(courseId, folderId, ctx, 0);
+    const cur = LAYOUTS.find((l) => l.id === layout);
+    const lay = ui.iconBtn(cur.icon, { title: 'Mise en page : ' + cur.label.toLowerCase(), cls: 'toc-layout' });
+    lay.setAttribute('aria-haspopup', 'menu');
+    lay.addEventListener('click', () => ui.menu(lay, [{ header: 'Afficher le sommaire en' },
+      ...LAYOUTS.map((l) => ({ icon: l.icon, label: l.label, hint: l.id === layout ? '✓' : l.hint, checked: l.id === layout,
+        onClick: () => { if (l.id !== layout) { writeLayout(l.id); ctx.rerender(); } } }))]));
     const edit = ctx.edit ? h('div.toc-edit',
-      h('p.toc-edit-t', R.icon('edit', 18), 'Modification du plan : ⋮ sur chaque ligne pour renommer, déplacer ou supprimer.'),
+      h('p.toc-edit-t', R.icon('edit', 18), 'Modification du plan : ⋮ sur chaque élément pour renommer, déplacer ou supprimer.'),
       h('div.toc-edit-row',
         ui.btn(folderId ? 'Sous-dossier' : 'Nouvelle partie', { icon: 'folder', variant: 'tonal', onClick: (e) => R.actions.newFolder(courseId, folderId, { from: e.currentTarget }) }),
         ui.btn('Nouvelle carte', { icon: 'plus', variant: 'tonal', onClick: (e) => R.actions.newMap(courseId, { folderId, from: e.currentTarget }) }),
         h('span.sec-sp'),
         ui.btn('Terminer', { icon: 'check', variant: 'filled', onClick: () => { editing.delete(courseId); ctx.rerender(); } }))) : null;
-    return h('section.toc-sec', { 'aria-label': title },
-      h('div.toc-sec-head', h('h2.toc-sec-title', title), h('span.sec-sp'), allBtn),
-      edit, list);
+    return h('section.toc-sec', { 'aria-label': title, class: 'lay-' + layout },
+      h('div.toc-sec-head', h('h2.toc-sec-title', title), h('span.sec-sp'), allBtn, lay),
+      edit, layout === 'liste' ? bdList(courseId, folderId, ctx, 0) : bdGrid(courseId, folderId, ctx, layout));
   }
 
   /** Une ligne de progression : « 12 % maîtrisé · 30 à revoir aujourd'hui » */
@@ -538,7 +608,7 @@
         if (y) page.querySelector('.page-scroll').scrollTop = y;
         watchTitle(page);
         if (intro) {
-          const list = page.querySelector('.toc-list.top');
+          const list = page.querySelector('.bd-stack.top, .bd-grid');
           if (list) R.motion.stagger(Array.from(list.children), 1);
           setTimeout(() => page.classList.remove('intro'), 1400);
         }
@@ -621,7 +691,7 @@
         if (y) page.querySelector('.page-scroll').scrollTop = y;
         watchTitle(page);
         if (intro) {
-          const list = page.querySelector('.toc-list.top');
+          const list = page.querySelector('.bd-stack.top, .bd-grid');
           if (list) R.motion.stagger(Array.from(list.children), 1);
           setTimeout(() => page.classList.remove('intro'), 1400);
         }
