@@ -1032,6 +1032,16 @@
       const colPar = map.layout === 'down' ? R.layout.leafCols([...HP].map(([c, e]) => [e.from, c]), (id) => { const n = byId.get(id); return n && !hidden.has(id) && { x: n.x, y: n.y, w: size(n).w }; }) : new Set();
       const lanes = [];
       const busMemo = new Map();
+      // vers le bas : le libellé se pose sur la descente propre à l'enfant (sous le bus), jamais sur le bus
+      // commun que toute la fratrie traverse
+      const dropT = (cv) => {
+        if (map.layout !== 'down' || !cv.at) return null;
+        const z = cv.at(1);
+        let t = 1;
+        while (t > 0.02 && Math.abs(cv.at(t - 0.02)[0] - z[0]) < 1) t -= 0.02;
+        if (t >= 0.97 || t <= 0.03) return null;
+        return Math.min(0.97, (t + 1) / 2);
+      };
       const busOf = (e, cv) => {
         const p1 = cv.at(0), q = cv.at(0.03), dx = q[0] - p1[0], dy = q[1] - p1[1];
         const hz = Math.abs(dx) >= Math.abs(dy), sg = Math.sign(hz ? dx : dy) || 1;
@@ -1254,6 +1264,7 @@
             const lt = cv.lt;
             cv = shaped(e) ? R.layout.manualCurve(e, a, size(a), b, size(b), cv) : R.layout.calm(cv, calmK, null, null, { bus: calmK > 0 ? busOf(e, cv) : null, lanes, src: 'p:' + e.from });
             if (lt != null && !shaped(e) && cv.lt == null) cv.lt = lt;
+            if (!shaped(e) && cv.lt == null) { const t = dropT(cv); if (t != null) cv.lt = t; }
           } else {
             const sa = size(a), sb = size(b);
             const lb = edgeLabel(e);
@@ -1274,7 +1285,7 @@
               cv = R.layout.calm(hv, calmK, rects, [e.from, e.to], { bus: calmK > 0 ? busOf(e, hv) : null, lanes, src: 'p:' + e.from });
               if (lt != null && cv.lt == null) cv.lt = lt;
               // libellé plutôt vers l'enfant : près du parent, les traits d'une fratrie se touchent
-              if (cv.lt == null) cv = Object.assign({}, cv, { lt: 0.62 });
+              if (cv.lt == null) cv = Object.assign({}, cv, { lt: dropT(cv) ?? 0.62 });
             } else if (sameGeo && prevR && !st.fastEdges) cv = prevR;
             else {
               cv = R.layout.route({ id: a.id, x: a.x, y: a.y }, sa, { id: b.id, x: b.x, y: b.y }, sb, { rects, polys, placed, busy, fast: !!st.fastEdges, id: e.id, prev: st.routeKey.get(e.id), prevRoute: prevR,
