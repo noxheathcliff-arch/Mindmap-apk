@@ -1989,7 +1989,7 @@
   /* Version du moteur de rangement : À INCRÉMENTER à chaque changement de disposition ou de
      rangement (layout.js, tailles, libellés…). Au chargement, toute carte rangée par une version
      antérieure est rangée à nouveau (store.load → relayout), avec « Annuler » à l'ouverture. */
-  const ENGINE = 5; // 5 : défaut « Libre » rétabli ; écarts réservés à la taille des libellés ; libellés de colonne sur le bras ; boucle de vérification des libellés (renvois compris) ; 4 : liens porteurs tracés en arbre ; 3 : 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
+  const ENGINE = 6; // 6 : réserve de libellé réelle en droite/centrée (racine comprise) ; vers le bas, libellé sur la descente de l'enfant ; vérification auto sur le rendu réel ; 5 : défaut « Libre » rétabli ; écarts réservés à la taille des libellés ; libellés de colonne sur le bras ; boucle de vérification des libellés (renvois compris) ; 4 : liens porteurs tracés en arbre ; 3 : 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
 
   R.layout = {
     ENGINE, P, SEARCH, role, GAP_X, GAP_Y, GAP_ROOT,

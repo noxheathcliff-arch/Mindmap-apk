@@ -941,7 +941,6 @@
       const posNow = () => { const o = {}; for (const n of map.nodes) o[n.id] = { x: n.x, y: n.y }; return o; };
       let best = { score: ed.defectScore || 0, pos: posNow(), layout: map.layout };
       const trace = [best.score];
-      R.lastCheck = { map: map.id, trace, defects: ed.defects };
       if (best.score === 0) { map.checked = checkKey(); S.save(); return Promise.resolve(false); }
       const badge = h('div.arrange-busy', { role: 'status', 'aria-live': 'polite' }, 'Rangement…');
       canvas.parentNode.appendChild(badge);
