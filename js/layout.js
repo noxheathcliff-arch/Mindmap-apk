@@ -468,13 +468,32 @@
   }
 
   /** Courbe d'un lien hiérarchique (ou d'un lien sans contrainte) */
-  function treeCurve(mode, a, sa, b, sb, top = false) {
+  /** Pyramide : parents dont la fratrie de feuilles est rangée en colonne (même x, à droite du centre) */
+  function leafCols(pairs, at) {
+    const kids = new Map(), parents = new Set(pairs.map((p) => p[0]));
+    for (const [f, t] of pairs) { if (!kids.has(f)) kids.set(f, []); kids.get(f).push(t); }
+    const out = new Set();
+    for (const [f, ch] of kids) {
+      const a = at(f);
+      if (!a || ch.length < 3 || ch.some((c) => parents.has(c))) continue;
+      const xs = ch.map((c) => at(c)).filter(Boolean).map((r) => r.x);
+      if (xs.length === ch.length && Math.max(...xs) - Math.min(...xs) < 1.5 && xs[0] > a.x + a.w / 2) out.add(f);
+    }
+    return out;
+  }
+  function treeCurve(mode, a, sa, b, sb, top = false, col = false) {
     const [s1, s2] = treeSides(mode, a, sa, b, sb, top);
     if (mode === 'tree' && s1 === 'b' && s2 === 'l') return spineCurve(a, sa, b, sb);
     if (mode === 'down') {
       // colonne de feuilles : tronc vertical sous le parent, puis l'enfant par son flanc gauche
       const cx = a.x + sa.w / 2, off = b.x - cx;
-      if (b.y >= a.y + sa.h + 4 && off > COL_IN - 3 && off < COL_IN + 3) return elbow([[cx, a.y + sa.h], [cx, b.y + sb.h / 2], [b.x, b.y + sb.h / 2]]);
+      if (b.y >= a.y + sa.h + 4 && off > COL_IN - 3 && (off < COL_IN + 3 || (col && off < COL_IN + 300))) {
+        const cy = b.y + sb.h / 2, cv = elbow([[cx, a.y + sa.h], [cx, cy], [b.x, cy]]);
+        // libellé au milieu du bras horizontal : il dit à quel enfant il va
+        const total = cy - a.y - sa.h + off;
+        cv.lt = total > 0 ? 1 - off / 2 / total : 0.5;
+        return cv;
+      }
       const p1 = sidePoint(a, sa, s1), p2 = sidePoint(b, sb, s2);
       return busDown(p1, p2, p1[1] + (p2[1] - p1[1]) / 2);
     }
@@ -1058,7 +1077,7 @@
         for (const r of excl) ov += overlapArea(box, r);
         for (const list of foreign) if (segHitsBox(bs, list)) cut++;
         const cost = ov + cut * 400 + Math.abs(t - prefer) * 60 + Math.abs(shift) * 90;
-        if (!best || cost < best.cost) best = { x, y, cost, ov, cut, box };
+        if (!best || cost < best.cost) best = { x, y, cost, ov, cut, box, t, shift };
         if (ov === 0 && !cut && t === ts[0] && !shift) break;
       }
       if (best.ov === 0 && !best.cut) break;
@@ -1099,8 +1118,14 @@
     const labelTo = new Map(); // libellé du lien qui arrive à chaque enfant
     for (const e of map.edges || []) if (e.kind === 'tree' && e.label) { labels.set(e.from, Math.max(labels.get(e.from) || 0, String(e.label).length)); labelTo.set(e.to, String(e.label).length); }
     // renvois entre deux nœuds : deux voisins reliés s'écartent (place pour la flèche et son libellé)
+    // (la place réservée suit la taille réelle du libellé : en largeur pour deux voisins côte à côte,
+    // en hauteur pour deux voisins l'un sous l'autre — le libellé ne mord plus sur les nœuds)
     const links = new Map();
-    for (const e of map.edges || []) if (e.kind !== 'tree') { const v = e.label ? 24 : 16; links.set(e.from + '|' + e.to, v); links.set(e.to + '|' + e.from, v); }
+    for (const e of map.edges || []) if (e.kind !== 'tree') {
+      const ls = e.label ? labelSize(e.label) : null;
+      const v = ls ? { w: ls.w + 24, h: ls.h + 16 } : { w: 16, h: 16 };
+      for (const k of [e.from + '|' + e.to, e.to + '|' + e.from]) { const o = links.get(k); links.set(k, o ? { w: Math.max(o.w, v.w), h: Math.max(o.h, v.h) } : v); }
+    }
     return { byId, kids, roots: S.roots(map).map((n) => n.id), labels, labelTo, links };
   }
   /** Écart en profondeur réservé aux libellés des liens parent → enfant (0 si aucun, multiple de 8) */
@@ -1181,7 +1206,7 @@
     return cols;
   }
   /** Supplément d'écart entre deux voisins reliés par un renvoi (0, 16, ou 24 s'il est libellé) */
-  const linkGap = (T, x, y) => (T.links && T.links.get(x + '|' + y)) || 0;
+  const linkGap = (T, x, y, ax = 'h') => { const v = T.links && T.links.get(x + '|' + y); return v ? v[ax] : 0; };
   /** Écart entre deux frères : il dit s'ils vont ensemble (proximité, Gestalt) */
   /** Pyramide : retrait d'une colonne de feuilles par rapport au centre de son parent (tronc) */
   const COL_IN = 18;
@@ -1228,14 +1253,20 @@
     // pyramide : une fratrie de feuilles se range en colonne sous le parent, accrochée à un tronc
     // (organigramme compact) au lieu de s'étaler sur toute la largeur
     if (cfg.leafCol && ch.length >= 3 && ch.every((c) => !(T.kids.get(c) || []).length)) {
-      const cd0 = own.dl + cfg.gap + labelExtra(T, id);
+      const cd0 = own.dl + cfg.gap;
       const pos = new Map([[id, { d: 0, b: 0 }]]);
-      const x0 = own.bl / 2 + COL_IN;
+      // le libellé se pose sur le bras horizontal de chaque enfant (pas sur le tronc partagé) :
+      // le bras s'allonge à la taille du plus long libellé de la fratrie
+      const L = T.labels && T.labels.get(id);
+      const x0 = own.bl / 2 + COL_IN + (L ? labelSize('x'.repeat(L)).w + 22 : 0);
       let d = cd0, hi = own.bl;
       const lv = [{ d0: 0, d1: own.dl, lo: 0, hi: own.bl }];
+      let pc = null;
       for (const c of ch) {
         seen.add(c);
         const s = dim(T.byId.get(c));
+        if (pc) d += Math.max(0, linkGap(T, pc, c, 'h') - AIR - 4);
+        pc = c;
         pos.set(c, { d, b: x0 });
         hi = Math.max(hi, x0 + s.bl);
         d += s.dl + AIR + 4; // l'air de lecture entre voisins est déjà là : rien ne la poussera de côté
@@ -1248,7 +1279,7 @@
     // les enfants commencent après le parent — ou au début de la colonne suivante (colonnes alignées)
     const cd = cfg.cols && cfg.cols[level + 1] != null ? cfg.cols[level + 1] - cfg.cols[level] : own.dl + cfg.gap + labelExtra(T, id);
     for (const s of subs) for (const l of s.lv) { l.d0 += cd; l.d1 += cd; }
-    const st = stack(subs, (i, la, lb) => (la === 0 && lb === 0 ? sepFor(cfg, subs[i - 1], subs[i]) + linkGap(T, ch[i - 1], ch[i]) + sibExtra(T, ch[i]) : cfg.cousinGap + sibExtra(T, ch[i])));
+    const st = stack(subs, (i, la, lb) => (la === 0 && lb === 0 ? sepFor(cfg, subs[i - 1], subs[i]) + linkGap(T, ch[i - 1], ch[i], cfg.ax) + sibExtra(T, ch[i]) : cfg.cousinGap + sibExtra(T, ch[i])));
     const first = st.offs[0] + subs[0].c, last = st.offs[subs.length - 1] + subs[subs.length - 1].c;
     const mid = (first + last) / 2;
     const pb = mid - own.bl / 2;
@@ -1264,7 +1295,7 @@
     const rs = size(root);
     if (mode === 'tree') return layoutDown(rootId, T, size, prm);
     if (mode === 'down') {
-      const cfg = { leafCol: true, gap: prm.downGap, leafGap: prm.downSibGap, sibGap: prm.downSibGap, structGap: prm.downSibGap + 16, cousinGap: prm.downSibGap, satGap: prm.downSibGap, summaryGap: prm.downSibGap + 12 };
+      const cfg = { ax: 'w', leafCol: true, gap: prm.downGap, leafGap: prm.downSibGap, sibGap: prm.downSibGap, structGap: prm.downSibGap + 16, cousinGap: prm.downSibGap, satGap: prm.downSibGap, summaryGap: prm.downSibGap + 12 };
       const dimD = (n) => { const s = size(n); return { dl: s.h, bl: s.w }; };
       cfg.cols = columns([rootId], T, dimD, prm.downGap);
       const L = subtree(rootId, T, dimD, cfg, new Set(), 0);
@@ -1394,6 +1425,7 @@
       ils s'écartent encore (place pour la flèche, et pour son libellé s'il en a un) */
   const AIR = 32;
   function aerate(map, pos, size, mode) {
+    map = treeView(map);
     const link = new Map();
     for (const e of map.edges) if (e.kind !== 'tree') { const v = e.label ? 32 : 16; link.set(e.from + '|' + e.to, v); link.set(e.to + '|' + e.from, v); }
     // deux voisins de groupes différents s'écartent plus que deux frères (proximité, Gestalt)
@@ -1445,16 +1477,27 @@
             break;
           }
         }
-        const [first, second] = vertical ? (A.y + sa.h / 2 <= B.y + sb.h / 2 ? [a, b] : [b, a]) : (A.x + sa.w / 2 <= B.x + sb.w / 2 ? [a, b] : [b, a]);
-        const d = vertical ? oy : ox;
-        if (second !== root && !sub(second).has(first)) fix = { id: second, d, sgn: 1, v: vertical };
-        else if (first !== root && !sub(first).has(second)) fix = { id: first, d, sgn: -1, v: vertical };
+        // pyramide : deux sœurs d'une même colonne s'écartent vers le bas (la colonne reste une colonne)
+        const v = vertical || (par.get(a) === par.get(b) && Math.abs(A.x - B.x) < 2);
+        const [first, second] = v ? (A.y + sa.h / 2 <= B.y + sb.h / 2 ? [a, b] : [b, a]) : (A.x + sa.w / 2 <= B.x + sb.w / 2 ? [a, b] : [b, a]);
+        const d = v ? oy : ox;
+        if (second !== root && !sub(second).has(first)) fix = { id: second, d, sgn: 1, v };
+        else if (first !== root && !sub(first).has(second)) fix = { id: first, d, sgn: -1, v };
         else continue;
         break;
       }
       if (!fix) break;
       moved = true;
-      for (const id of sub(fix.id)) { if (fix.v) pos[id].y += fix.sgn * Math.ceil(fix.d); else pos[id].x += fix.sgn * Math.ceil(fix.d); }
+      const mv = sub(fix.id);
+      // pyramide : une branche poussée de côté emmène les branches sœurs qui la suivent (à chaque
+      // niveau), sinon le tronc d'une voisine passerait à travers la branche déplacée
+      if (mode === 'down' && !fix.v) {
+        const cx = (id) => pos[id].x + sz.get(id).w / 2;
+        for (let x = fix.id, k = 0; par.has(x) && k++ < 999; x = par.get(x)) {
+          for (const sb of kids.get(par.get(x)) || []) if (sb !== x && (fix.sgn > 0 ? cx(sb) > cx(x) : cx(sb) < cx(x))) sub(sb, mv);
+        }
+      }
+      for (const id of mv) { if (fix.v) pos[id].y += fix.sgn * Math.ceil(fix.d); else pos[id].x += fix.sgn * Math.ceil(fix.d); }
     }
     return moved;
   }
@@ -1563,6 +1606,7 @@
     for (const n of map.nodes) { const p = pos[n.id]; if (!p) continue; const s = size(n); const r = { id: n.id, x: p.x, y: p.y, w: s.w, h: s.h }; rects.push(r); at.set(n.id, r); }
     const seqPrev = sequencePrev(map, at, mode);
     const child = new Set(map.edges.filter((e) => e.kind === 'tree').map((e) => e.to));
+    const cols = mode === 'down' ? leafCols(map.edges.filter((e) => e.kind === 'tree').map((e) => [e.from, e.to]), (id) => at.get(id)) : new Set();
     const polys = [], items = [];
     for (const e of map.edges) {
       if (e.kind !== 'tree') continue;
@@ -1571,17 +1615,27 @@
       const prev = seqPrev.get(e.to);
       let cv;
       if (prev) { const q = at.get(prev); cv = elbow([[q.x + q.w, q.y + q.h / 2], [b.x, b.y + b.h / 2]]); }
-      else cv = treeCurve(mode, a, a, b, b, !child.has(e.from));
+      else cv = treeCurve(mode, a, a, b, b, !child.has(e.from), cols.has(e.from));
       polys.push({ pts: sample(cv, 8), ends: new Set([e.from, e.to]) });
       if (e.label) items.push({ e, cv });
     }
+    // renvois libellés (frères d'une séquence, liens transverses) : vérifiés eux aussi
+    const links = map.edges.filter((e) => e.kind !== 'tree' && e.label && at.get(e.from) && at.get(e.to)).slice(0, 240);
+    for (const e of links) {
+      const cv = route(at.get(e.from), at.get(e.from), at.get(e.to), at.get(e.to), { rects, fast: true });
+      if (!cv || !cv.at) continue;
+      polys.push({ pts: sample(cv, 8), ends: new Set([e.from, e.to]) });
+      items.push({ e, cv, link: true });
+    }
     const placed = [], out = [];
     for (const it of items) {
-      const p = placeLabel(it.cv, labelSize(it.e.label), rects, placed, { prefer: it.cv.lt != null ? it.cv.lt : 0.5, segs: polys, ends: [it.e.from, it.e.to] });
+      const prefer = it.cv.lt != null ? it.cv.lt : 0.5;
+      const p = placeLabel(it.cv, labelSize(it.e.label), rects, placed, { prefer, segs: polys, ends: [it.e.from, it.e.to] });
       placed.push(p.box);
-      // un frôlement de marge ne compte pas ; un texte caché ou un trait coupé, si
-      const sev = (p.ov > 120 ? p.ov : 0) + p.cut * 400;
-      if (sev) { it.e._sev = sev; out.push(it.e); }
+      // un frôlement de marge ne compte pas ; un texte caché ou un trait coupé, si — et un libellé
+      // chassé de sa place (poussé à côté du trait, ou glissé loin le long du lien) faute d'espace
+      const sev = (p.ov > 120 ? p.ov : 0) + p.cut * 400 + (p.shift ? 160 : 0) + (Math.abs((p.t == null ? prefer : p.t) - prefer) > 0.3 ? 80 : 0);
+      if (sev) { it.e._sev = sev; it.e._link = !!it.link; out.push(it.e); }
     }
     return out;
   }
@@ -1602,6 +1656,7 @@
     const busy = busySides(map, mode, at, (r) => r);
     const seqPrev = sequencePrev(map, at, mode);
     const child = new Set(map.edges.filter((e) => e.kind === 'tree').map((e) => e.to));
+    const colPar = mode === 'down' ? leafCols(map.edges.filter((e) => e.kind === 'tree').map((e) => [e.from, e.to]), (id) => at.get(id)) : new Set();
     for (const e of map.edges) {
       if (e.kind !== 'tree') continue;
       const a = at.get(e.from), b = at.get(e.to);
@@ -1609,7 +1664,7 @@
       let cv;
       const prev = seqPrev.get(e.to);
       if (prev) { const q = at.get(prev); cv = elbow([[q.x + q.w, q.y + q.h / 2], [b.x, b.y + b.h / 2]]); }
-      else cv = treeCurve(mode, a, a, b, b, !child.has(e.from));
+      else cv = treeCurve(mode, a, a, b, b, !child.has(e.from), colPar.has(e.from));
       polys.push({ pts: sample(cv, 8), ends: new Set([e.from, e.to]) });
       if (e.label) treeLabels.push({ cv, label: e.label });
     }
@@ -1811,14 +1866,19 @@
     // place des libellés : là où un libellé ne tient pas sur son lien (il recouvrirait un nœud, un
     // autre libellé ou un trait), on donne de l'air — plus de longueur au lien, plus d'écart entre
     // l'enfant et ses voisins — et on refait la disposition ; on garde la meilleure, en peu de tours
-    if (opts.labelFit !== false && map.edges.some((e) => e.kind === 'tree' && e.label)) {
+    if (opts.labelFit !== false && map.edges.some((e) => e.label)) {
       let bad = labelClashes(map, pos, size, best.mode);
       T.boost = new Map(); T.sib = new Map();
       const parentOf = new Map();
       for (const [pid, ks] of T.kids) for (const k of ks) parentOf.set(k, pid);
-      for (let round = 0, R2 = map.nodes.length > 150 ? 2 : 4; round < R2 && bad.length; round++) {
+      for (let round = 0, R2 = map.nodes.length > 150 ? 2 : map.nodes.length > 60 ? 4 : 6; round < R2 && bad.length; round++) {
         for (const e of bad) {
           const ls = labelSize(e.label);
+          // renvoi : on écarte ses deux bouts (la place réservée au libellé grandit)
+          if (e._link) {
+            for (const k of [e.from + '|' + e.to, e.to + '|' + e.from]) { const o = T.links.get(k) || { w: 16, h: 16 }; T.links.set(k, { w: Math.min(o.w + 32, ls.w + 120), h: Math.min(o.h + 20, ls.h + 80) }); }
+            continue;
+          }
           T.boost.set(e.from, Math.min(160, (T.boost.get(e.from) || 0) + (best.mode === 'tree' ? 16 : 24)));
           const add = Math.ceil(ls.h / 2 + 6);
           T.sib.set(e.to, Math.min(96, (T.sib.get(e.to) || 0) + add));
@@ -1833,7 +1893,7 @@
         if (b2.length < bad.length || (b2.length === bad.length && sum(b2) < sum(bad) * 0.8)) { pos = again; bad = b2; }
         else if (b2.length > bad.length) break;
       }
-      for (const e of map.edges) delete e._sev;
+      for (const e of map.edges) { delete e._sev; delete e._link; }
       T.boost = null; T.sib = null;
     }
     return { pos, mode: best.mode, score: best.score, params: best.prm, tried };
@@ -1909,12 +1969,12 @@
   /* Version du moteur de rangement : À INCRÉMENTER à chaque changement de disposition ou de
      rangement (layout.js, tailles, libellés…). Au chargement, toute carte rangée par une version
      antérieure est rangée à nouveau (store.load → relayout), avec « Annuler » à l'ouverture. */
-  const ENGINE = 4; // 4 : défaut « Vers la droite » (ordre du cours), liens porteurs tracés en arbre ; 3 : 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
+  const ENGINE = 5; // 5 : défaut « Libre » rétabli ; écarts réservés à la taille des libellés ; libellés de colonne sur le bras ; boucle de vérification des libellés (renvois compris) ; 4 : liens porteurs tracés en arbre ; 3 : 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
 
   R.layout = {
     ENGINE, P, SEARCH, role, GAP_X, GAP_Y, GAP_ROOT,
     estimate, labelSize,
     arrange, tidy, evaluate, childSlot, freeSlot, treeView, flow, separate, SAFE, _labelClashes: labelClashes,
-    treeSides, treeCurve, sequencePrev, LABEL_W, calm, orthoOf, manualCurve, viaPoint, toVia, viaInsertAt, throughCurve, anchorPoint, nearestAnchor, hug, radiusOf, busySides, sidePoint, cubic, elbow, busDown, route, placeLabel, sample,
+    treeSides, treeCurve, leafCols, sequencePrev, LABEL_W, calm, orthoOf, manualCurve, viaPoint, toVia, viaInsertAt, throughCurve, anchorPoint, nearestAnchor, hug, radiusOf, busySides, sidePoint, cubic, elbow, busDown, route, placeLabel, sample,
   };
 })(window.R);

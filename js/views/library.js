@@ -24,12 +24,13 @@
     // mêmes trajets que dans l'éditeur (disposition, renvois qui contournent les nœuds)
     const rects = nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, w: sz[n.id].w, h: sz[n.id].h }));
     const child = new Set(map.edges.filter((e) => e.kind === 'tree').map((e) => e.to));
+    const cols = map.layout === 'down' ? R.layout.leafCols(map.edges.filter((e) => e.kind === 'tree').map((e) => [e.from, e.to]), (id) => byId[id] && { x: byId[id].x, y: byId[id].y, w: sz[id].w }) : new Set();
     for (const e of map.edges) {
       const a = byId[e.from], b = byId[e.to];
       if (!a || !b) continue;
       const cv = e.kind === 'link'
         ? R.layout.route(a, sz[a.id], b, sz[b.id], { rects, fast: true })
-        : R.layout.treeCurve(map.layout, a, sz[a.id], b, sz[b.id], !child.has(a.id));
+        : R.layout.treeCurve(map.layout, a, sz[a.id], b, sz[b.id], !child.has(a.id), cols.has(a.id));
       svg += `<path d="${cv.d}" style="fill:none;stroke:var(--outline)" stroke-width="${Math.max(2, bw / 220)}" ${e.kind === 'link' ? `stroke-dasharray="${bw / 90}"` : ''}/>`;
     }
     for (const n of nodes) {

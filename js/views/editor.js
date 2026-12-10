@@ -973,6 +973,7 @@
       // stabilisateur : une fratrie (même parent, même côté) partage UN tronc, posé à mi-chemin de
       // l'enfant le plus proche → chaque enfant a son propre embranchement, où se pose son libellé
       const HP = S.hierarchy(map).parent;
+      const colPar = map.layout === 'down' ? R.layout.leafCols([...HP].map(([c, e]) => [e.from, c]), (id) => { const n = byId.get(id); return n && !hidden.has(id) && { x: n.x, y: n.y, w: size(n).w }; }) : new Set();
       const lanes = [];
       const busMemo = new Map();
       const busOf = (e, cv) => {
@@ -1192,7 +1193,7 @@
             const sp = size(prevStep), sb = size(b);
             cv = R.layout.elbow([[prevStep.x + sp.w, b.y + Math.min(sp.h, sb.h) / 2], [b.x, b.y + Math.min(sp.h, sb.h) / 2]]);
           } else if (e.kind === 'tree') {
-            cv = R.layout.treeCurve(map.layout, a, size(a), b, size(b), !S.parentEdge(map, a.id));
+            cv = R.layout.treeCurve(map.layout, a, size(a), b, size(b), !S.parentEdge(map, a.id), colPar.has(a.id));
             // (vers le bas : le libellé se pose sur le trait qui mène à l'enfant — lu avant calm, qui recopie la courbe)
             const lt = cv.lt;
             cv = shaped(e) ? R.layout.manualCurve(e, a, size(a), b, size(b), cv) : R.layout.calm(cv, calmK, null, null, { bus: calmK > 0 ? busOf(e, cv) : null, lanes, src: 'p:' + e.from });
@@ -1208,7 +1209,7 @@
             // ne reprend la main que si ce trajet traverserait un nœud
             let hv = null;
             if (!shaped(e) && HP.get(e.to) === e) {
-              const tc = R.layout.treeCurve(map.layout, a, sa, b, sb, !HP.get(a.id));
+              const tc = R.layout.treeCurve(map.layout, a, sa, b, sb, !HP.get(a.id), colPar.has(a.id));
               const pts = R.layout.sample(tc, 20);
               if (!rects.some((r) => r.id !== e.from && r.id !== e.to && pts.some((q, i) => i > 0 && i < 20 && q[0] > r.x - 3 && q[0] < r.x + r.w + 3 && q[1] > r.y - 3 && q[1] < r.y + r.h + 3))) hv = tc;
             }
@@ -1621,10 +1622,10 @@
 
     /** Disposition : automatique (le moteur compare et garde la plus lisible) ou imposée */
     const LAYOUT_CHOICES = [
-      ['right', 'Vers la droite (par défaut)', 'La lecture la plus familière : de gauche à droite, de haut en bas, dans l’ordre du cours.',
-        '<rect x="2" y="9.5" width="6" height="5" rx="1.2"/><rect x="15" y="3.5" width="7" height="4" rx="1.2"/><rect x="15" y="10" width="7" height="4" rx="1.2"/><rect x="15" y="16.5" width="7" height="4" rx="1.2"/><path d="M8 12h3.5M11.5 5.5v13M11.5 5.5H15M11.5 12H15M11.5 18.5H15"/>'],
-      ['organic', 'Libre', 'Les branches s’ouvrent en éventail, un peu en désordre, comme à la main — sans qu’aucun lien ne traverse un nœud.',
+      ['organic', 'Libre (par défaut)', 'Les branches s’ouvrent en éventail, un peu en désordre, comme à la main — sans qu’aucun lien ne traverse un nœud.',
         '<rect x="9" y="10" width="6" height="4.5" rx="1.2"/><rect x="2" y="3.5" width="5" height="4" rx="1.2"/><rect x="3.5" y="17" width="5" height="4" rx="1.2"/><rect x="17" y="2.5" width="5" height="4" rx="1.2"/><rect x="16" y="16.5" width="5.5" height="4" rx="1.2"/><path d="M9 11.5C7 10 6.5 8.5 6 7.5M9.5 14.5C8.5 16 7.5 16.5 7 17M15 11c1.2-1.5 2-3 2.5-4.5M14.5 14.5c1 1 1.8 1.6 2.3 2"/>'],
+      ['right', 'Vers la droite', 'La lecture la plus familière : de gauche à droite, de haut en bas, dans l’ordre du cours.',
+        '<rect x="2" y="9.5" width="6" height="5" rx="1.2"/><rect x="15" y="3.5" width="7" height="4" rx="1.2"/><rect x="15" y="10" width="7" height="4" rx="1.2"/><rect x="15" y="16.5" width="7" height="4" rx="1.2"/><path d="M8 12h3.5M11.5 5.5v13M11.5 5.5H15M11.5 12H15M11.5 18.5H15"/>'],
       ['auto', 'Automatique', 'Pioneer compare les dispositions et garde la plus lisible pour cette carte et cet écran.',
         '<rect x="2.5" y="9.5" width="7" height="5" rx="1.2"/><path d="M9.5 12h3"/><path d="M17 3.5l1.1 2.6 2.6 1.1-2.6 1.1L17 10.9l-1.1-2.6-2.6-1.1 2.6-1.1z"/><path d="M17.5 14.5v5M15 17h5"/>'],
       ['tree', 'Vers le bas', 'Comme un plan de cours : le titre en haut, puis chaque partie et ses idées l’une sous l’autre, en retrait, dans l’ordre de lecture.',
@@ -1636,7 +1637,7 @@
     ];
     function chooseLayout() {
       if (guard()) return;
-      const cur = map.layoutPick || 'right';
+      const cur = map.layoutPick || 'organic';
       let closeFn = null;
       const list = h('div.choice-list.form-choice.layout-choices', { role: 'radiogroup', 'aria-label': 'Disposition de la carte' },
         LAYOUT_CHOICES.map(([v, title, text, icon]) => {
@@ -1849,14 +1850,14 @@
         ui.snack(`Rangé · ${n > 1 ? n + ' corrections d’organisation appliquées' : '1 correction d’organisation appliquée'}`, { action: 'Voir', onAction: openOrganize, duration: 5000 });
         return true;
       };
-      const pick = mode || map.layoutPick || 'right';
+      const pick = mode || map.layoutPick || 'organic';
       const res = R.layout.arrange(map, sizeFn, { mode: pick, viewport: viewportSize() });
       const target = res.pos;
-      const modeChanged = res.mode !== (map.layout || 'right');
+      const modeChanged = res.mode !== (map.layout || 'organic');
       const from = {};
       for (const n of map.nodes) from[n.id] = { x: n.x, y: n.y };
       const moved = map.nodes.some((n) => target[n.id] && (Math.abs(target[n.id].x - n.x) > 1 || Math.abs(target[n.id].y - n.y) > 1));
-      const pickChanged = pick !== (map.layoutPick || 'right');
+      const pickChanged = pick !== (map.layoutPick || 'organic');
       if (!moved && !modeChanged && !pickChanged) { fit(); if (userTidy && !announce()) setTimeout(hintOrganize, 500); return; }
       if (!opts.noUndo) { st.undo.push(snapshot()); st.redo = []; st.coalesce = null; }
       // l'ordre de lecture suit la disposition : on la fixe avant l'animation (rien ne se renumérote en route)
@@ -1864,7 +1865,7 @@
       map.layoutVer = R.layout.ENGINE;
       delete map.relaid;
       delete map.arranged; // rangement automatique choisi : la carte suit de nouveau le moteur
-      if (pick === 'right') delete map.layoutPick; else map.layoutPick = pick;
+      if (pick === 'organic') delete map.layoutPick; else map.layoutPick = pick;
       if (!moved) { S.touchMap(map, 'edit'); render(); fit(); announce(); return; }
       if (tidyStop) tidyStop();
       /* Overlapping action : chaque niveau de profondeur démarre 24 ms après son
@@ -4622,7 +4623,7 @@
       let laidOut = false;
       if (map.needsLayout) {
         // première ouverture d'une carte importée : rangement avec les tailles réelles
-        const res = R.layout.arrange(map, sizeFn, { mode: map.layoutPick || 'right', viewport: viewportSize() });
+        const res = R.layout.arrange(map, sizeFn, { mode: map.layoutPick || 'organic', viewport: viewportSize() });
         for (const n of map.nodes) if (res.pos[n.id]) Object.assign(n, res.pos[n.id]);
         map.layout = res.mode;
         map.layoutVer = R.layout.ENGINE;

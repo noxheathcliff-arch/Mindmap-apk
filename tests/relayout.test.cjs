@@ -31,7 +31,7 @@ test('carte d’un ancien moteur : rangée à nouveau, positions d’avant gard�
   const m = S.map('old');
   ok(m.layoutVer === R.layout.ENGINE, 'version non posée');
   ok(m.relaid && m.relaid.pos.a[0] === 5, 'positions d’avant perdues');
-  ok(m.layout === 'right' && (m.layoutPick || 'right') === 'right', 'disposition changée : ' + m.layout + '/' + m.layoutPick);
+  ok(m.layout === 'organic' && (m.layoutPick || 'organic') === 'organic', 'disposition changée : ' + m.layout + '/' + m.layoutPick);
   ok(!(m.nodes[1].x === 5 && m.nodes[1].y === 5), 'positions inchangées');
   ok(m.needsLayout, 'l’éditeur doit affiner avec les tailles réelles');
 });

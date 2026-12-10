@@ -1675,7 +1675,7 @@
       const stacked = m.nodes.every((n) => n.x === m.nodes[0].x && n.y === m.nodes[0].y);
       if (!stacked && !force) return false;
       const vp = typeof window !== 'undefined' ? { w: window.innerWidth, h: window.innerHeight - 64 } : undefined;
-      const r = R.layout.arrange(m, (n) => R.layout.estimate(n, m), { mode: m.layoutPick || 'right', viewport: vp, fast: true });
+      const r = R.layout.arrange(m, (n) => R.layout.estimate(n, m), { mode: m.layoutPick || 'organic', viewport: vp, fast: true });
       for (const n of m.nodes) if (r.pos[n.id]) Object.assign(n, r.pos[n.id]);
       m.layout = r.mode;
       m.layoutVer = R.layout.ENGINE;
@@ -1698,7 +1698,7 @@
         for (const n of m.nodes) pos[n.id] = [n.x, n.y];
         const prev = { layout: m.layout || null, layoutPick: m.layoutPick || null, viewport: m.viewport || null, pos };
         // la disposition affichée est gardée (pas de bascule silencieuse vers le défaut)
-        // (une carte en « Libre » — l'ancien défaut — passe à « Vers la droite », le défaut lisible ; Annuler la rend)
+        // (une carte passée en « Vers la droite » par le moteur 4 — défaut éphémère — revient en « Libre »)
         if (!m.layoutPick && m.layout && m.layout !== 'organic' && m.layout !== 'right') m.layoutPick = m.layout;
         m.needsLayout = true;
         try {
