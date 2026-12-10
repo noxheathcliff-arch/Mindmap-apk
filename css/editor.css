@@ -104,7 +104,6 @@
 .edge-label.join-dot::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
 .edge-label.join-dot.sel { background: var(--primary); border-color: var(--primary); }
 .canvas.is-eh .edge-label.join-label { cursor: grabbing; }
-.canvas.is-masked .edge-label:not(.logic) { filter: blur(4px); }
 
 /* ---- Nœuds ------------------------------------------------------------- */
 .nodes { position: absolute; left: 0; top: 0; }
@@ -249,8 +248,12 @@
 .node.editing .hl { background-size: 100% 100%; color: var(--on-primary); -webkit-user-select: text; user-select: text; min-width: 4ch; display: inline-block; }
 .node.editing .hl:empty::before { content: attr(data-placeholder); color: color-mix(in srgb, var(--on-primary) 55%, transparent); font-style: italic; }
 
-/* mode masqué : rappel actif sur la carte */
-.node.masked .hl { filter: blur(7px); opacity: .7; }
+/* carte à trous : le titre devient une bande vide (même taille), les liens restent lisibles
+   (« parent —libellé→ ▒▒▒ » se lit comme une question) */
+.node.masked .hl { -webkit-text-fill-color: transparent; background-image: none; background-color: color-mix(in srgb, currentColor 16%, transparent); }
+.node.hole-cur { outline: 2px dashed var(--primary); outline-offset: 5px; }
+.node.hole-cur.masked .hl { background-color: color-mix(in srgb, var(--primary) 26%, transparent); }
+.node.hole-ko:not(.masked) { outline: 2px solid var(--error); outline-offset: 4px; }
 .node.masked .node-meta { visibility: hidden; }
 .node.masked { cursor: help; }
 /* révélation = petite récompense : léger pop (seul overshoot du canvas, 3 %) */

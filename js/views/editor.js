@@ -45,6 +45,7 @@
       linking: null,
       masked: false,
       revealed: new Set(),
+      holes: null,           // carte à trous : { order, set, grade, only, cur, pending }
       undo: [], redo: [],
       coalesce: null, coalesceAt: 0,
       mode: route.mode || 'map',
@@ -506,8 +507,11 @@
       el.classList.toggle('editing', st.editing === n.id);
       el.classList.toggle('link-source', !!st.linking && st.linking.from === n.id);
       el.classList.toggle('link-pick', !!st.linking && st.linking.picked.includes(n.id));
-      const masked = st.masked && ctx.isRoot === false && !st.revealed.has(n.id);
+      const HS = st.masked ? st.holes : null;
+      const masked = !!HS && HS.set.has(n.id) && !st.revealed.has(n.id);
       el.classList.toggle('masked', masked);
+      el.classList.toggle('hole-cur', !!HS && HS.cur === n.id && !HS.done);
+      el.classList.toggle('hole-ko', !!HS && HS.grade.get(n.id) === 'ko');
       el.setAttribute('aria-selected', String(st.sel.has(n.id)));
       el.setAttribute('aria-label', `${ctx.kicker && T.rank ? ctx.kicker : T.label} : ${n.title || 'Sans titre'}`);
       el.style.transform = `translate(${n.x}px, ${n.y}px)`;
@@ -2656,7 +2660,7 @@
       add('plus', 'Nouveau nœud libre', () => addFreeCenter(), 'double-clic', 'vt-primary vt-edit');
       add('tidy', 'Ranger la carte', () => tidy(), 'R', 'vt-edit');
       add('fit', 'Ajuster à l’écran', () => fit(), 'F');
-      ed._maskBtn = add('eyeOff', 'Mode masqué (révision)', () => toggleMask(), 'H');
+      ed._maskBtn = add('eyeOff', 'Carte à trous (révision)', () => toggleMask(), 'H');
       t.appendChild(h('div.vt-sep'));
       add('zoomIn', 'Zoom avant', () => zoomTo(st.view.k * 1.25), '+');
       t.appendChild(zoomLabel);
@@ -2679,11 +2683,23 @@
         { icon: 'close', label: 'Annuler', act: stopLinking },
         { icon: 'check', label: st.linking.picked.length ? `Terminer (${st.linking.picked.length})` : 'Terminer', act: finishLinking, on: !!st.linking.picked.length },
       ];
-      else if (st.masked) items = [
-        { icon: 'eye', label: 'Tout révéler', act: revealAll },
-        { icon: 'fit', label: 'Ajuster', act: () => fit() },
-        { icon: 'close', label: 'Quitter', act: toggleMask },
-      ];
+      else if (st.masked) {
+        const H = holeStats();
+        items = H.pending ? [
+          { icon: 'close', label: 'Oublié', act: () => gradeHole('ko'), tip: 'Je ne l’avais pas retrouvé (1)' },
+          { icon: 'check', label: 'Retrouvé', act: () => gradeHole('ok'), on: true, tip: 'Je l’avais retrouvé (2)' },
+        ] : H.done ? [
+          H.ko ? { icon: 'undo', label: `Oubliés (${H.ko})`, act: () => restartHoles(true), on: true, tip: 'Refaire les trous oubliés' }
+            : { icon: 'undo', label: 'Refaire', act: () => restartHoles(false) },
+          { icon: 'fit', label: 'Ajuster', act: () => fit() },
+          { icon: 'close', label: 'Quitter', act: toggleMask },
+        ] : [
+          { icon: 'eye', label: 'Révéler', act: () => { if (st.holes && st.holes.cur) reveal(st.holes.cur); }, on: true },
+          { icon: 'chevronRight', label: 'Suivant', act: () => nextHole() },
+          { icon: 'fit', label: 'Ajuster', act: () => fit() },
+          { icon: 'close', label: 'Quitter', act: toggleMask },
+        ];
+      }
       else if (ro()) {
         const kids = n && st.sel.size === 1 ? S.childrenOf(map, n.id).length : 0;
         items = n && st.sel.size === 1 ? [
@@ -2695,7 +2711,7 @@
           { icon: 'close', label: 'Désélect.', act: () => select(null) },
         ] : [
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
-          { icon: 'eyeOff', label: 'Masquer', act: toggleMask },
+          { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
           { icon: 'lockOpen', label: 'Modifier', act: () => S.setReadOnly(map.id, false), tip: 'Autoriser les modifications' },
         ];
       }
@@ -2721,7 +2737,7 @@
           { icon: 'plus', label: 'Nœud', act: addFreeCenter },
           { icon: 'tidy', label: 'Ranger', act: tidy },
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
-          { icon: 'eyeOff', label: 'Masquer', act: toggleMask },
+          { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
           { icon: 'undo', label: 'Annuler', act: undo, id: 'undo' },
         ];
       }
@@ -2769,10 +2785,20 @@
           ui.btn('Annuler', { variant: 'text', onClick: stopLinking }),
           ui.btn(k > 1 && !ext ? 'Créer la fourche' : 'Terminer', { variant: 'text', cls: 'banner-done', disabled: !k, onClick: finishLinking })];
       } else if (st.masked) {
-        const total = map.nodes.length - S.roots(map).length;
-        const shown = [...st.revealed].filter((id) => S.node(map, id)).length;
-        content = [R.icon('eyeOff', 18), h('span', 'Récite, puis touche pour révéler · ', h('b', `${shown}/${total}`)),
-          ui.btn('Tout révéler', { variant: 'text', onClick: revealAll }), ui.btn('Quitter', { variant: 'text', onClick: toggleMask })];
+        const H = holeStats();
+        const wide = !U.isCompact();
+        const score = h('b', `${H.ok}/${H.total} retrouvé${H.ok > 1 ? 's' : ''}`);
+        if (H.pending) content = [R.icon('eye', 18), h('span', 'L’avais-tu retrouvé ? · ', score),
+          wide ? ui.btn('Oublié', { variant: 'text', onClick: () => gradeHole('ko') }) : null,
+          wide ? ui.btn('Retrouvé', { variant: 'text', cls: 'banner-done', onClick: () => gradeHole('ok') }) : null];
+        else if (H.done) content = [R.icon('checkCircle', 18), h('span', 'Bilan : ', score, H.ko ? ` · ${H.ko} à revoir` : ' · sans faute'),
+          wide ? ui.btn(H.ko ? `Refaire les oubliés (${H.ko})` : 'Refaire', { variant: 'text', cls: 'banner-done', onClick: () => restartHoles(!!H.ko) }) : null,
+          wide ? ui.btn('Quitter', { variant: 'text', onClick: toggleMask }) : null];
+        else content = [R.icon('eyeOff', 18), h('span', 'Retrouve la notion cachée, puis touche-la · ', score),
+          wide ? ui.btn('Suivant', { variant: 'text', onClick: () => nextHole() }) : null,
+          wide ? ui.btn('Tout révéler', { variant: 'text', onClick: revealAll }) : null,
+          wide ? ui.btn('Quitter', { variant: 'text', onClick: toggleMask }) : null];
+        content = content.filter(Boolean);
       }
       if (!content) { banner.classList.remove('in'); banner.hidden = true; return; }
       U.clear(banner);
@@ -2830,30 +2856,118 @@
       }
       tempEdge.setAttribute('d', d);
     }
+    /* Carte à trous : les titres (hors racines) se cachent ; on les retrouve dans l'ordre de lecture.
+       Chaque trou dévoilé se note Retrouvé / Oublié, ce qui alimente la révision (Leitner) du nœud. */
+    function holeOrder(only) {
+      const hidden = S.hiddenSet(map);
+      const roots = new Set(S.roots(map).map((r) => r.id));
+      const rank = S.readingOrder(map);
+      return map.nodes.filter((n) => !roots.has(n.id) && !hidden.has(n.id) && n.title.trim() && (!only || only.has(n.id)))
+        .sort((x, y) => rank.get(x.id) - rank.get(y.id)).map((n) => n.id);
+    }
+    function startHoles(only) {
+      const order = holeOrder(only);
+      st.holes = { order, set: new Set(order), grade: new Map(), only, cur: order[0] || null, pending: null };
+      st.revealed.clear();
+    }
+    function holeStats() {
+      const H = st.holes;
+      if (!H) return { total: 0, ok: 0, ko: 0, pending: null, done: false };
+      let ok = 0, ko = 0;
+      for (const g of H.grade.values()) if (g === 'ok') ok++; else ko++;
+      const done = !H.pending && H.order.every((id) => st.revealed.has(id));
+      H.done = done;
+      return { total: H.order.length, ok, ko, pending: H.pending, done };
+    }
+    /** Cadre le trou avec son parent : « parent —libellé→ ▒▒▒ » se lit comme une question.
+        Zone utile = sous le bandeau, au-dessus de la barre basse. */
+    function focusHole(id) {
+      const n = id && S.node(map, id);
+      if (!n) return;
+      const c = canvas.getBoundingClientRect();
+      const r = visibleRect();
+      const bb = banner.hidden ? null : banner.getBoundingClientRect();
+      const top = bb && bb.height ? Math.max(0, bb.bottom - c.top + 8) : 0;
+      const bar = bottomBar.getBoundingClientRect();
+      const bot = bar.height ? Math.min(r.h, bar.top - c.top - 8) : r.h;
+      const area = { x: r.x, y: top, w: r.w, h: Math.max(120, bot - top) };
+      const p = S.parentOf(map, id);
+      const box = (list) => {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (const m of list) { const s = size(m); x0 = Math.min(x0, m.x); y0 = Math.min(y0, m.y); x1 = Math.max(x1, m.x + s.w); y1 = Math.max(y1, m.y + s.h); }
+        return { x0, y0, x1, y1 };
+      };
+      const pad = 24;
+      let b = box(p ? [n, p] : [n]);
+      let k = Math.min(1, (area.w - 2 * pad) / (b.x1 - b.x0), (area.h - 2 * pad) / (b.y1 - b.y0));
+      if (k < .42) { b = box([n]); k = Math.min(1, Math.max(.6, st.view.k), (area.w - 2 * pad) / (b.x1 - b.x0)); }
+      animateView({ k, x: area.x + area.w / 2 - (b.x0 + b.x1) / 2 * k, y: area.y + area.h / 2 - (b.y0 + b.y1) / 2 * k });
+    }
     function toggleMask() {
       flushEdit();
       st.masked = !st.masked;
       st.revealed.clear();
-      if (st.masked) { select(null); closePaneIfOverlay(); }
+      st.holes = null;
+      if (st.masked) { select(null); closePaneIfOverlay(); startHoles(null); }
       ed._maskBtn.classList.toggle('on', st.masked);
       render();
+      if (st.masked) focusHole(st.holes.cur);
+    }
+    function restartHoles(onlyForgotten) {
+      const H = st.holes;
+      const only = onlyForgotten && H ? new Set([...H.grade].filter(([, g]) => g === 'ko').map(([id]) => id)) : null;
+      startHoles(only && only.size ? only : null);
+      render();
+      focusHole(st.holes.cur);
     }
     function revealAll() {
-      const ids = map.nodes.map((n) => n.id).filter((id) => !st.revealed.has(id));
+      const H = st.holes;
+      if (H) H.pending = null;
+      const ids = (H ? H.order : []).filter((id) => !st.revealed.has(id));
       ids.forEach((id, i) => setTimeout(() => { st.revealed.add(id); if (st.masked) render(); }, i * 35));
     }
     function reveal(id) {
-      if (st.revealed.has(id)) { select(id); return; }
+      const H = st.holes;
+      if (!H || !H.set.has(id)) return;
+      if (st.revealed.has(id)) {
+        if (!H.grade.has(id)) { H.pending = id; H.cur = id; render(); }
+        return;
+      }
       st.revealed.add(id);
+      H.cur = id;
+      H.pending = id;
       render();
       const el = st.els.get(id);
       if (el) { el.classList.add('revealing'); setTimeout(() => el.classList.remove('revealing'), 500); }
-      const total = map.nodes.length - S.roots(map).length;
-      if ([...st.revealed].filter((x) => S.node(map, x)).length >= total && el) {
-        const r = el.getBoundingClientRect();
-        motion.burst(r.left + r.width / 2, r.top + r.height / 2);
-        ui.snack('Toute la carte est révélée. Bien joué !');
-      }
+    }
+    function gradeHole(g) {
+      const H = st.holes;
+      const id = H && H.pending;
+      if (!id) return;
+      H.grade.set(id, g);
+      H.pending = null;
+      const n = S.node(map, id);
+      if (n && S.isReviewable(map, n)) S.rate(map, n, g === 'ok' ? 'compris' : 'revoir');
+      motion.haptic(g === 'ok' ? 6 : 14);
+      nextHole();
+    }
+    /** Trou suivant (encore caché) dans l'ordre de lecture ; à la fin, le bilan. */
+    function nextHole() {
+      const H = st.holes;
+      if (!H) return;
+      H.pending = null;
+      const o = H.order;
+      const i = o.indexOf(H.cur);
+      let nx = null;
+      for (let k = 1; k <= o.length; k++) { const id = o[(i + k + o.length) % o.length]; if (!st.revealed.has(id)) { nx = id; break; } }
+      if (nx) { H.cur = nx; render(); focusHole(nx); return; }
+      const last = H.cur;
+      H.cur = null;
+      render();
+      const S2 = holeStats();
+      const el = st.els.get(last);
+      if (el && !S2.ko) { const r = el.getBoundingClientRect(); motion.burst(r.left + r.width / 2, r.top + r.height / 2); }
+      ui.snack(S2.ko ? `${S2.ok} sur ${S2.total} retrouvés. Les oubliés reviendront en révision.` : `Sans faute : ${S2.total} sur ${S2.total} !`);
     }
 
     /* ------------------------------------------------------------------ */
@@ -3440,7 +3554,7 @@
           ro() ? null : { label: 'Nouveau nœud ici', icon: 'plus', onClick: () => addFree({ x: p.x - 60, y: p.y - 20 }) },
           ro() ? null : { label: 'Ranger la carte', icon: 'tidy', hint: 'R', onClick: tidy },
           { label: 'Ajuster à l’écran', icon: 'fit', hint: 'F', onClick: () => fit() },
-          { label: st.masked ? 'Quitter le mode masqué' : 'Mode masqué', icon: 'eyeOff', hint: 'H', onClick: toggleMask },
+          { label: st.masked ? 'Quitter la carte à trous' : 'Carte à trous', icon: 'eyeOff', hint: 'H', onClick: toggleMask },
           ro() ? { divider: true } : null,
           ro() ? { label: 'Autoriser les modifications', icon: 'lockOpen', onClick: () => S.setReadOnly(map.id, false) } : null,
         ].filter(Boolean), { align: 'start' });
@@ -3481,6 +3595,12 @@
         return;
       }
       if (k === 'h' || k === 'H') { e.preventDefault(); toggleMask(); return; }
+      if (st.masked && st.holes) {
+        const H = st.holes;
+        if (H.pending && (k === '1' || k === '2')) { e.preventDefault(); gradeHole(k === '1' ? 'ko' : 'ok'); return; }
+        if (!H.pending && (k === ' ' || k === 'Enter') && H.cur && !st.revealed.has(H.cur)) { e.preventDefault(); reveal(H.cur); return; }
+        if (k === 'n' || k === 'N' || k === 'ArrowRight') { e.preventDefault(); nextHole(); return; }
+      }
       if (k === 'f' || k === 'F') { e.preventDefault(); fit(); return; }
       if (k === 'r' || k === 'R') { e.preventDefault(); tidy(); return; }
       if (k === '+' || k === '=') { e.preventDefault(); zoomTo(st.view.k * 1.25); return; }
@@ -3710,7 +3830,7 @@
             h('li', h('kbd', 'Tab'), ' ou ', h('b', '+'), ' pour décomposer, ', h('kbd', 'Entrée'), ' pour un frère.'),
             h('li', h('b', 'Glisse la poignée +'), ' vers un autre nœud pour les relier : un renvoi en pointillé (touche le lien pour en faire un lien hiérarchique).'),
             h('li', h('b', 'Double-clic'), ' dans le vide : nouveau nœud libre.'),
-            h('li', h('kbd', 'H'), ' : mode masqué pour te tester.'))));
+            h('li', h('kbd', 'H'), ' : carte à trous pour te tester.'))));
     }
 
     function paneNode(n) {

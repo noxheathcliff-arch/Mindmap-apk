@@ -812,7 +812,7 @@
         ['Tab', 'Ajouter un enfant (décomposer)'], ['Entrée', 'Ajouter un frère'], ['F2 · double-clic', 'Renommer'],
         ['Espace · 2e clic', 'Ouvrir la note (ou toucher son icône sur le nœud)'], ['Suppr', 'Supprimer'], ['← ↑ → ↓', 'Naviguer entre les nœuds'],
         ['L', 'Relier à un ou plusieurs nœuds (Entrée pour terminer)'], ['A', 'Apparence du nœud (couleur, forme, police)'], ['.', 'Replier / déplier'], [`${m} Z · ${m} ⇧ Z`, 'Annuler · Rétablir'],
-        ['R', 'Ranger la carte'], ['F', 'Ajuster à l’écran'], ['+ / −', 'Zoom'], ['H', 'Mode masqué (révision)'],
+        ['R', 'Ranger la carte'], ['F', 'Ajuster à l’écran'], ['+ / −', 'Zoom'], ['H', 'Carte à trous (révision)'], ['Espace · N', 'Trous : révéler · suivant'], ['1 · 2', 'Trous : oublié · retrouvé'],
         ['1 … 9', 'Changer le type du nœud'], ['Alt 1 … 5', 'Chapitre · Section · Sous-section · Paragraphe · Leçon'], ['P', 'Basculer Carte / Plan'],
       ]],
       ['Révision', [['Espace', 'Afficher la réponse'], ['1 · 2 · 3', 'Oublié · Retrouvé · Évident']]],
