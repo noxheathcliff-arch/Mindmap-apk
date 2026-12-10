@@ -171,3 +171,16 @@ Le cours s'ouvre sur la carte du plan.
 - L'intérieur des cartes elles-mêmes (la lisibilité de la carte de plan sur téléphone).
 
 Les étoiles disent l'importance, pas l'ordre d'affichage. La forme exacte (taille, place, composants) se décide à l'étape suivante, celle de la maquette.
+
+## Après (v4.4.0) — ce qui a été livré
+
+Structure A « sommaire d'abord », appliquée au cours et à chaque dossier :
+
+- **En-tête minimal** : fil d'Ariane cliquable (dossiers), repère (« Partie I, Chapitre I »), titre, « En bref » (note de la racine du plan), une seule ligne de progression (« X % maîtrisé · N à revoir aujourd'hui »), « Remettre le plan en ordre ».
+- **Sommaire en arbre, comme un poly** : la carte du plan en premier (« Plan du cours / de la partie… — vue d'ensemble en une carte »), puis les divisions dépliables sur place (chevron), puis les cartes (icône carte). Une seule numérotation (les repères du cours), plus de couleurs par niveau. « Tout déplier / replier ». L'état ouvert est retenu.
+- **À revoir** : un point discret par ligne (+ texte pour lecteur d'écran) au lieu d'anneaux et de chiffres partout.
+- **Retiré de la page** : rangée de statistiques, carte « Plan », carte « Reprendre », anneaux par ligne, bouton flottant. Les chiffres vont dans ⋮ › « Infos ».
+- **Outils d'auteur** derrière ⋮ › « Modifier le plan » : un bandeau (Nouvelle partie / Sous-dossier, Nouvelle carte, Terminer) et les ⋮ par ligne n'apparaissent qu'en mode modification.
+- **Action principale unique** en bas : « Réviser (N) », ou « Tout revoir » quand rien n'est dû.
+
+Aïcha (persona) : en arrivant dans un cours, elle voit d'abord de quoi il parle, où elle en est, puis le plan qu'elle connaît du poly. Elle ne tombe plus sur des boutons d'édition ni sur des chiffres qu'elle ne sait pas lire.

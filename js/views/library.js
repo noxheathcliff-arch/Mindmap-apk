@@ -117,9 +117,10 @@
   };
 
   /** Menu d'un cours. Sur la page du cours (inCourse), « Réviser » est déjà dans sa barre d'actions. */
-  R.actions.courseMenu = function (anchor, c, after, { inCourse = false } = {}) {
+  R.actions.courseMenu = function (anchor, c, after, { inCourse = false, extra = [] } = {}) {
     ui.menu(anchor, [
-      { label: 'Modifier', icon: 'edit', onClick: () => R.actions.editCourse(c) },
+      ...extra,
+      { label: inCourse ? 'Renommer, couleur…' : 'Modifier', icon: 'edit', onClick: () => R.actions.editCourse(c) },
       inCourse ? null : { label: 'Réviser ce cours', icon: 'cards', onClick: () => R.app.go('#/reviser/cours/' + c.id) },
       { label: 'Exporter le cours (JSON)', icon: 'export', onClick: () => {
         U.download(`pioneer-${U.slug(c.title)}.json`, S.exportCourse(c.id));
