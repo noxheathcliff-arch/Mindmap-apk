@@ -713,7 +713,7 @@
     const drop = h('label.imp-drop', { for: 'imp-file' },
       h('span.imp-drop-ic', R.icon('import', 24)),
       h('span.imp-drop-t', h('b', 'Choisir un fichier'), h('span', '.json · ou dépose-le ici')),
-      R.icon('chevronRight', 20));
+      h('span.imp-drop-go', R.icon('chevronRight', 20)));
     const paste = h('textarea.imp-paste', { id: 'imp-paste', rows: 5, spellcheck: 'false', placeholder: '{ "courses": … }' });
     const pasteBtn = navigator.clipboard && navigator.clipboard.readText
       ? ui.btn('Coller', { icon: 'paste', variant: 'tonal', onClick: async () => {
@@ -767,6 +767,27 @@
     }
     const readFile = async (f) => { if (!f) return; paste.value = ''; analyse(await f.text()); };
     fileInput.addEventListener('change', () => readFile(fileInput.files[0]));
+    // Android met 0,5–2 s à lancer son gestionnaire de fichiers (hors de la page) : on montre
+    // tout de suite que le toucher a pris, jusqu'au retour sur la page.
+    const dropT = U.$('.imp-drop-t', drop);
+    let waitT = 0;
+    const settle = () => {
+      clearTimeout(waitT);
+      if (!drop.classList.contains('opening')) return;
+      drop.classList.remove('opening'); drop.removeAttribute('aria-busy');
+      dropT.firstChild.textContent = 'Choisir un fichier'; dropT.lastChild.textContent = '.json · ou dépose-le ici';
+    };
+    fileInput.addEventListener('click', () => {
+      drop.classList.add('opening'); drop.setAttribute('aria-busy', 'true');
+      dropT.firstChild.textContent = 'Ouverture…'; dropT.lastChild.textContent = 'Le gestionnaire de fichiers arrive';
+      if (R.motion) R.motion.haptic(8);
+      clearTimeout(waitT); waitT = setTimeout(settle, 6000);
+      const back = () => { if (document.visibilityState === 'visible') { settle(); document.removeEventListener('visibilitychange', back); } };
+      setTimeout(() => document.addEventListener('visibilitychange', back), 0);
+      window.addEventListener('focus', settle, { once: true });
+    });
+    fileInput.addEventListener('cancel', settle);
+    fileInput.addEventListener('change', settle);
     drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
     drop.addEventListener('dragleave', () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); readFile(e.dataTransfer.files[0]); });

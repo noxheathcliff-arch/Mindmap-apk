@@ -948,6 +948,14 @@ button.st-item:focus-visible { outline: 2px solid var(--primary); outline-offset
 .imp-drop:active { background: color-mix(in srgb, var(--on-surface) 12%, var(--surface-container-highest)); border-radius: var(--shape-xl); }
 .imp-drop:active .imp-drop-ic, .imp-drop.over .imp-drop-ic { border-radius: 50%; }
 .imp-drop.over { background: var(--secondary-container); color: var(--on-secondary-container); outline: 2px solid var(--primary); outline-offset: -2px; }
+.imp-drop-go { display: grid; place-items: center; flex: none; }
+.imp-drop.opening { background: var(--secondary-container); color: var(--on-secondary-container); border-radius: var(--shape-xl); cursor: progress; }
+.imp-drop.opening .imp-drop-t b { color: var(--on-secondary-container); }
+.imp-drop.opening .imp-drop-ic { border-radius: 50%; animation: imp-pulse 900ms var(--ease-out, ease) infinite alternate; }
+.imp-drop.opening .imp-drop-go { animation: imp-nudge 700ms ease-in-out infinite alternate; }
+@keyframes imp-pulse { to { transform: scale(.88); } }
+@keyframes imp-nudge { to { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .imp-drop.opening .imp-drop-ic, .imp-drop.opening .imp-drop-go { animation: none; } }
 .imp-file:focus-visible + .imp-drop { outline: 2px solid var(--on-surface); outline-offset: 2px; }
 .imp-or { display: flex; align-items: center; gap: var(--sp-3); font: var(--label-m); color: var(--on-surface-variant); }
 .imp-or::before, .imp-or::after { content: ""; flex: 1; height: 1px; background: var(--outline-variant); }
