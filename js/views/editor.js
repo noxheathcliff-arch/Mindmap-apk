@@ -216,6 +216,7 @@
       return r;
     }
     function restoreSnap(s) {
+      cancelCheck(); // annuler pendant une vérification : elle ne remet pas son rendu ensuite
       const d = JSON.parse(s);
       map.nodes = d.nodes; map.edges = d.edges;
       // la disposition fait partie de l'état (elle fixe l'ordre de lecture)
@@ -928,15 +929,19 @@
        sur un nœud ou coupé, ou qu'un trait traverse un nœud, on range à nouveau en donnant de l'air
        aux liens fautifs (indices), on garde le meilleur rendu — sans clic, quelle que soit la
        disposition. Cartes à positions manuelles (atelier, faites main) : jamais touchées. */
-    const checkKey = () => R.layout.ENGINE + ':' + (map.layoutPick || map.layout || 'organic');
+    const checkKey = () => R.layout.ENGINE + ':' + (map.layoutPick || map.layout || R.layout.defaultPick(map));
     const canCheck = () => {
       if (map.readOnly || map.keepPos || map.arranged || map.nodes.length < 2 || st.mode !== 'map') return false;
       const c = S.data.courses.find((x) => x.id === map.courseId);
       return !(c && c.title === 'Atelier rangement');
     };
-    let checking = null;
+    let checking = null, checkGen = 0;
+    // un choix de disposition (ou un rangement) en cours de vérification l'annule : l'ancienne
+    // vérification ne doit jamais remettre son « meilleur » rendu par-dessus le nouveau choix
+    const cancelCheck = () => { checkGen++; };
     function selfCheck(force = false) {
-      if (st.destroyed || checking || !canCheck() || (!force && map.checked === checkKey())) return Promise.resolve(false);
+      if (checking) return force ? checking.then(() => selfCheck(true)) : Promise.resolve(false);
+      if (st.destroyed || !canCheck() || (!force && map.checked === checkKey())) return Promise.resolve(false);
       renderEdges();
       const posNow = () => { const o = {}; for (const n of map.nodes) o[n.id] = { x: n.x, y: n.y }; return o; };
       let best = { score: ed.defectScore || 0, pos: posNow(), layout: map.layout };
@@ -948,16 +953,17 @@
       const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
       const hints = new Map();
       const MAX = map.nodes.length > 150 ? 3 : 7;
+      const gen = checkGen, stale = () => st.destroyed || gen !== checkGen;
       checking = (async () => {
         try {
           for (let i = 0; i < MAX && best.score > 0; i++) {
-            if (st.destroyed) return false;
+            if (stale()) return false;
             badge.textContent = 'Rangement… ' + (i + 1) + '/' + MAX;
             await frame();
-            if (st.destroyed) return false;
+            if (stale()) return false;
             // 1er tour : rangement avec les vraies tailles ; ensuite : air pour les liens fautifs
             if (i > 0) for (const d of ed.defects || []) { const k = d.from + '|' + d.to; hints.set(k, (hints.get(k) || 0) + (d.sev >= 3 ? 2 : 1)); }
-            const res = R.layout.arrange(map, sizeFn, { mode: map.layoutPick || 'organic', viewport: viewportSize(), hints });
+            const res = R.layout.arrange(map, sizeFn, { mode: R.layout.pickOf(map), viewport: viewportSize(), hints });
             for (const n of map.nodes) if (res.pos[n.id]) Object.assign(n, res.pos[n.id]);
             map.layout = res.mode;
             render(); renderEdges();
@@ -965,6 +971,7 @@
             trace.push(sc);
             if (sc < best.score) best = { score: sc, pos: posNow(), layout: map.layout };
           }
+          if (stale()) return false;
           for (const n of map.nodes) if (best.pos[n.id]) Object.assign(n, best.pos[n.id]);
           map.layout = best.layout;
           map.layoutVer = R.layout.ENGINE;
@@ -1745,13 +1752,13 @@
     ];
     function chooseLayout() {
       if (guard()) return;
-      const cur = map.layoutPick || 'organic';
+      const cur = R.layout.pickOf(map);
       let closeFn = null;
       const list = h('div.choice-list.form-choice.layout-choices', { role: 'radiogroup', 'aria-label': 'Disposition de la carte' },
         LAYOUT_CHOICES.map(([v, title, text, icon]) => {
           const b = h('button.list-item.choice', { type: 'button', role: 'radio', 'aria-checked': String(v === cur) },
             h('span.layout-ic', { html: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>` }),
-            h('span.choice-l', h('b', title), h('span.choice-sub', v === 'auto' && map.layout ? `${text} Actuellement : ${LAYOUT_CHOICES.find((c) => c[0] === map.layout)[1].toLowerCase()}.` : text)),
+            h('span.choice-l', h('b', title.replace(' (par défaut)', '') + (v === R.layout.defaultPick(map) ? ' (par défaut)' : '')), h('span.choice-sub', v === 'auto' && map.layout ? `${text} Actuellement : ${LAYOUT_CHOICES.find((c) => c[0] === map.layout)[1].toLowerCase()}.` : text)),
             h('span.choice-check', R.icon('check', 20)));
           b.addEventListener('click', () => { closeFn && closeFn(); setTimeout(() => tidy(v), 160); });
           return b;
@@ -1958,14 +1965,15 @@
         ui.snack(`Rangé · ${n > 1 ? n + ' corrections d’organisation appliquées' : '1 correction d’organisation appliquée'}`, { action: 'Voir', onAction: openOrganize, duration: 5000 });
         return true;
       };
-      const pick = mode || map.layoutPick || 'organic';
+      cancelCheck();
+      const pick = mode || R.layout.pickOf(map);
       const res = R.layout.arrange(map, sizeFn, { mode: pick, viewport: viewportSize() });
       const target = res.pos;
       const modeChanged = res.mode !== (map.layout || 'organic');
       const from = {};
       for (const n of map.nodes) from[n.id] = { x: n.x, y: n.y };
       const moved = map.nodes.some((n) => target[n.id] && (Math.abs(target[n.id].x - n.x) > 1 || Math.abs(target[n.id].y - n.y) > 1));
-      const pickChanged = pick !== (map.layoutPick || 'organic');
+      const pickChanged = pick !== R.layout.pickOf(map);
       if (!moved && !modeChanged && !pickChanged) { fit(); if (userTidy && !announce()) setTimeout(hintOrganize, 500); selfCheck(true).then((d) => { if (d) fit(true); }); return; }
       if (!opts.noUndo) { st.undo.push(snapshot()); st.redo = []; st.coalesce = null; }
       // l'ordre de lecture suit la disposition : on la fixe avant l'animation (rien ne se renumérote en route)
@@ -1973,7 +1981,7 @@
       map.layoutVer = R.layout.ENGINE;
       delete map.relaid;
       delete map.arranged; // rangement automatique choisi : la carte suit de nouveau le moteur
-      if (pick === 'organic') delete map.layoutPick; else map.layoutPick = pick;
+      if (pick === R.layout.defaultPick(map)) delete map.layoutPick; else map.layoutPick = pick;
       if (!moved) { S.touchMap(map, 'edit'); render(); fit(); announce(); selfCheck(true).then((d) => { if (d) fit(true); }); return; }
       if (tidyStop) tidyStop();
       /* Overlapping action : chaque niveau de profondeur démarre 24 ms après son
@@ -4733,7 +4741,7 @@
       let laidOut = false;
       if (map.needsLayout) {
         // première ouverture d'une carte importée : rangement avec les tailles réelles
-        const res = R.layout.arrange(map, sizeFn, { mode: map.layoutPick || 'organic', viewport: viewportSize() });
+        const res = R.layout.arrange(map, sizeFn, { mode: R.layout.pickOf(map), viewport: viewportSize() });
         for (const n of map.nodes) if (res.pos[n.id]) Object.assign(n, res.pos[n.id]);
         map.layout = res.mode;
         map.layoutVer = R.layout.ENGINE;

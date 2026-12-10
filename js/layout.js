@@ -1755,7 +1755,8 @@
     const T = buildTree(map);
     if (!T.roots.length) return { pos: {}, mode: 'right', score: null, tried: [] };
     // la carte du plan est toujours une pyramide : sommaire lisible d'un coup d'œil
-    const want = map.role === 'plan' ? 'down' : opts.mode && opts.mode !== 'auto' ? opts.mode : 'auto';
+    // le choix de l'utilisateur prime toujours ; sans choix, le plan d'un dossier part en pyramide
+    const want = opts.mode ? opts.mode : map.role === 'plan' ? 'down' : 'auto';
     const main = T.kids.get(T.roots[0]) || [];
     const cands = [];
     const push = (mode, split) => cands.push({ mode, split });
@@ -1990,9 +1991,12 @@
      rangement (layout.js, tailles, libellés…). Au chargement, toute carte rangée par une version
      antérieure est rangée à nouveau (store.load → relayout), avec « Annuler » à l'ouverture. */
   const ENGINE = 6; // 6 : réserve de libellé réelle en droite/centrée (racine comprise) ; vers le bas, libellé sur la descente de l'enfant ; vérification auto sur le rendu réel ; 5 : défaut « Libre » rétabli ; écarts réservés à la taille des libellés ; libellés de colonne sur le bras ; boucle de vérification des libellés (renvois compris) ; 4 : liens porteurs tracés en arbre ; 3 : 3 : cartes « tout en renvois » rangées selon leur hiérarchie dérivée
+  // disposition choisie pour une carte (sans choix : pyramide pour le plan d'un dossier, libre sinon)
+  const defaultPick = (m) => (m.role === 'plan' ? 'down' : 'organic');
+  const pickOf = (m) => m.layoutPick || defaultPick(m);
 
   R.layout = {
-    ENGINE, P, SEARCH, role, GAP_X, GAP_Y, GAP_ROOT,
+    ENGINE, pickOf, defaultPick, P, SEARCH, role, GAP_X, GAP_Y, GAP_ROOT,
     estimate, labelSize,
     arrange, tidy, evaluate, childSlot, freeSlot, treeView, flow, separate, SAFE, _labelClashes: labelClashes,
     treeSides, treeCurve, leafCols, sequencePrev, LABEL_W, calm, orthoOf, manualCurve, viaPoint, toVia, viaInsertAt, throughCurve, anchorPoint, nearestAnchor, hug, radiusOf, busySides, sidePoint, cubic, elbow, busDown, route, placeLabel, sample,

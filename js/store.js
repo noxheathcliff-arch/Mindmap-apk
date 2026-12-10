@@ -760,7 +760,7 @@
         // cartes importées jamais ouvertes (positions empilées) : rangées tout de suite (vignettes justes)
         let laid = false;
         // plan rangé autrement qu'en pyramide (anciennes versions) : rangé à nouveau
-        for (const m of this.data.maps) if (m.role === 'plan' && m.layout !== 'down' && m.nodes.length && !m.arranged) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
+        for (const m of this.data.maps) if (m.role === 'plan' && !m.layoutPick && m.layout !== 'down' && m.nodes.length && !m.arranged) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
         for (const m of this.data.maps) { try { laid = this.prelayout(m) || laid; } catch (e) { /* rangement impossible : l'éditeur s'en chargera */ } }
         // liens → renvois, disposition libre (une fois) — avant la remise à jour du moteur
         try { laid = this.migrateLinks() || laid; } catch (e) { /* carte illisible : laissée telle quelle */ }
@@ -1675,7 +1675,7 @@
       const stacked = m.nodes.every((n) => n.x === m.nodes[0].x && n.y === m.nodes[0].y);
       if (!stacked && !force) return false;
       const vp = typeof window !== 'undefined' ? { w: window.innerWidth, h: window.innerHeight - 64 } : undefined;
-      const r = R.layout.arrange(m, (n) => R.layout.estimate(n, m), { mode: m.layoutPick || 'organic', viewport: vp, fast: true });
+      const r = R.layout.arrange(m, (n) => R.layout.estimate(n, m), { mode: R.layout.pickOf(m), viewport: vp, fast: true });
       for (const n of m.nodes) if (r.pos[n.id]) Object.assign(n, r.pos[n.id]);
       m.layout = r.mode;
       m.layoutVer = R.layout.ENGINE;
