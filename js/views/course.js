@@ -411,6 +411,12 @@
       h('span.resume-play', R.icon('play', 20), 'Réviser'));
   }
 
+  /** Entrée de « Remettre le plan en ordre » (js/plandrill.js), sous la carte du plan */
+  function drillEntry(scope) {
+    const b = ui.btn('Remettre le plan en ordre', { variant: 'tonal', icon: 'swap' });
+    b.addEventListener('click', () => R.planDrill.open(scope, { origin: b }));
+    return h('div.pd-entry', b, h('span.pd-entry-t', 'Retrouve l’ordre des parties, puis vois pourquoi elles s’enchaînent.'));
+  }
   /** Carte du plan : un sommaire lisible (parties numérotées et leurs sous-parties), pas une miniature */
   /* heroTitle : intitulé déjà affiché en grand au-dessus ; s'il est celui de la racine du plan,
      la carte ne le répète pas (ni son résumé) et va droit aux parties */
@@ -511,6 +517,7 @@
         const layout = h('div.course-layout.course-scope');
         const reviewBase = '#/reviser/cours/' + course.id;
         if (st.reviewable || plan) layout.appendChild(h('div.deck', { class: plan ? '' : 'solo' }, plan ? planCard(plan, 'Plan du cours', course.title) : null, st.reviewable ? resumeCard({ courseId: course.id }, reviewBase) : null));
+        if (plan) layout.appendChild(drillEntry({ courseId: course.id }));
 
         if (planned) {
           const stored = readOpen(course.id);
@@ -631,6 +638,7 @@
         const ctx = { open: readOpen(course.id) || new Set(items.filter((x) => x.folder).map((x) => x.folder.id)), rerender: draw, sub: true };
         const layout = h('div.course-layout.course-scope');
         if (st.reviewable || plan) layout.appendChild(h('div.deck', { class: plan ? '' : 'solo' }, plan ? planCard(plan, 'Plan ' + KIND_OF[f.kind], f.title) : null, st.reviewable ? resumeCard({ folderId: f.id }, '#/reviser/dossier/' + f.id) : null));
+        if (plan) layout.appendChild(drillEntry({ courseId: course.id, folderId: f.id }));
 
         const body = items.length
           ? (items.some((x) => x.folder) ? levelBlocks(course.id, f.id, ctx) : unitList(course.id, f.id, draw, 'roomy'))

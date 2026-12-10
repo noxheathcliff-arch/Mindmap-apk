@@ -2661,6 +2661,7 @@
       add('tidy', 'Ranger la carte', () => tidy(), 'R', 'vt-edit');
       add('fit', 'Ajuster à l’écran', () => fit(), 'F');
       ed._maskBtn = add('eyeOff', 'Carte à trous (révision)', () => toggleMask(), 'H');
+      if (map.role === 'plan') add('swap', 'Remettre le plan en ordre', (e) => R.planDrill.open({ map }, { origin: e.currentTarget }));
       t.appendChild(h('div.vt-sep'));
       add('zoomIn', 'Zoom avant', () => zoomTo(st.view.k * 1.25), '+');
       t.appendChild(zoomLabel);
@@ -2712,8 +2713,9 @@
         ] : [
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
           { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
+          map.role === 'plan' ? { icon: 'swap', label: 'Ordre', act: (b) => R.planDrill.open({ map }, { origin: b }), tip: 'Remettre le plan en ordre' } : null,
           { icon: 'lockOpen', label: 'Modifier', act: () => S.setReadOnly(map.id, false), tip: 'Autoriser les modifications' },
-        ];
+        ].filter(Boolean);
       }
       else if (st.selEdge) items = edgeItems() || [];
       else if (n && st.sel.size === 1) {
@@ -2735,7 +2737,7 @@
       } else {
         items = [
           { icon: 'plus', label: 'Nœud', act: addFreeCenter },
-          { icon: 'tidy', label: 'Ranger', act: tidy },
+          map.role === 'plan' ? { icon: 'swap', label: 'Ordre', act: (b) => R.planDrill.open({ map }, { origin: b }), tip: 'Remettre le plan en ordre' } : { icon: 'tidy', label: 'Ranger', act: tidy },
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
           { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
           { icon: 'undo', label: 'Annuler', act: undo, id: 'undo' },
@@ -3555,6 +3557,7 @@
           ro() ? null : { label: 'Ranger la carte', icon: 'tidy', hint: 'R', onClick: tidy },
           { label: 'Ajuster à l’écran', icon: 'fit', hint: 'F', onClick: () => fit() },
           { label: st.masked ? 'Quitter la carte à trous' : 'Carte à trous', icon: 'eyeOff', hint: 'H', onClick: toggleMask },
+          map.role === 'plan' ? { label: 'Remettre le plan en ordre', icon: 'swap', onClick: () => R.planDrill.open({ map }) } : null,
           ro() ? { divider: true } : null,
           ro() ? { label: 'Autoriser les modifications', icon: 'lockOpen', onClick: () => S.setReadOnly(map.id, false) } : null,
         ].filter(Boolean), { align: 'start' });
