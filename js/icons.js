@@ -39,7 +39,7 @@
     gridSmall: '<rect x="3.5" y="3.5" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="3.5" width="4.5" height="4.5" rx="1"/><rect x="16" y="3.5" width="4.5" height="4.5" rx="1"/><rect x="3.5" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="16" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="3.5" y="16" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="16" width="4.5" height="4.5" rx="1"/><rect x="16" y="16" width="4.5" height="4.5" rx="1"/>',
     carousel: '<rect x="6.5" y="5" width="11" height="14" rx="2"/><path d="M3 7.5v9M21 7.5v9"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.5"/>',
-    outline: '<path d="M4 5h16M8 10h12M8 15h12M12 20h8"/><path d="M4 10v10" />',
+    outline: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>', /* lucide « network » (ISC) : un plan = un organigramme */
     folder: '<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5H10l2 2.5h6.5a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
     flame: '<path d="M12 21c4 0 6.5-2.6 6.5-6.3 0-3.7-2.8-5.7-3.8-9.2-.3-1-1.6-1.2-2.1-.3-.7 1.3-.6 2.8-1.8 3.9-.5-1-1.1-1.4-1.7-1.6-.6-.2-1.2.3-1.2.9C7.9 11 5.5 12.3 5.5 15c0 3.6 2.5 6 6.5 6z"/>',
     play: '<path d="M8 5.5v13a1 1 0 0 0 1.5.8l10-6.5a1 1 0 0 0 0-1.6l-10-6.5A1 1 0 0 0 8 5.5z"/>',

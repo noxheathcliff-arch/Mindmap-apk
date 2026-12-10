@@ -2106,5 +2106,11 @@ a.resume:active { transform: none; }
 /* Grilles en mode édition : ⋮ en coin, le titre garde toute la largeur */
 .bd-grille > .bd-head, .bd-mini > .bd-head, .bd-carrousel > .bd-head { position: relative; }
 .bd-grille .bd-tools, .bd-mini .bd-tools, .bd-carrousel .bd-tools { position: absolute; top: 2px; right: 0; }
-.bd-grille .bd-tools ~ *, .bd-grille > .bd-head:has(.bd-tools) .bd-label { padding-right: 28px; }
-.bd-mini > .bd-head:has(.bd-tools) .bd-title, .bd-carrousel > .bd-head:has(.bd-tools) .bd-label { padding-right: 28px; }
+.bd-grille > .bd-head:has(.bd-more) .bd-label { padding-right: 28px; }
+.bd-mini > .bd-head:has(.bd-more) .bd-title, .bd-carrousel > .bd-head:has(.bd-more) .bd-label { padding-right: 28px; }
+/* v4.4.2 — bento : une carte prend toute la ligne, la feuille s'étale */
+.bd-row .bd-sheet.has-thumb { flex-direction: row; align-items: center; }
+.bd-row .bd-sheet.has-thumb .bd-thumb { width: 112px; height: 72px; }
+.bd-w-mini .bd-row .bd-sheet.has-thumb .bd-thumb { width: 72px; height: 48px; }
+/* ⋮ toujours dans le coin haut-droit, comme sur les dossiers */
+.bd-item > .bd-more { top: 4px; translate: none; }

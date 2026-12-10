@@ -423,22 +423,31 @@
   function bdGrid(courseId, folderId, ctx, layout) {
     const { items, plan } = S.unitsIn(courseId, folderId);
     const f = folderId && S.folder(folderId);
-    const folders = items.filter((x) => x.folder), maps = items.filter((x) => !x.folder);
-    const out = h('div.bd-grid-wrap');
+    const out = h('div.bd-grid-wrap', { class: 'bd-w-' + layout });
     if (plan) out.appendChild(h('div.bd-stack.top', planSheet(plan, f, ctx)));
-    if (folders.length) {
-      const grid = h('div.bd-grid', { class: 'bd-g-' + layout, role: 'list' }, folders.map((x, i) => h('div.bd-cell', { role: 'listitem' }, divider(x.folder, i, ctx, 0, layout))));
+    // Bento : l'ordre du cours est gardé. Les dossiers qui se suivent forment une grille ;
+    // une carte (Introduction, Conclusion…) prend toute la ligne, comme le plan.
+    let run = [], nf = 0;
+    const flush = () => {
+      if (!run.length) return;
+      const grid = h('div.bd-grid', { class: 'bd-g-' + layout, role: 'list' }, run.map((x) => h('div.bd-cell', { role: 'listitem' }, divider(x.folder, nf++, ctx, 0, layout))));
       out.appendChild(grid);
-      if (layout === 'carrousel' && folders.length > 1) {
-        const dots = h('div.bd-dots', { 'aria-hidden': 'true' }, folders.map((_, i) => h('span', { class: i ? '' : 'on' })));
+      if (layout === 'carrousel' && run.length > 1) {
+        const dots = h('div.bd-dots', { 'aria-hidden': 'true' }, run.map((_, i) => h('span', { class: i ? '' : 'on' })));
         grid.addEventListener('scroll', () => {
           const k = Math.round(grid.scrollLeft / Math.max(1, grid.firstChild.offsetWidth));
           dots.querySelectorAll('span').forEach((d, j) => d.classList.toggle('on', j === k));
         }, { passive: true });
         out.appendChild(dots);
       }
+      run = [];
+    };
+    for (const x of items) {
+      if (x.folder) { run.push(x); continue; }
+      flush();
+      out.appendChild(h('div.bd-stack.top.bd-row', mapSheet(x.map, ctx, true)));
     }
-    if (maps.length) out.appendChild(h('div.bd-grid.bd-sheets', { class: layout === 'mini' ? 'bd-g-mini' : 'bd-g-grille' }, maps.map((x) => mapSheet(x.map, ctx, layout !== 'mini'))));
+    flush();
     return out;
   }
 
