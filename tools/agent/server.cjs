@@ -72,7 +72,7 @@ async function settle() { await page.waitForTimeout(120); }
 
 /* Ce que l'agent voit = ce que l'utilisateur recevra : un navigateur neuf (stockage vide) recharge
    le cours livré, ouvre la carte et compare positions, tailles, liens et diagnostic. */
-const SIG = () => { const m = R.agentHook.map; return JSON.stringify([m.nodes.map((n) => [n.id, Math.round(n.x), Math.round(n.y), n.w, n.h, n.title]), m.edges.map((e) => [e.id, e.from, e.to, e.kind, !!e.wasTree, e.label || '', e.bend || 0]), !!m.arranged, m.linkVer || 0]); };
+const SIG = () => { const m = R.agentHook.map; return JSON.stringify([m.nodes.map((n) => [n.id, Math.round(n.x), Math.round(n.y), n.w, n.h, n.title]), m.edges.map((e) => [e.id, e.from, e.to, e.kind, !!e.wasTree, e.label || '', e.bend || 0, e.a1 || 0, e.a2 || 0]), !!m.arranged, m.linkVer || 0]); };
 async function verify(id) {
   const a = await page.evaluate(SIG);
   const c2 = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
@@ -103,7 +103,7 @@ const C = {
   async verif() { return verify(await page.evaluate(() => R.agentHook.map.id)); },
   mv: (id, x, y) => ev('mv', id, x, y), mvt: (id, dx, dy) => ev('mvt', id, dx, dy), at: (id, x, y, t) => ev('at', id, x, y, !!t),
   ttl: (id, ...t) => ev('ttl', id, t.join(' ')), note: (id, ...t) => ev('note', id, t.join(' ')), lbl: (id, ...t) => ev('lbl', id, t.join(' ')),
-  w: (id, px) => ev('w', id, px), bend: (id, x, y) => ev('bend', id, x, y), flip: (id) => ev('flip', id),
+  w: (id, px) => ev('w', id, px), bend: (id, x, y) => ev('bend', id, x, y), flip: (id) => ev('flip', id), ebox: (id) => ev('ebox', id), anc: (id, end, side, t) => ev('anc', id, end, side, t),
   sty: (id, ...kv) => ev('sty', id, Object.fromEntries(kv.map((s) => s.split('=')))),
   add: (p, t, l, x, y, type) => ev('add', p, t, l, x ?? null, y ?? null, type), link: (a, b, l) => ev('link', a, b, l), del: (id) => ev('del', id),
   mol: (rx, ry, st, root) => ev('mol', rx ?? 330, ry ?? 190, st ?? -90, root), relax: (g) => ev('relax', g),

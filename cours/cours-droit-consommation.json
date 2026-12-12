@@ -708,16 +708,16 @@
      "type": "citation",
      "title": "« Nous sommes tous des consommateurs »",
      "note": "Maxime populaire attribuée au président américain **John Kennedy**. À partir d'elle, on pourrait définir le consommateur comme ==le roi du système « production, distribution et consommation ».==",
-     "x": -240.9,
-     "y": -155.7
+     "x": -314,
+     "y": -202
     },
     {
      "id": "n3",
      "type": "idee",
      "title": "Chacun est consommateur pour certains actes et professionnel pour d'autres",
      "note": "Toute personne physique prend, en de multiples occasions et pratiquement chaque jour, la qualité de consommateur, même si elle exerce par ailleurs une activité professionnelle. ==Tout individu, quel que soit son statut social, est un consommateur potentiel.==",
-     "x": -474.2,
-     "y": -305.2
+     "x": -548,
+     "y": -351
     },
     {
      "id": "n4",
@@ -725,7 +725,7 @@
      "title": "Art. 1er de la loi n° 2016-412 : toute personne qui achète ou utilise",
      "note": "Après plusieurs hésitations et tâtonnements sémantiques, la loi ivoirienne définit le consommateur comme :\n\n« Toute personne qui :\n- achète ou offre d'acheter des biens ou services pour des raisons autres que la revente ou l'utilisation à des fins de production, de fabrication, de fourniture de technologies ou de prestations de services ;\n- reçoit ou utilise des biens ou des services pour lesquels il y a déjà eu un paiement ou une promesse de paiement, ou tout autre système de paiement différé. »\n\nL'article vise ainsi ==deux catégories de consommateurs.==",
      "x": 40,
-     "y": -218.1,
+     "y": -291,
      "logic": "ou"
     },
     {
@@ -733,48 +733,48 @@
      "type": "idee",
      "title": "Celui qui se procure biens ou services dans un but non professionnel",
      "note": "Première catégorie : celui qui achète ou offre d'acheter, pour d'autres raisons que la revente ou la production. Les biens et services lui sont généralement fournis par un professionnel.",
-     "x": -130.8,
-     "y": -402.5
+     "x": -131,
+     "y": -476
     },
     {
      "id": "n6",
      "type": "idee",
      "title": "Celui qui reçoit ou utilise des biens ou services payés ou promis au paiement",
      "note": "Deuxième catégorie : celui qui utilise les biens et services. Le consommateur qui se procure un bien est souvent celui qui l'utilise, ==mais il n'en est pas toujours ainsi.==",
-     "x": 210.8,
-     "y": -402.5
+     "x": 211,
+     "y": -476
     },
     {
      "id": "n7",
      "type": "idee",
      "title": "Les tiers utilisateurs approuvés par l'acheteur",
      "note": "L'article 1er précise que la définition inclut tout utilisateur de technologies, de biens et services autre que la personne qui les a achetés ou en paie le prix, lorsque cette utilisation est approuvée par l'acheteur. Ces tiers utilisateurs sont eux aussi des consommateurs, ==bien qu'un peu en marge d'un droit encore enchaîné au contrat.==",
-     "x": 296.2,
-     "y": -586.2
+     "x": 296,
+     "y": -660
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "La famille qui utilise le bien acheté par l'un de ses membres",
      "note": "Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs.",
-     "x": 417.5,
-     "y": -860.6
+     "x": 418,
+     "y": -934
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "La consommation, dernier stade du processus économique",
      "note": "La consommation forme le dernier stade du processus économique. ==Elle se distingue de la production et de la distribution==, situées aux stades antérieurs, qui consistent à recueillir, transformer et répartir les richesses. Agir dans un but non professionnel revient à agir pour un usage personnel ou familial.",
-     "x": 320.9,
-     "y": -154.2
+     "x": 394,
+     "y": -191
     },
     {
      "id": "n10",
      "type": "definition",
      "title": "Consommateur",
      "note": "Une ==personne qui contracte en vue de satisfaire ses besoins d'ordre personnel ou familial.==",
-     "x": 646.7,
-     "y": -310.6,
+     "x": 720,
+     "y": -347,
      "w": 150
     },
     {
@@ -839,8 +839,8 @@
      "type": "notion",
      "title": "Les textes s'appliquent-ils aux actes mixtes ?",
      "note": "Second problème : l'application des textes du droit de la consommation aux **actes mixtes**, comme l'acquisition d'une voiture par une personne qui s'en sert à la fois pour elle et pour son métier. ==La question reste posée sans réponse.== Le cours n'en dit pas plus.",
-     "x": -45.4,
-     "y": 202.2
+     "x": 3,
+     "y": 222
     },
     {
      "id": "n19",
@@ -856,16 +856,16 @@
      "type": "idee",
      "title": "Une application réservée aux relations entre consommateurs et professionnels",
      "note": "Premier critère : la règle ne s'applique qu'aux relations entre consommateurs et professionnels. Elle ne régit ni les relations entre particuliers ni les relations entre professionnels.",
-     "x": -574.1,
-     "y": 340.9
+     "x": -478,
+     "y": 341
     },
     {
      "id": "n21",
      "type": "idee",
      "title": "Un but : protéger le consommateur contre son ignorance et sa versatilité",
      "note": "Second critère : la règle a pour but de protéger le consommateur contre son **ignorance** et sa **versatilité**. On retrouve la versatilité involontaire du consommateur courtisé, décrite dans l'introduction.",
-     "x": -755.9,
-     "y": 171.1,
+     "x": -769,
+     "y": 335,
      "w": 278
     },
     {
@@ -884,7 +884,11 @@
      "to": "n2",
      "kind": "link",
      "wasTree": true,
-     "label": "part de la formule"
+     "label": "part de la formule",
+     "a1": {
+      "s": "t",
+      "t": 0.14
+     }
     },
     {
      "id": "e2",
@@ -942,7 +946,11 @@
      "to": "n9",
      "kind": "link",
      "wasTree": true,
-     "label": "repose sur"
+     "label": "repose sur",
+     "a1": {
+      "s": "t",
+      "t": 0.87
+     }
     },
     {
      "id": "e9",
@@ -1024,7 +1032,11 @@
      "to": "n19",
      "kind": "link",
      "wasTree": true,
-     "label": "en délimite le cœur par"
+     "label": "en délimite le cœur par",
+     "a1": {
+      "s": "b",
+      "t": 0.1
+     }
     },
     {
      "id": "e19",
@@ -1042,7 +1054,11 @@
      "kind": "link",
      "wasTree": true,
      "label": "tiennent à :",
-     "group": "fn19"
+     "group": "fn19",
+     "a2": {
+      "s": "r",
+      "t": 0.5
+     }
     },
     {
      "id": "e21",
@@ -1050,7 +1066,11 @@
      "to": "n22",
      "kind": "link",
      "wasTree": true,
-     "label": "se résume ainsi :"
+     "label": "se résume ainsi :",
+     "a1": {
+      "s": "l",
+      "t": 0.26
+     }
     },
     {
      "id": "l1",

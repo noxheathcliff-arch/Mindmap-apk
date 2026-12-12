@@ -116,6 +116,15 @@
   AG.w = (id, px) => edit(() => { const n = node(id); if (+px) n.w = +px; else delete n.w; });
   AG.sty = (id, kv) => edit(() => { const n = node(id); for (const [k, v] of Object.entries(kv)) { if (v === '' || v == null) delete n[k]; else n[k] = /^-?\d+(\.\d+)?$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v; } });
   AG.bend = (id, x, y) => edit(() => { const e = edge(id); if (x === 'x' || x == null) delete e.bend; else e.bend = { x: +x, y: +y }; delete e.via; });
+  /** ancre d'un bout de lien : end a1|a2, side t|r|b|l (x = auto), t 0..1 le long du côté */
+  AG.anc = (id, end, side, t = 0.5) => edit(() => { const e = edge(id); if (side === 'x' || side == null) delete e[end]; else e[end] = { s: side, t: +t }; });
+  /** position écran (centre) d'un lien : libellé ou zone de clic ; 'a1'/'a2' = poignées du lien sélectionné */
+  AG.ebox = (id) => {
+    const c = (el) => { const r = el.getBoundingClientRect(); return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2), Math.round(r.width), Math.round(r.height)]; };
+    if (id === 'a1' || id === 'a2') { const el = document.querySelector('.eh-' + id); return el && el.getClientRects().length ? c(el).join(' ') : 'aucune'; }
+    const els = [...document.querySelectorAll('[data-edge="' + id + '"]')].filter((x) => x.getClientRects().length);
+    return els.length ? els.map((x) => x.className.baseVal != null ? 'trait ' + c(x).join(' ') : 'libellé ' + c(x).join(' ')).join(' | ') : 'invisible';
+  };
   AG.flip = (id) => edit(() => { const e = edge(id); [e.from, e.to] = [e.to, e.from]; });
   AG.add = (parent, title, label, cx, cy, type) => {
     let nid;
