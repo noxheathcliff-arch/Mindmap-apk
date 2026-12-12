@@ -931,7 +931,7 @@
   /* ------------------------------------------------------------------ */
   /* Cours livrés avec l'app : ajoutés chez tous, et remplacent l'ancienne version du même cours.
      Changer `rev` à chaque nouvelle version du fichier. */
-  const BUNDLED = [{ key: 'conso', rev: 4, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' }];
+  const BUNDLED = [{ key: 'conso', rev: 5, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' }];
   const sameTitle = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
   // l'ancien cours d'entraînement au rangement est retiré, une seule fois
   function dropAtelier() {

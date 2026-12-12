@@ -716,8 +716,8 @@
      "type": "idee",
      "title": "Chacun est consommateur pour certains actes et professionnel pour d'autres",
      "note": "Toute personne physique prend, en de multiples occasions et pratiquement chaque jour, la qualité de consommateur, même si elle exerce par ailleurs une activité professionnelle. ==Tout individu, quel que soit son statut social, est un consommateur potentiel.==",
-     "x": -548,
-     "y": -351
+     "x": -565,
+     "y": -418
     },
     {
      "id": "n4",
@@ -733,32 +733,32 @@
      "type": "idee",
      "title": "Celui qui se procure biens ou services dans un but non professionnel",
      "note": "Première catégorie : celui qui achète ou offre d'acheter, pour d'autres raisons que la revente ou la production. Les biens et services lui sont généralement fournis par un professionnel.",
-     "x": -131,
-     "y": -476
+     "x": -173,
+     "y": -551
     },
     {
      "id": "n6",
      "type": "idee",
      "title": "Celui qui reçoit ou utilise des biens ou services payés ou promis au paiement",
      "note": "Deuxième catégorie : celui qui utilise les biens et services. Le consommateur qui se procure un bien est souvent celui qui l'utilise, ==mais il n'en est pas toujours ainsi.==",
-     "x": 211,
-     "y": -476
+     "x": 261,
+     "y": -551
     },
     {
      "id": "n7",
      "type": "idee",
      "title": "Les tiers utilisateurs approuvés par l'acheteur",
      "note": "L'article 1er précise que la définition inclut tout utilisateur de technologies, de biens et services autre que la personne qui les a achetés ou en paie le prix, lorsque cette utilisation est approuvée par l'acheteur. Ces tiers utilisateurs sont eux aussi des consommateurs, ==bien qu'un peu en marge d'un droit encore enchaîné au contrat.==",
-     "x": 296,
-     "y": -660
+     "x": 346,
+     "y": -735
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "La famille qui utilise le bien acheté par l'un de ses membres",
      "note": "Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs.",
-     "x": 418,
-     "y": -934
+     "x": 468,
+     "y": -1009
     },
     {
      "id": "n9",
@@ -814,16 +814,16 @@
      "type": "idee",
      "title": "Les personnes morales de droit privé à activité non professionnelle",
      "note": "Règle écartée : le consommateur est par principe une personne physique. Il peut arriver que certaines personnes morales de droit privé, ayant une activité non professionnelle, ==prennent la qualité de consommateur.==",
-     "x": 836.7,
-     "y": 581.1
+     "x": 575,
+     "y": 477
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "Associations sans but lucratif, syndicats de copropriétaires, voire partis politiques",
      "note": "Ces groupements n'exercent pas d'activité professionnelle et peuvent donc être traités en consommateurs.",
-     "x": 1081.1,
-     "y": 780.6,
+     "x": 820,
+     "y": 676,
      "w": 278
     },
     {
@@ -831,8 +831,8 @@
      "type": "idee",
      "title": "Les règles non réservées aux personnes physiques, comme l'abus de faiblesse",
      "note": "Ces personnes morales peuvent certainement bénéficier des règles protectrices qui ne sont pas exclusivement réservées aux personnes physiques. Exemple donné : les dispositions relatives à l'**abus de faiblesse**.",
-     "x": 727.7,
-     "y": 883.1
+     "x": 466,
+     "y": 779
     },
     {
      "id": "n18",
@@ -856,16 +856,16 @@
      "type": "idee",
      "title": "Une application réservée aux relations entre consommateurs et professionnels",
      "note": "Premier critère : la règle ne s'applique qu'aux relations entre consommateurs et professionnels. Elle ne régit ni les relations entre particuliers ni les relations entre professionnels.",
-     "x": -478,
-     "y": 341
+     "x": -339,
+     "y": 411
     },
     {
      "id": "n21",
      "type": "idee",
      "title": "Un but : protéger le consommateur contre son ignorance et sa versatilité",
      "note": "Second critère : la règle a pour but de protéger le consommateur contre son **ignorance** et sa **versatilité**. On retrouve la versatilité involontaire du consommateur courtisé, décrite dans l'introduction.",
-     "x": -769,
-     "y": 335,
+     "x": -638,
+     "y": 405,
      "w": 278
     },
     {
@@ -896,7 +896,15 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "ce qui suggère que"
+     "label": "ce qui suggère que",
+     "a1": {
+      "s": "t",
+      "t": 0.13
+     },
+     "a2": {
+      "s": "b",
+      "t": 0.82
+     }
     },
     {
      "id": "e3",
