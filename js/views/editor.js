@@ -57,7 +57,7 @@
       revealed: new Set(),
       holes: null,           // carte à trous : { order, set, grade, only, cur, pending }
       steps: null,           // pas à pas : { order, i, timer } — seuls les i premiers nœuds existent
-      start: null,           // repère de départ à l'ouverture : { root, first }
+      guide: null,           // fil de lecture : { from, to, start, edge } (recalculé à chaque rendu)
       undo: [], redo: [],
       coalesce: null, coalesceAt: 0,
       mode: startMode(route),
@@ -116,7 +116,12 @@
     const vtool = buildVToolbar();
     const coach = h('div.coach', { hidden: true });
     const planHost = h('div.plan-host', { hidden: true });
-    const stage = h('div.ed-stage', canvas, vtool, ctxBar, banner, coach, planHost);
+    // fil de lecture : quand le nœud à lire ensuite est hors de l'écran, une pastille au bord
+    // pointe vers lui ; la toucher y mène
+    const guidePin = h('button.guide-pin', { type: 'button', hidden: true, 'aria-label': 'Aller au nœud suivant à lire', onclick: (e) => { e.stopPropagation(); if (st.guide && st.guide.start && !st.sel.size) { const to = st.guide.to; focusHole(to); } else guideNext(); } },
+      h('span.guide-pin-arrow', R.icon('arrowUp', 18)), h('span.guide-pin-l'));
+    guidePin.addEventListener('pointerdown', (e) => e.stopPropagation());
+    const stage = h('div.ed-stage', canvas, vtool, ctxBar, banner, coach, planHost, guidePin);
 
     const pane = h('aside.pane', { 'aria-label': 'Note du nœud' });
     const paneHandle = h('div.sheet-handle', { 'aria-hidden': 'true' }, h('span'));
@@ -285,6 +290,7 @@
       canvas.classList.toggle('far', k < 0.45);
       zoomLabel.textContent = Math.round(k * 100) + ' %';
       positionCtx();
+      positionGuide();
       saveViewport();
     }
     function zoomAt(cx, cy, factor) {
@@ -530,13 +536,14 @@
       el.classList.toggle('hole-ko', !!HS && HS.grade.get(n.id) === 'ko');
       el.classList.toggle('step-cur', !!st.steps && st.steps.i < st.steps.order.length && st.steps.order[st.steps.i - 1] === n.id);
       {
-        const on = !!st.start && st.start.root === n.id;
-        el.classList.toggle('start-root', on);
-        const tag = el.querySelector(':scope > .node-start');
-        if (on && !tag) el.appendChild(h('span.node-start', { 'aria-hidden': 'true' }, 'Départ'));
-        else if (!on && tag) tag.remove();
+        const G = st.guide;
+        const chip = !G ? '' : G.start && G.from === n.id ? 'Départ' : G.to === n.id ? 'Ensuite' : !G.to && G.from === n.id ? 'Fin' : '';
+        el.classList.toggle('start-root', !!G && G.start && G.from === n.id);
+        el.classList.toggle('guide-next', !!G && G.to === n.id);
+        let tag = el.querySelector(':scope > .node-start');
+        if (chip && !tag) { tag = h('span.node-start', { 'aria-hidden': 'true' }); el.appendChild(tag); }
+        if (tag) { if (chip) tag.textContent = chip; else tag.remove(); }
       }
-      el.classList.toggle('start-first', !!st.start && st.start.first === n.id);
       el.setAttribute('aria-selected', String(st.sel.has(n.id)));
       el.setAttribute('aria-label', `${ctx.kicker && T.rank ? ctx.kicker : T.label} : ${n.title || 'Sans titre'}`);
       el.style.transform = `translate(${n.x}px, ${n.y}px)`;
@@ -546,6 +553,7 @@
     function render() {
       if (st.destroyed) return;
       const hidden = hiddenNow();
+      st.guide = guideNow();
       // hiérarchie réelle ou dérivée des renvois (S.hierarchy) : repli, racine, numéros
       const H = S.hierarchy(map);
       const parents = H.parent;
@@ -613,6 +621,7 @@
       paintLinkPreview();
       canvas.classList.toggle('is-masked', st.masked);
       canvas.classList.toggle('is-steps', !!st.steps);
+      positionGuide();
       if (ed._stepsBtn) ed._stepsBtn.classList.toggle('on', !!st.steps);
       canvas.classList.toggle('is-rb', !!st.rb);
       if (st.rb) paintTray();
@@ -1346,7 +1355,7 @@
         rec.path.setAttribute('d', c.d);
         rec.hit.setAttribute('d', c.d);
         rec.path.setAttribute('class', jn ? `edge k-join branch${sel ? ' sel' : ''}${related ? ' rel' : ''}`
-          : `edge k-${e.kind}${spine(e.from, e.kind)}${deco(e.from, e.to, e.kind)}${bundle ? ' branch' : ''}${sel ? ' sel' : ''}${related ? ' rel' : ''}${st.start && e.from === st.start.root && e.to === st.start.first ? ' start-path' : ''}`);
+          : `edge k-${e.kind}${spine(e.from, e.kind)}${deco(e.from, e.to, e.kind)}${bundle ? ' branch' : ''}${sel ? ' sel' : ''}${related ? ' rel' : ''}${st.guide && e.to === st.guide.to && e.id === st.guide.edge ? ' start-path' : ''}`);
         if (e.kind === 'tree' && hueOf(e.to) != null) rec.path.style.setProperty('--bh', hueOf(e.to));
         paintEdgeStyle(rec, e, sel);
         if (jn) { rec.path.removeAttribute('marker-end'); rec.path.removeAttribute('marker-start'); }
@@ -2910,6 +2919,7 @@
         const kids = n && st.sel.size === 1 ? S.childrenOf(map, n.id).length : 0;
         items = n && st.sel.size === 1 ? [
           { icon: 'note', label: 'Note', act: () => openPane(false), on: !!n.note.trim() },
+          st.guide && st.guide.to ? { icon: 'chevronRight', label: 'Ensuite', act: guideNext, tip: 'Aller au nœud suivant à lire' } : null,
           kids ? { icon: n.collapsed ? 'expand' : 'collapse', label: n.collapsed ? 'Déplier' : 'Replier', act: () => toggleCollapse(n.id) } : null,
           { icon: 'target', label: 'Centrer', act: () => centerOn(n.id) },
           { icon: 'more', label: 'Plus', act: (b) => nodeMenu(b, n) },
@@ -3215,7 +3225,6 @@
       if (st.masked) toggleMask();
       if (st.rb) toggleRebuild();
       if (st.linking) stopLinking();
-      clearStart();
       select(null); closePaneIfOverlay();
       const order = stepOrder();
       if (!order.length) return;
@@ -3255,22 +3264,68 @@
       stepBy(-P.order.length);
     }
 
-    /* Repère de départ : à l'ouverture, la racine est signalée (« Départ ») et le lien vers la
-       première branche (n° 1) s'anime dans le sens de lecture. Disparaît au premier geste. */
-    function showStart() {
-      const root = S.roots(map)[0];
-      if (!root) return;
-      const first = S.courseKids(map, root.id).find((k) => !S.hiddenSet(map).has(k.id));
-      st.start = { root: root.id, first: first ? first.id : null };
-      render();
-      st.start.timer = setTimeout(clearStart, 6000);
-      canvas.addEventListener('pointerdown', clearStart, { once: true });
+    /* Fil de lecture : sans sélection, la racine porte « Départ » et le chemin vers la première
+       branche s'anime ; un nœud sélectionné montre le suivant à lire (« Ensuite »), dans l'ordre
+       du cours. Permanent : il avance avec la sélection. « Fin » sur le dernier nœud. */
+    function guideNow() {
+      if (st.steps || st.masked || st.rb || st.linking || st.mode !== 'map' || map.nodes.length < 3) return null;
+      const order = stepOrder();
+      if (!order.length) return null;
+      let from, to, start = false;
+      if (st.primary && st.sel.size === 1 && order.includes(st.primary)) {
+        from = st.primary; to = order[order.indexOf(st.primary) + 1] || null;
+      } else if (!st.sel.size) {
+        from = order[0]; to = order[1] || null; start = true;
+      } else return null;
+      const pe = to && S.parentEdge(map, to);
+      return { from, to, start, edge: pe ? pe.id : null };
     }
-    function clearStart() {
-      if (!st.start) return;
-      clearTimeout(st.start.timer);
-      st.start = null;
-      if (!st.destroyed) render();
+    function positionGuide() {
+      const G = st.guide, n = G && G.to && S.node(map, G.to);
+      if (!n || st.editing) { guidePin.hidden = true; return; }
+      const { x, y, k } = st.view, sz = size(n);
+      const c = canvas.getBoundingClientRect(), r = visibleRect();
+      const bar = bottomBar.getBoundingClientRect();
+      const bot = bar.height && bar.top > c.top ? Math.min(r.h, bar.top - c.top) : r.h;
+      const top = 64, m = 12;
+      const x0 = n.x * k + x, y0 = n.y * k + y, x1 = x0 + sz.w * k, y1 = y0 + sz.h * k;
+      if (x1 > 48 && x0 < r.w - 48 && y1 > top + 24 && y0 < bot - 24) { guidePin.hidden = true; return; }
+      const cx = r.w / 2, cy = (top + bot) / 2, tx = (x0 + x1) / 2, ty = (y0 + y1) / 2;
+      const dx = tx - cx, dy = ty - cy;
+      const pw = 112, ph = 40;
+      const sx = dx ? ((dx > 0 ? r.w - m - pw / 2 : m + pw / 2) - cx) / dx : Infinity;
+      const sy = dy ? ((dy > 0 ? bot - m - ph / 2 : top + ph / 2) - cy) / dy : Infinity;
+      const t = Math.min(Math.abs(sx), Math.abs(sy));
+      guidePin.hidden = false;
+      guidePin.querySelector('.guide-pin-l').textContent = 'Ensuite';
+      let px = cx + dx * t - pw / 2, py = cy + dy * t - ph / 2;
+      // jamais sur un nœud visible : la pastille glisse le long de son bord jusqu'à une place libre
+      const hid = hiddenNow(), boxes = [];
+      for (const o of map.nodes) {
+        if (hid.has(o.id)) continue;
+        const os = size(o), ox = o.x * k + x, oy = o.y * k + y;
+        if (ox + os.w * k < 0 || ox > r.w || oy + os.h * k < top || oy > bot) continue;
+        boxes.push([ox - 6, oy - 6, ox + os.w * k + 6, oy + os.h * k + 6]);
+      }
+      const free = (qx, qy) => !boxes.some(([a0, b0, a1, b1]) => qx < a1 && qx + pw > a0 && qy < b1 && qy + ph > b0);
+      if (!free(px, py)) {
+        const vert = Math.abs(sx) <= Math.abs(sy); // collée à un bord gauche/droit : on glisse en hauteur
+        for (let d = 24; d < 600; d += 24) {
+          const c1 = vert ? [px, U.clamp(py + d, top, bot - m - ph)] : [U.clamp(px + d, m, r.w - m - pw), py];
+          const c2 = vert ? [px, U.clamp(py - d, top, bot - m - ph)] : [U.clamp(px - d, m, r.w - m - pw), py];
+          if (free(...c1)) { [px, py] = c1; break; }
+          if (free(...c2)) { [px, py] = c2; break; }
+        }
+      }
+      const ang = Math.atan2(ty - (py + ph / 2), tx - (px + pw / 2));
+      guidePin.style.transform = `translate(${px}px, ${py}px)`;
+      guidePin.querySelector('.guide-pin-arrow').style.rotate = `${ang * 180 / Math.PI + 90}deg`;
+    }
+    function guideNext() {
+      const G = st.guide;
+      if (!G || !G.to) return;
+      select(G.to);
+      focusHole(G.to);
     }
 
     /* Reconstruire la carte : la vraie carte reste en place (liens, libellés, disposition),
@@ -4947,7 +5002,7 @@
     st.ready = true;
     renderPane(true);
     // Mode agent (tools/agent) : accès direct à la carte ouverte, sans effet pour l'utilisateur.
-    R.agentHook = { map, st, mutate, render, renderEdges, fit, centerOn, size, applyView, tidy, setMode, select, undo, canvas, world, handMade, toggleSteps, stepBy, showStart };
+    R.agentHook = { map, st, mutate, render, renderEdges, fit, centerOn, size, applyView, tidy, setMode, select, undo, canvas, world, handMade, toggleSteps, stepBy, guideNext };
     // mesure et cadrage synchrones : la transition de page (View Transitions)
     // capture ainsi la carte déjà cadrée, sans saut à la frame suivante
     (() => {
@@ -5041,7 +5096,6 @@
         if (r0) { select(r0.id); centerOn(r0.id, { animate: false, minK: 1 }); }
         showCoach();
       }
-      if (!route.q.n && !route.q.new && !route.q.refaire && st.mode === 'map' && map.nodes.length > 2) setTimeout(() => { if (!st.destroyed && !st.steps && !st.masked && !st.rb) showStart(); }, 250);
       if (route.q.print && st.mode === 'plan') setTimeout(() => window.print(), 300);
       if (route.q.refaire && st.mode === 'map') setTimeout(toggleRebuild, 350);
       if (route.q.n || route.q.new || route.q.print || route.q.refaire) history.replaceState(null, '', '#/carte/' + map.id + (st.mode === 'plan' ? '/plan' : ''));
@@ -5063,7 +5117,6 @@
       dropHint();
       st.destroyed = true;
       if (st.steps) clearInterval(st.steps.timer);
-      if (st.start) clearTimeout(st.start.timer);
       releaseLook();
       if (sizeWatch) sizeWatch.disconnect();
       if (R.actions.chooseLayout === chooseLayout) R.actions.chooseLayout = null;

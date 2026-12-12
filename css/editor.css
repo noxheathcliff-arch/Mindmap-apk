@@ -1237,8 +1237,8 @@
   .mode-tip { animation: none; }
 }
 
-/* Repère de départ (ouverture) : la racine porte « Départ », le lien vers le n° 1 avance dans le
-   sens de lecture, la pastille 1 respire. Effacé au premier geste ou après 6 s. */
+/* Fil de lecture : « Départ » sur la racine sans sélection, « Ensuite » sur le nœud suivant à lire,
+   le lien qui y mène avance dans le sens de lecture. Permanent, suit la sélection. */
 .node.start-root { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px color-mix(in srgb, var(--primary) 55%, transparent); }
 .node-start {
   position: absolute; z-index: 3; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
@@ -1246,7 +1246,8 @@
   background: var(--primary); color: var(--on-primary); font: 700 12px/18px var(--font-plain);
   animation: start-in var(--dur-md) var(--ease-out) both;
 }
-.node.start-first .node-order { background: var(--primary); color: var(--on-primary); animation: start-pulse 1.2s var(--ease-out) 3; }
+.node.guide-next { outline: 2px dashed color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 5px; }
+.node.guide-next .node-order { background: var(--primary); color: var(--on-primary); animation: start-pulse 1.2s var(--ease-out) 2; }
 .edge.start-path { stroke: var(--primary) !important; stroke-width: 3; stroke-dasharray: 8 6; animation: start-flow .8s linear infinite; }
 @keyframes start-in { from { opacity: 0; transform: translate(-50%, 6px); } }
 @keyframes start-pulse { 50% { transform: scale(1.35); } }
@@ -1257,6 +1258,16 @@
 .is-steps .node:not(.step-cur) { transition: opacity var(--dur-md) var(--ease-out); }
 
 @media (prefers-reduced-motion: reduce) {
-  .node-start, .node.start-first .node-order { animation: none; }
+  .node-start, .node.guide-next .node-order { animation: none; }
   .edge.start-path { animation: none; stroke-dasharray: none; }
 }
+.guide-pin {
+  position: absolute; left: 0; top: 0; z-index: 5; width: 112px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1);
+  border: 0; border-radius: var(--shape-full); cursor: pointer;
+  background: var(--primary); color: var(--on-primary); font: 700 13px/1 var(--font-plain);
+  box-shadow: var(--elev-3);
+}
+.guide-pin[hidden] { display: none; }
+.guide-pin-arrow { display: inline-flex; transition: rotate var(--dur-md) var(--ease-out); }
+.page-editor[data-mode="plan"] .guide-pin { display: none; }
