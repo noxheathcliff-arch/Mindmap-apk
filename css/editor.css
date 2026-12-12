@@ -1271,3 +1271,30 @@
 .guide-pin[hidden] { display: none; }
 .guide-pin-arrow { display: inline-flex; transition: rotate var(--dur-md) var(--ease-out); }
 .page-editor[data-mode="plan"] .guide-pin { display: none; }
+
+/* Pas à pas : bandeau sur une ligne (mobile), ne gêne pas le déplacement de la carte */
+.ed-banner.slim { flex-wrap: nowrap; width: auto; max-width: calc(100% - 24px); border-radius: var(--shape-full); padding: var(--sp-2) var(--sp-4); pointer-events: none; white-space: nowrap; }
+.ed-banner.slim > span:not(.ic) { min-width: 0; }
+/* Pas à pas, fiche ouverte : ‹ i / n › dans l'en-tête */
+.step-nav { display: flex; align-items: center; gap: 2px; }
+.step-count { font: var(--label-l); font-variant-numeric: tabular-nums; color: var(--on-surface-variant); min-width: 4.5ch; text-align: center; }
+
+/* Visite de première ouverture (lecture seule) : bulle riche non modale + anneau sur le bouton */
+.page-editor { position: relative; }
+.tour-ring { position: absolute; z-index: 60; pointer-events: none; border-radius: var(--shape-full); box-shadow: 0 0 0 2.5px var(--tertiary), 0 0 0 7px color-mix(in srgb, var(--tertiary) 22%, transparent); animation: tour-pulse 1.8s var(--ease-out) infinite; }
+@keyframes tour-pulse { 0%, 100% { box-shadow: 0 0 0 2.5px var(--tertiary), 0 0 0 4px color-mix(in srgb, var(--tertiary) 30%, transparent); } 50% { box-shadow: 0 0 0 2.5px var(--tertiary), 0 0 0 10px color-mix(in srgb, var(--tertiary) 0%, transparent); } }
+.tour-tip { position: absolute; z-index: 61; width: min(312px, calc(100vw - 24px)); padding: var(--sp-3) var(--sp-2) var(--sp-1) var(--sp-4);
+  border-radius: var(--shape-m); background: var(--surface-container-high); color: var(--on-surface); box-shadow: var(--elev-3);
+  opacity: 0; transform: translateY(4px); }
+.tour-tip.in { opacity: 1; transform: none; transition: opacity var(--dur-sm) var(--ease-out), transform var(--dur-md) var(--ease-out); }
+.tour-tip::before { content: ''; position: absolute; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); left: calc(var(--ax, 50%) - 6px); }
+.tour-tip[data-side="top"]::before { top: -6px; }
+.tour-tip[data-side="bottom"]::before { bottom: -6px; }
+.tour-tip[data-side="left"]::before { left: -6px; top: calc(var(--ay, 50%) - 6px); }
+.tour-t { font: var(--title-s); padding-right: var(--sp-2); }
+.tour-d { font: var(--body-m); color: var(--on-surface-variant); margin-top: var(--sp-1); padding-right: var(--sp-2); }
+.tour-foot { display: flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-2); }
+.tour-n { font: var(--body-s); color: var(--on-surface-variant); margin-right: auto; font-variant-numeric: tabular-nums; }
+.tour-foot .btn { color: var(--primary); }
+.tour-foot .tour-next { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .tour-ring { animation: none; } .tour-tip.in { transition: none; } }

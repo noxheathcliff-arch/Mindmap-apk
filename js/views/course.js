@@ -97,6 +97,9 @@
       { label: 'Ranger dans…', icon: 'folder', onClick: () => R.actions.moveMap(m) },
       ...(inEditor || m.role === 'plan' ? [] : shiftItems(m.courseId, m.folderId, m.id)),
       { label: 'Réviser cette carte', icon: 'cards', onClick: () => R.app.go('#/reviser/carte/' + m.id) },
+      // préférence du cours (fiche ou carte d'abord) : modifiable d'ici, sans repasser par le cours
+      inEditor && S.course(m.courseId) && R.actions.courseStudy ? { label: ((c) => { const v = (c && c.study) || (S.data.settings.study !== 'ask' ? S.data.settings.study : null); return v === 'learn' ? 'Ouvrir d’abord : la fiche' : v === 'review' ? 'Ouvrir d’abord : la carte' : 'Fiche ou carte d’abord ?'; })(S.course(m.courseId)), icon: 'outline',
+        onClick: () => setTimeout(() => R.actions.courseStudy(S.course(m.courseId), anchor, { onPick: R.actions.onStudyPick }), 0) } : null,
       m.readOnly
         ? { label: 'Autoriser les modifications', icon: 'lockOpen', onClick: () => S.setReadOnly(m.id, false) }
         : { label: 'Lecture seule', icon: 'lock', onClick: () => { S.setReadOnly(m.id, true); ui.snack(`« ${m.title} » en lecture seule`, { action: 'Annuler', onAction: () => S.setReadOnly(m.id, false) }); } },

@@ -339,7 +339,7 @@
       courses: [],
       folders: [],
       maps: [],
-      settings: { theme: 'system', motion: 'system', onboarded: false, reviewLog: {}, paneOpen: true, sessionSize: 20, layoutFreeze: 1 },
+      settings: { theme: 'system', motion: 'system', onboarded: false, reviewLog: {}, paneOpen: true, sessionSize: 20, layoutFreeze: 1, roDefault: 1 },
     };
   }
 
@@ -630,6 +630,11 @@
       out.settings.layoutFreeze = +d.settings.layoutFreeze || 0;
       // à l'ouverture d'un cours : demander, ou toujours réviser / apprendre
       out.settings.study = STUDY.includes(d.settings.study) ? d.settings.study : 'ask';
+      // 1 : cartes existantes passées une fois en lecture seule (lecture seule par défaut)
+      out.settings.roDefault = +d.settings.roDefault || 0;
+      // aides déjà montrées une fois (visite de la lecture seule…) : on ne les remontre pas
+      const tp = d.settings.tips && typeof d.settings.tips === 'object' ? d.settings.tips : {};
+      out.settings.tips = Object.fromEntries(Object.entries(tp).filter(([k, v]) => /^[a-z-]{1,24}$/.test(k) && v === 1));
       out.settings.atelierOff = !!d.settings.atelierOff; // ancien cours « Atelier rangement » déjà retiré
       // cours livrés avec l'app : version déjà ajoutée, par cours
       const bd = d.settings.bundled && typeof d.settings.bundled === 'object' ? d.settings.bundled : {};
@@ -772,6 +777,8 @@
         // cartes importées jamais ouvertes (positions empilées) : rangées tout de suite (vignettes justes)
         let laid = false;
         // une fois : toute carte déjà en place est figée (faite main ou déjà rangée) ; seul « Ranger » la rend au moteur
+        // une fois : toutes les cartes passent en lecture seule (le cadenas les rouvre à l'écriture)
+        if (!this.data.settings.roDefault) { for (const m of this.data.maps) m.readOnly = true; this.data.settings.roDefault = 1; laid = true; }
         if (!this.data.settings.layoutFreeze) { this.freezeLayouts(this.data.maps); this.data.settings.layoutFreeze = 1; laid = true; }
         // plan rangé autrement qu'en pyramide (anciennes versions) : rangé à nouveau
         for (const m of this.data.maps) if (m.role === 'plan' && !m.layoutPick && m.layout !== 'down' && m.nodes.length && !m.arranged) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
@@ -874,11 +881,15 @@
       const c = this.course(courseId);
       return !!c && !c.study && this.data.settings.study === 'ask' && !studySession.has(courseId);
     },
-    setStudy(courseId, mode, { keep = false } = {}) {
+    /** réponse donnée en entrant dans un cours : retenue pour ce cours (plus de question ensuite) */
+    setStudy(courseId, mode, { once = false } = {}) {
       studySession.set(courseId, mode);
       const c = this.course(courseId);
-      if (keep && c) { c.study = mode; this.changed('settings'); }
+      if (c && !once && STUDY.includes(mode)) { c.study = mode; this.changed('settings'); }
     },
+    /** aide montrée une seule fois (visite guidée…) */
+    tipSeen(key) { return !!(this.data.settings.tips && this.data.settings.tips[key]); },
+    markTip(key) { (this.data.settings.tips ||= {})[key] = 1; this.changed('settings'); },
     /** choix du cours : 'review' | 'learn' | null (suivre les réglages) */
     setCourseStudy(courseId, mode) {
       const c = this.course(courseId);
@@ -1702,6 +1713,7 @@
           if (i >= 0) this.data.folders[i] = f; else this.data.folders.push(f);
         }
         for (const m of inc.maps) {
+          m.readOnly = true; // carte reçue : elle s'ouvre en lecture seule (le cadenas la rouvre)
           const i = this.data.maps.findIndex((x) => x.id === m.id);
           if (i >= 0) this.data.maps[i] = m; else this.data.maps.push(m);
         }

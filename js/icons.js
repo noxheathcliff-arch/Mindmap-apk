@@ -22,6 +22,7 @@
     tidy: '<rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="3.5" width="5" height="5" rx="1.2"/><rect x="16" y="15.5" width="5" height="5" rx="1.2"/><path d="M8 12h3.5M11.5 6v12M11.5 6H16M11.5 18H16"/>',
     edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
     chevronRight: '<path d="M9 6l6 6-6 6"/>',
+    chevronLeft: '<path d="M15 6l-6 6 6 6"/>',
     chevronDown: '<path d="M6 9l6 6 6-6"/>',
     paste: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 9h6M9 13h6M9 17h3"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',

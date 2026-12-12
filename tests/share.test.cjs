@@ -53,7 +53,9 @@ test('cours partagé : export → parseImport → commit, tout est identique', (
   S.applyImport(parsed, 'add');
   const m = S.data.maps.find((x) => x.title === 'Contrat');
   ok(!m.needsLayout, 'carte avec positions marquée needsLayout');
-  same(strip(m), before, 'carte différente après le partage');
+  ok(m.readOnly === true, 'carte importée : doit arriver en lecture seule');
+  const { readOnly: _ro, ...mm } = strip(m);
+  same(mm, before, 'carte différente après le partage');
   const c = S.course(m.courseId);
   ok(c.look, 'apparence de l’auteur absente');
   same(c.look.typo, authorSettings().typo, 'typo de l’auteur perdue');

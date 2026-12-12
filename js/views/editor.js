@@ -3027,6 +3027,7 @@
           wide ? ui.btn('Quitter', { variant: 'text', onClick: toggleMask }) : null];
         content = content.filter(Boolean);
       }
+      banner.classList.toggle('slim', !!st.steps && !st.linking && U.isCompact());
       if (!content) { banner.classList.remove('in'); banner.hidden = true; return; }
       U.clear(banner);
       U.append(banner, content);
@@ -3225,7 +3226,7 @@
       if (st.masked) toggleMask();
       if (st.rb) toggleRebuild();
       if (st.linking) stopLinking();
-      select(null); closePaneIfOverlay();
+      select(null); closePaneIfOverlay(); dropHint(); if (tour) tour.end();
       const order = stepOrder();
       if (!order.length) return;
       st.steps = { order, i: 1, timer: null };
@@ -3244,10 +3245,24 @@
       if (to > from) for (let k = from; k < to; k++) { const id = P.order[k]; const q = parentIn(id, k); if (q) st.origin.set(id, q); }
       else for (let k = to; k < from; k++) { const id = P.order[k]; const q = parentIn(id, to); if (q) st.retract.set(id, q); }
       P.i = to;
+      // fiche ouverte : elle suit le nœud courant (lecture continue, sans la refermer)
+      const follow = isPaneShown() && st.mode === 'map';
+      if (follow) select(P.order[to - 1]);
       render();
-      if (to - from > 1) fit();
+      if (follow) renderPane(true);
+      if (to - from > 1 && !follow) fit();
       else focusHole(P.order[to - 1]);
       if (to === P.order.length && P.timer) { clearInterval(P.timer); P.timer = null; render(); }
+    }
+    /** Pas à pas, fiche ouverte : ‹ i / n › dans l'en-tête de la fiche (la barre du bas est dessous) */
+    function stepNav() {
+      const P = st.steps;
+      const end = P.i >= P.order.length;
+      return h('div.step-nav', { role: 'group', 'aria-label': 'Pas à pas' },
+        ui.iconBtn('chevronLeft', { title: 'Précédent', disabled: P.i <= 1, onClick: () => stepBy(-1) }),
+        h('span.step-count', { 'aria-live': 'polite' }, `${P.i} / ${P.order.length}`),
+        end ? ui.iconBtn('undo', { title: 'Revoir depuis le début', onClick: stepRestart })
+          : ui.iconBtn('chevronRight', { title: 'Suivant', onClick: () => stepBy(1) }));
     }
     function stepAuto() {
       const P = st.steps;
@@ -4254,7 +4269,7 @@
       const m = paneMode();
       const wasShown = isPaneShown();
       if (m === 'docked') { S.data.settings.paneOpen = true; S.save(); }
-      else { st.paneOpen = true; if (m === 'bottom' && st.sheet === 'closed') st.sheet = 'full'; } // la note s'ouvre en entier
+      else { st.paneOpen = true; if (m === 'bottom' && (st.sheet === 'closed' || st.steps)) st.sheet = st.steps ? 'half' : 'full'; } // la note s'ouvre en entier ; en pas à pas, à mi-hauteur (la carte reste visible au-dessus)
       if (m === 'docked' && closeAnim) {
         // interruption : la fermeture repart en arrière depuis sa position actuelle (aucun saut)
         closeAnim.reverse();
@@ -4267,7 +4282,7 @@
       }
       renderPane(true);
       const n = primaryNode();
-      if (n) setTimeout(() => ensureVisible(n.id), 320);
+      if (n) setTimeout(() => (st.steps ? focusHole(n.id) : ensureVisible(n.id)), 320);
       if (focusNote && !ro()) {
         st.noteTab = 'write';
         renderPane(true);
@@ -4602,7 +4617,7 @@
       const ref = refTarget(n);
       return h('div.pane-body',
         paneHeader(h('div.pane-head-lead', typeChip, struct ? h('span.pane-kicker', S.kickerOf(map, n, nums)) : null, hint),
-          ui.iconBtn('target', { title: 'Centrer sur la carte', onClick: () => centerOn(n.id) })),
+          st.steps ? stepNav() : ui.iconBtn('target', { title: 'Centrer sur la carte', onClick: () => centerOn(n.id) })),
         h('div.pane-title-block', crumbs, titleIn),
         ref ? ui.btn(ref.label, { icon: 'chevronRight', variant: 'tonal', cls: 'pane-cta pane-ref', onClick: () => { flushEdit(); R.app.go(ref.href); } }) : null,
         branchSec,
@@ -4869,7 +4884,7 @@
       tip.style.left = Math.max(8, Math.min(tr.width - 8, cx)) + 'px';
       tip.style.setProperty('--arrow-x', '0px');
       topbar.classList.add('has-hint');
-      const later = setTimeout(() => tip.classList.add('quiet'), 9000);
+      const later = setTimeout(dropHint, 6000); // indice éphémère : il s'efface seul
       hint = { ring, tip, off: () => clearTimeout(later) };
       requestAnimationFrame(() => {
         // la bulle reste dans l'écran : décalée vers l'intérieur si le bouton est au bord
@@ -4929,6 +4944,7 @@
             .finished.then(done, done);
         } else done();
         canvas.focus({ preventScroll: true });
+        if (!replace) maybeTour();
       }
       applyPaneState();
       render();
@@ -4949,6 +4965,114 @@
       requestAnimationFrame(() => coach.classList.add('in'));
       setTimeout(hideCoach, 9000);
     }
+
+    /* ------------------------------------------------------------------ */
+    /* Première visite d'une carte en lecture seule : visite en 3 bulles   */
+    /* ------------------------------------------------------------------ */
+    /* Bulles non modales (rich tooltip M3) ancrées à leur bouton, avec un anneau.
+       La carte reste utilisable ; toucher le bouton montré fait l'action et clôt la visite.
+       Vue une fois (S.markTip('ro')), quelle que soit la façon d'en sortir. */
+    let tour = null;
+    function tourSteps() {
+      const stepsBtn = () => (U.isCompact()
+        ? U.$$('.ctx-btn', bottomBar).find((b) => b.getAttribute('aria-label') === 'Pas à pas')
+        : ed._stepsBtn);
+      return [
+        { el: stepsBtn, t: 'Réviser pas à pas', d: 'La carte se construit nœud par nœud, dans l’ordre du cours. Touche ici pour commencer.' },
+        { el: () => lockBtn, t: 'Lecture seule', d: 'Rien ne bouge par erreur. Pour modifier la carte, touche le cadenas.' },
+        { el: () => moreBtn, t: 'Fiche ou carte d’abord ?', d: 'Choisis ici ce qui s’ouvre en premier dans ce cours, et d’autres options.' },
+      ];
+    }
+    const tourOk = () => !tour && !st.destroyed && !S.tipSeen('ro') && ro() && st.mode === 'map' && !st.steps && !st.masked && !st.rb && !st.linking;
+    function maybeTour() {
+      if (!tourOk()) return;
+      setTimeout(() => { if (tourOk()) startTour(); }, 900);
+    }
+    function startTour() {
+      dropHint();
+      const steps = tourSteps();
+      const ring = h('span.tour-ring', { 'aria-hidden': 'true' });
+      const box = h('div.tour-tip', { role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'tour-t' });
+      page.append(ring, box);
+      let i = 0, raf = 0, target = null, last = '';
+      const onTarget = () => end(); // le bouton fait son action ; la visite s'arrête là
+      const show = () => {
+        const S0 = steps[i];
+        U.clear(box);
+        const isLast = i === steps.length - 1;
+        box.append(
+          h('p.tour-t#tour-t', S0.t),
+          h('p.tour-d', S0.d),
+          h('div.tour-foot',
+            h('span.tour-n', `${i + 1} sur ${steps.length}`),
+            isLast ? null : ui.btn('Passer', { variant: 'text', onClick: end }),
+            ui.btn(isLast ? 'Compris' : 'Suivant', { variant: 'text', cls: 'tour-next', onClick: () => (isLast ? end() : (i++, show())) })));
+        last = '';
+        box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+      };
+      const place = () => {
+        if (!tour) return;
+        raf = requestAnimationFrame(place);
+        const el = steps[i].el();
+        if (el !== target) { if (target) target.removeEventListener('click', onTarget, true); target = el; if (el) el.addEventListener('click', onTarget, true); }
+        const r = el && el.isConnected ? el.getBoundingClientRect() : null;
+        const ok = r && r.width > 0 && r.height > 0;
+        const pr = page.getBoundingClientRect();
+        const key = ok ? [r.left, r.top, r.width, r.height, pr.width, pr.height, box.offsetHeight].map(Math.round).join() : 'none';
+        if (key === last) return;
+        last = key;
+        box.hidden = ring.hidden = !ok;
+        if (!ok) return;
+        const pad = 6;
+        Object.assign(ring.style, { left: (r.left - pr.left - pad) + 'px', top: (r.top - pr.top - pad) + 'px', width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px' });
+        const bw = box.offsetWidth, bh = box.offsetHeight, gap = 14, m = 12;
+        const cx = r.left + r.width / 2 - pr.left;
+        let left, top, side;
+        if (r.left - pr.left < 80 && r.height > r.width * 0.8 && !U.isCompact()) { // barre verticale à gauche : à droite du bouton
+          left = r.right - pr.left + gap; top = r.top - pr.top + r.height / 2 - bh / 2; side = 'left';
+        } else if (r.top - pr.top > pr.height / 2) { left = cx - bw / 2; top = r.top - pr.top - gap - bh; side = 'bottom'; }
+        else { left = cx - bw / 2; top = r.bottom - pr.top + gap; side = 'top'; }
+        left = Math.max(m, Math.min(pr.width - m - bw, left));
+        top = Math.max(m, Math.min(pr.height - m - bh, top));
+        box.dataset.side = side;
+        box.style.left = left + 'px'; box.style.top = top + 'px';
+        box.style.setProperty('--ax', (side === 'left' ? 0 : cx - left) + 'px');
+        box.style.setProperty('--ay', (side === 'left' ? r.top - pr.top + r.height / 2 - top : 0) + 'px');
+      };
+      const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end(); } };
+      // toucher l'un des boutons présentés (même plus loin dans la visite) : l'utilisateur a compris, la bulle s'efface
+      const onDown = (e) => { if (steps.some((S1) => { const el = S1.el(); return el && el.contains(e.target); })) end(); };
+      function end() {
+        if (!tour) return;
+        tour = null;
+        S.markTip('ro');
+        cancelAnimationFrame(raf);
+        if (target) target.removeEventListener('click', onTarget, true);
+        document.removeEventListener('keydown', onKey, true);
+        document.removeEventListener('pointerdown', onDown, true);
+        for (const el of [ring, box]) {
+          const gone = () => el.remove();
+          if (motion.reduced()) gone();
+          else el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: motion.css.in }).finished.then(gone, gone);
+        }
+      }
+      tour = { end };
+      document.addEventListener('keydown', onKey, true);
+      document.addEventListener('pointerdown', onDown, true);
+      show();
+      place();
+    }
+
+    /* Préférence « fiche ou carte d'abord », changée depuis le menu ⋮ de la carte */
+    const onStudyPick = (mode) => {
+      const first = mode === 'learn' ? 'plan' : 'map';
+      const btn = modeSeg.querySelector(`.seg-btn[data-mode="${first}"]`);
+      const head = modeSeg.querySelector('.seg-btn');
+      if (btn && head && btn !== head) { modeSeg.insertBefore(btn, head); if (modeSeg._place) modeSeg._place(); }
+      ui.snack(mode === 'learn' ? 'Dans ce cours, la fiche s’ouvrira d’abord' : 'Dans ce cours, la carte s’ouvrira d’abord',
+        st.mode !== first ? { action: mode === 'learn' ? 'Voir la fiche' : 'Voir la carte', onAction: () => setMode(first) } : {});
+    };
+    R.actions.onStudyPick = onStudyPick;
 
     /* ------------------------------------------------------------------ */
     /* Initialisation                                                     */
@@ -5101,7 +5225,8 @@
       if (route.q.n || route.q.new || route.q.print || route.q.refaire) history.replaceState(null, '', '#/carte/' + map.id + (st.mode === 'plan' ? '/plan' : ''));
     })();
     setMode(st.mode, true);
-    reviewHint();
+    if (!route.q.new && !route.q.n && !route.q.refaire && !S.tipSeen('ro') && ro()) maybeTour();
+    else reviewHint();
     updateHistoryBtns();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (st.destroyed) return; for (const el of st.els.values()) el.dataset.sized = ''; measure(); renderEdges(); positionCtx(); });
 
@@ -5115,6 +5240,8 @@
       if (R.agentHook && R.agentHook.map === map) R.agentHook = null;
       flushEdit();
       dropHint();
+      if (tour) tour.end();
+      if (R.actions.onStudyPick === onStudyPick) R.actions.onStudyPick = null;
       st.destroyed = true;
       if (st.steps) clearInterval(st.steps.timer);
       releaseLook();

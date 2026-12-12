@@ -125,7 +125,6 @@
     ['review', 'Réviser', 'Les cartes s’ouvrent d’abord ; la fiche reste à un geste.', 'map'],
   ];
   R.actions.askStudy = function (c) {
-    const keep = h('input', { type: 'checkbox', id: 'study-keep' });
     let pick = null;
     const opts = h('div.study-opts', { role: 'group', 'aria-label': 'Ce que tu viens faire' }, STUDY_OPTS.map(([v, t, d, ic]) => {
       const b = h('button.study-opt.ripple', { type: 'button', dataset: { v } },
@@ -134,28 +133,30 @@
       return b;
     }));
     const box = {};
+    // la réponse est retenue pour ce cours : la question ne revient plus (on change dans le menu ⋮)
     const body = h('div.study', opts,
-      h('label.study-keep', { for: 'study-keep' }, keep, h('span', 'Retenir pour ce cours')),
-      h('p.study-help', 'Modifiable dans le menu ⋮ du cours, ou pour tous dans Réglages.'));
+      h('p.study-help', 'Ton choix est retenu pour ce cours. Tu peux le changer dans le menu ⋮ d’une carte ou du cours.'));
     return ui.dialog({
       title: 'Tu viens pour…', body, cls: 'dialog-study',
       onOpen: (el, close) => { box.close = () => close(pick); },
     }).then((v) => {
-      const mode = v || pick || 'review';
-      S.setStudy(c.id, mode, { keep: !!(v || pick) && keep.checked });
-      return mode;
+      const mode = v || pick;
+      // fermée sans choisir : réviser pour cette fois, la question reviendra
+      if (mode) S.setStudy(c.id, mode); else S.setStudy(c.id, 'review', { once: true });
+      return mode || 'review';
     });
   };
-  R.actions.courseStudy = function (c, anchor) {
+  R.actions.courseStudy = function (c, anchor, { onPick } = {}) {
     const cur = c.study || null;
     const g = S.data.settings.study;
     const follow = g === 'learn' ? 'Comme les Réglages (apprendre)' : g === 'review' ? 'Comme les Réglages (réviser)' : 'Demander à chaque entrée';
     const choices = [[null, follow], ['learn', 'Apprendre : la fiche d’abord'], ['review', 'Réviser : les cartes d’abord']];
     ui.menu(anchor, [{ header: 'En entrant dans ce cours' }, ...choices.map(([v, label]) => ({
       label, checked: cur === v,
-      onClick: () => { S.setCourseStudy(c.id, v); ui.snack(v ? label : 'Ce cours suit les Réglages'); },
+      onClick: () => { S.setCourseStudy(c.id, v); if (onPick) onPick(S.studyOf(c.id)); else ui.snack(v ? label : 'Ce cours suit les Réglages'); },
     }))]);
   };
+  R.actions.studyLabel = (c) => studyLabel(c);
   const studyLabel = (c) => {
     const m = c.study || (S.data.settings.study !== 'ask' ? S.data.settings.study : null);
     return m === 'learn' ? 'Mode : apprendre' : m === 'review' ? 'Mode : réviser' : 'Apprendre ou réviser…';
