@@ -1214,3 +1214,25 @@
 @keyframes arrange-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .arrange-busy::before { animation: none; } }
 .canvas.arranging .world { opacity: .35; transition: opacity .15s; }
+
+/* Apprendre / réviser : cercle dessiné autour de l'autre vue + bulle qui y mène */
+.ed-topbar.has-hint { z-index: 40; }
+.mode-ring { position: absolute; pointer-events: none; z-index: 3; color: var(--tertiary); }
+.mode-ring svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.mode-ring path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: ring-draw 760ms var(--ease-out) 80ms forwards; }
+@keyframes ring-draw { to { stroke-dashoffset: 0; } }
+.mode-tip { position: absolute; z-index: 30; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px;
+  min-height: 40px; padding: 0 10px 0 14px; border: 0; border-radius: var(--shape-full); white-space: nowrap; cursor: pointer;
+  font: var(--label-l); color: var(--on-tertiary-container); background: var(--tertiary-container); box-shadow: var(--elev-2);
+  animation: tip-in 260ms var(--ease-out) 640ms both; }
+.mode-tip::before { content: ''; position: absolute; top: -5px; left: calc(50% + var(--arrow-x, 0px) - 6px); width: 12px; height: 12px;
+  background: inherit; border-radius: 2px; transform: rotate(45deg); }
+.mode-tip:hover { box-shadow: var(--elev-3); }
+.mode-tip:focus-visible { outline: 3px solid var(--tertiary); outline-offset: 2px; }
+.mode-tip.quiet { opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease-in); }
+@keyframes tip-in { from { opacity: 0; transform: translate(-50%, -4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .mode-ring path { animation: none; stroke-dashoffset: 0; }
+  .mode-tip { animation: none; }
+}

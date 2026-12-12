@@ -468,6 +468,8 @@
       createdAt: +c.createdAt || Date.now(), updatedAt: +c.updatedAt || Date.now(),
       // cours partagé : l'apparence de l'auteur, rendue par-dessus les réglages du lecteur
       ...(cleanLook(c.look) ? { look: cleanLook(c.look) } : {}),
+      // venu pour apprendre (la fiche d'abord) ou réviser (les cartes d'abord) : choix propre au cours
+      ...(STUDY.includes(c.study) ? { study: c.study } : {}),
     })) : [];
     const courseIds = new Set(out.courses.map((c) => c.id));
     // dossiers : le plan du cours (Partie › Titre › Chapitre…), une arborescence par cours
@@ -626,6 +628,8 @@
       out.settings.autoOrganize = d.settings.autoOrganize !== false;
       // 1 : cartes existantes figées une fois (rangement auto réservé aux cartes importées sans positions)
       out.settings.layoutFreeze = +d.settings.layoutFreeze || 0;
+      // à l'ouverture d'un cours : demander, ou toujours réviser / apprendre
+      out.settings.study = STUDY.includes(d.settings.study) ? d.settings.study : 'ask';
       out.settings.atelierOff = !!d.settings.atelierOff; // ancien cours « Atelier rangement » déjà retiré
       // cours livrés avec l'app : version déjà ajoutée, par cours
       const bd = d.settings.bundled && typeof d.settings.bundled === 'object' ? d.settings.bundled : {};
@@ -636,6 +640,9 @@
     }
     return out;
   }
+
+  const STUDY = ['review', 'learn'];
+  const studySession = new Map(); // choix du jour, cours par cours (non enregistré)
 
   const store = {
     TYPES, TYPE_ORDER, STRUCT_ORDER, TYPE_GROUPS, REMOVED_TYPES, RATINGS, INTERVALS, EXERCISE_KINDS, FOLDER_KINDS, FOLDER_LABELS,
@@ -853,6 +860,34 @@
       Object.assign(c, patch, { updatedAt: Date.now() });
       this.changed();
     },
+    /* ---------------- Apprendre ou réviser ---------------- */
+    /** 'learn' : la fiche (vue Plan) d'abord ; 'review' : les cartes d'abord */
+    studyOf(courseId) {
+      const c = this.course(courseId);
+      if (c && c.study) return c.study;
+      const g = this.data.settings.study;
+      if (g === 'learn' || g === 'review') return g;
+      return studySession.get(courseId) || 'review';
+    },
+    /** à demander en entrant dans ce cours : ni choix du cours, ni réglage général, ni réponse aujourd'hui */
+    studyToAsk(courseId) {
+      const c = this.course(courseId);
+      return !!c && !c.study && this.data.settings.study === 'ask' && !studySession.has(courseId);
+    },
+    setStudy(courseId, mode, { keep = false } = {}) {
+      studySession.set(courseId, mode);
+      const c = this.course(courseId);
+      if (keep && c) { c.study = mode; this.changed('settings'); }
+    },
+    /** choix du cours : 'review' | 'learn' | null (suivre les réglages) */
+    setCourseStudy(courseId, mode) {
+      const c = this.course(courseId);
+      if (!c) return;
+      if (STUDY.includes(mode)) c.study = mode; else delete c.study;
+      if (STUDY.includes(mode)) studySession.set(courseId, mode);
+      this.changed('settings');
+    },
+
     deleteCourse(id) {
       const snap = { courses: this.data.courses.filter((c) => c.id === id), maps: this.mapsOf(id), folders: this.data.folders.filter((f) => f.courseId === id) };
       this.data.courses = this.data.courses.filter((c) => c.id !== id);

@@ -635,8 +635,13 @@
       };
       draw();
       actions();
+      // apprendre ou réviser : demandé à l'entrée du cours (une fois par ouverture de l'app, sauf choix retenu)
+      let asked = null;
+      if (S.studyToAsk(route.id) && S.data.settings.onboarded) {
+        asked = setTimeout(() => { if (R.app.route && R.app.route.id === route.id && !U.$('.dialog') && S.studyToAsk(route.id)) R.actions.askStudy(S.course(route.id)); }, 420);
+      }
       const off = S.on((t) => { if (t === 'change' || t === 'import' || t === 'review' || t === 'readonly') { draw(); actions(); } });
-      return { unmount: off };
+      return { unmount: () => { clearTimeout(asked); off(); } };
     },
   };
 

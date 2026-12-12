@@ -518,6 +518,8 @@
     };
     const themeC = choice('Thème', [['system', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
       S.data.settings.theme, (v, e) => app.setTheme(v, { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 }));
+    const studyC = choice('À l’entrée d’un cours', [['ask', 'Demander'], ['learn', 'Apprendre'], ['review', 'Réviser']],
+      S.data.settings.study || 'ask', (v) => { S.data.settings.study = v; S.changed('settings'); });
     const motionC = choice('Animations', [['system', 'Auto'], ['reduce', 'Réduites'], ['full', 'Complètes']],
       S.data.settings.motion || 'system', (v) => app.setMotion(v));
 
@@ -573,6 +575,8 @@
           item('sparkle', 'Animations', h('span.st-d', '« Réduites » : fondus courts à la place des zooms'), { below: motionC }),
           item('palette', 'Couleurs des nœuds', colorsD, { onClick: () => R.colors.openDialog().then(paintColors) }),
           item('type', 'Typographie des cartes', typoD, { onClick: () => openTypo().then(paintTypo) })),
+        group('Étude',
+          item('outline', 'À l’entrée d’un cours', h('span.st-d', '« Apprendre » ouvre la fiche rédigée avant les cartes. Un cours peut avoir son propre choix (menu ⋮).'), { below: studyC })),
         group('Données',
           item('folder', 'Stockage sur cet appareil', h('span.st-dd', usageD, meter)),
           item('export', 'Exporter une sauvegarde', lastD, { trail: 'download', onClick: () => {

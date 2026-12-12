@@ -118,9 +118,53 @@
   };
 
   /** Menu d'un cours. Sur la page du cours (inCourse), « Réviser » est déjà dans sa barre d'actions. */
+  /* ---------------- Apprendre ou réviser ----------------
+     La réponse décide ce qu'une carte montre d'abord : la fiche rédigée (Plan) ou la carte. */
+  const STUDY_OPTS = [
+    ['learn', 'Apprendre le cours', 'La fiche rédigée s’ouvre d’abord, puis les cartes.', 'outline'],
+    ['review', 'Réviser', 'Les cartes s’ouvrent d’abord ; la fiche reste à un geste.', 'map'],
+  ];
+  R.actions.askStudy = function (c) {
+    const keep = h('input', { type: 'checkbox', id: 'study-keep' });
+    let pick = null;
+    const opts = h('div.study-opts', { role: 'group', 'aria-label': 'Ce que tu viens faire' }, STUDY_OPTS.map(([v, t, d, ic]) => {
+      const b = h('button.study-opt.ripple', { type: 'button', dataset: { v } },
+        h('span.study-ic', R.icon(ic, 24)), h('span.study-txt', h('span.study-t', t), h('span.study-d', d)));
+      b.addEventListener('click', () => { pick = v; box.close(); });
+      return b;
+    }));
+    const box = {};
+    const body = h('div.study', opts,
+      h('label.study-keep', { for: 'study-keep' }, keep, h('span', 'Retenir pour ce cours')),
+      h('p.study-help', 'Modifiable dans le menu ⋮ du cours, ou pour tous dans Réglages.'));
+    return ui.dialog({
+      title: 'Tu viens pour…', body, cls: 'dialog-study',
+      onOpen: (el, close) => { box.close = () => close(pick); },
+    }).then((v) => {
+      const mode = v || pick || 'review';
+      S.setStudy(c.id, mode, { keep: !!(v || pick) && keep.checked });
+      return mode;
+    });
+  };
+  R.actions.courseStudy = function (c, anchor) {
+    const cur = c.study || null;
+    const g = S.data.settings.study;
+    const follow = g === 'learn' ? 'Comme les Réglages (apprendre)' : g === 'review' ? 'Comme les Réglages (réviser)' : 'Demander à chaque entrée';
+    const choices = [[null, follow], ['learn', 'Apprendre : la fiche d’abord'], ['review', 'Réviser : les cartes d’abord']];
+    ui.menu(anchor, [{ header: 'En entrant dans ce cours' }, ...choices.map(([v, label]) => ({
+      label, checked: cur === v,
+      onClick: () => { S.setCourseStudy(c.id, v); ui.snack(v ? label : 'Ce cours suit les Réglages'); },
+    }))]);
+  };
+  const studyLabel = (c) => {
+    const m = c.study || (S.data.settings.study !== 'ask' ? S.data.settings.study : null);
+    return m === 'learn' ? 'Mode : apprendre' : m === 'review' ? 'Mode : réviser' : 'Apprendre ou réviser…';
+  };
+
   R.actions.courseMenu = function (anchor, c, after, { inCourse = false, extra = [] } = {}) {
     ui.menu(anchor, [
       ...extra,
+      { label: studyLabel(c), icon: 'outline', onClick: () => setTimeout(() => R.actions.courseStudy(c, anchor), 0) },
       { label: inCourse ? 'Renommer, couleur…' : 'Modifier', icon: 'edit', onClick: () => R.actions.editCourse(c) },
       inCourse ? null : { label: 'Réviser ce cours', icon: 'cards', onClick: () => R.app.go('#/reviser/cours/' + c.id) },
       { label: 'Exporter le cours (JSON)', icon: 'export', onClick: () => {

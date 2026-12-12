@@ -9,6 +9,9 @@
 
   const MIN_K = 0.2, MAX_K = 2.5;
   const EDGE_PRESETS = ['ET', 'OU', 'sauf', 'implique', 'voir', 'car', 'donc'];
+  // apprendre / réviser : la vue choisie à la main sur une carte, et les indices déjà montrés (le temps de la session)
+  const chosenMode = new Map();
+  const hinted = new Set();
 
   R.views.editor = {
     mount(el, route) {
@@ -27,6 +30,13 @@
   /* ==================================================================== */
   function Editor(root, map, route) {
     const ed = this;
+    /** Vue d'ouverture : celle demandée (lien vers la fiche, nœud à montrer…), sinon celle choisie
+        tout à l'heure sur cette carte, sinon la fiche si l'on est venu apprendre */
+    function startMode(r) {
+      const q = r.q || {};
+      if (r.mode === 'plan' || q.n || q.new || q.refaire || q.print) return r.mode || 'map';
+      return chosenMode.get(map.id) || (S.studyOf(map.courseId) === 'learn' ? 'plan' : 'map');
+    }
     const course = () => S.course(map.courseId);
     // cours partagé : son apparence (course.look) s'applique tant que la carte est ouverte
     const releaseLook = S.useLook(map.courseId);
@@ -48,7 +58,7 @@
       holes: null,           // carte à trous : { order, set, grade, only, cur, pending }
       undo: [], redo: [],
       coalesce: null, coalesceAt: 0,
-      mode: route.mode || 'map',
+      mode: startMode(route),
       paneOpen: false,
       sheet: 'closed',
       paneFor: undefined,
@@ -126,8 +136,10 @@
     lockBtn.addEventListener('click', () => toggleReadOnly());
     const moreBtn = ui.iconBtn('more', { title: 'Options de la carte' });
     moreBtn.addEventListener('click', () => R.actions.mapMenu(moreBtn, map, () => R.app.go('#/cours/' + map.courseId, { replace: true }), { inEditor: true }));
+    // venu apprendre : la fiche (Plan) passe devant la carte, dans la barre comme à l'ouverture
+    const learning = S.studyOf(map.courseId) === 'learn';
     const modeSeg = h('div.segmented.seg-sm.mode-seg', { role: 'tablist', 'aria-label': 'Affichage' },
-      segBtn('map', 'Carte', 'map'), segBtn('plan', 'Plan', 'outline'));
+      learning ? [segBtn('plan', 'Plan', 'outline'), segBtn('map', 'Carte', 'map')] : [segBtn('map', 'Carte', 'map'), segBtn('plan', 'Plan', 'outline')]);
 
     function segBtn(mode, label, icon) {
       const b = h('button.seg-btn', { type: 'button', role: 'tab', dataset: { mode }, 'data-tip': label + ' (P)' }, R.icon(icon, 18), h('span.seg-l', label));
@@ -4637,9 +4649,73 @@
     /* ------------------------------------------------------------------ */
     /* Mode Carte / Plan                                                  */
     /* ------------------------------------------------------------------ */
+    /* Indice « l'autre vue » : un cercle se dessine autour de l'autre bouton, avec une bulle.
+       Apprendre : quand la fiche est lue jusqu'au bout. Réviser : une fois par cours, à l'ouverture. */
+    let hint = null;
+    function dropHint() {
+      if (!hint) return;
+      const { ring, tip, off } = hint;
+      hint = null;
+      off();
+      topbar.classList.remove('has-hint');
+      for (const el of [ring, tip]) {
+        if (motion.reduced()) el.remove();
+        else el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: motion.css.in }).finished.then(() => el.remove(), () => el.remove());
+      }
+    }
+    function showHint(target, text) {
+      const btn = modeSeg.querySelector(`.seg-btn[data-mode="${target}"]`);
+      if (!btn || hint || st.destroyed || st.mode === target) return;
+      const ring = h('span.mode-ring', { 'aria-hidden': 'true', html:
+        '<svg viewBox="0 0 120 52" preserveAspectRatio="none"><path pathLength="1" d="M70 6C98 4 116 14 114 26C112 41 84 48 56 47C26 46 5 39 6 25C7 12 30 5 60 5C76 5 88 8 96 12"/></svg>' });
+      const tip = h('button.mode-tip', { type: 'button', role: 'status' }, text, R.icon('chevronRight', 16));
+      tip.addEventListener('click', (e) => { e.stopPropagation(); setMode(target); });
+      topbar.append(ring, tip);
+      const r = btn.getBoundingClientRect(), tr = topbar.getBoundingClientRect();
+      Object.assign(ring.style, { left: (r.left - tr.left - 9) + 'px', top: (r.top - tr.top - 7) + 'px', width: (r.width + 18) + 'px', height: (r.height + 14) + 'px' });
+      tip.style.top = (r.bottom - tr.top + 10) + 'px';
+      const cx = r.left + r.width / 2 - tr.left;
+      tip.style.left = Math.max(8, Math.min(tr.width - 8, cx)) + 'px';
+      tip.style.setProperty('--arrow-x', '0px');
+      topbar.classList.add('has-hint');
+      const later = setTimeout(() => tip.classList.add('quiet'), 9000);
+      hint = { ring, tip, off: () => clearTimeout(later) };
+      requestAnimationFrame(() => {
+        // la bulle reste dans l'écran : décalée vers l'intérieur si le bouton est au bord
+        const b = tip.getBoundingClientRect();
+        const shift = Math.min(0, innerWidth - 8 - b.right) + Math.max(0, 8 - b.left);
+        if (shift) { tip.style.left = (parseFloat(tip.style.left) + shift) + 'px'; tip.style.setProperty('--arrow-x', -shift + 'px'); }
+      });
+    }
+    function watchPlanEnd() {
+      if (S.studyOf(map.courseId) !== 'learn' || hinted.has('end:' + map.id)) return;
+      const key = 'end:' + map.id;
+      let short = null;
+      const check = () => {
+        if (st.mode !== 'plan' || st.destroyed) return done();
+        if (planHost.scrollHeight - planHost.scrollTop - planHost.clientHeight < 120) {
+          hinted.add(key); done(); showHint('map', 'Fiche lue ? Passe à la carte');
+        }
+      };
+      const done = () => { planHost.removeEventListener('scroll', onScroll); clearTimeout(short); };
+      const onScroll = U.debounce(check, 120);
+      planHost.addEventListener('scroll', onScroll, { passive: true });
+      // fiche courte, sans défilement : l'indice vient après un temps de lecture
+      setTimeout(() => {
+        if (planHost.scrollHeight - planHost.clientHeight < 120) short = setTimeout(check, 6000);
+      }, 300);
+    }
+    function reviewHint() {
+      const key = 'rev:' + map.courseId;
+      if (S.studyOf(map.courseId) !== 'review' || hinted.has(key) || st.mode !== 'map') return;
+      hinted.add(key);
+      setTimeout(() => showHint('plan', 'La fiche rédigée est ici'), 2200);
+    }
     function setMode(mode, replace) {
       if (mode === st.mode && !replace) return;
       flushEdit();
+      if (!replace) chosenMode.set(map.id, mode);
+      dropHint();
       st.mode = mode;
       const hash = '#/carte/' + map.id + (mode === 'plan' ? '/plan' : '');
       if (location.hash.split('?')[0] !== hash) history.replaceState(null, '', hash);
@@ -4653,6 +4729,7 @@
           onOpen: (id) => { setMode('map'); select(id); setTimeout(() => { centerOn(id); openPane(false); }, 60); },
         });
         planHost.scrollTop = 0;
+        watchPlanEnd();
       } else {
         // retour à la carte : le plan sort (120 ms ease-in) au lieu de disparaître d'un coup
         const done = () => { if (st.mode !== 'plan') { planHost.hidden = true; U.clear(planHost); } };
@@ -4831,6 +4908,7 @@
       if (route.q.n || route.q.new || route.q.print || route.q.refaire) history.replaceState(null, '', '#/carte/' + map.id + (st.mode === 'plan' ? '/plan' : ''));
     })();
     setMode(st.mode, true);
+    reviewHint();
     updateHistoryBtns();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (st.destroyed) return; for (const el of st.els.values()) el.dataset.sized = ''; measure(); renderEdges(); positionCtx(); });
 
@@ -4842,6 +4920,7 @@
     };
     this.unmount = () => {
       flushEdit();
+      dropHint();
       st.destroyed = true;
       releaseLook();
       if (sizeWatch) sizeWatch.disconnect();

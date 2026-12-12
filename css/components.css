@@ -587,3 +587,20 @@
 @media (prefers-reduced-motion: reduce) { .slider::-webkit-slider-thumb { transition: none; } }
 /* le dialogue lui-même prend le focus (pas de clavier d office) : pas d anneau autour */
 .dialog[tabindex="-1"]:focus { outline: none; }
+
+/* Choix « apprendre ou réviser » à l'entrée d'un cours */
+.dialog-study .study { display: grid; gap: var(--sp-3); }
+.study-opts { display: grid; gap: var(--sp-2); }
+.study-opt { position: relative; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 64px;
+  padding: var(--sp-3) var(--sp-4); border: 1px solid var(--outline-variant); border-radius: var(--shape-l);
+  background: var(--surface-container-low); color: var(--on-surface); text-align: start; cursor: pointer; overflow: hidden; }
+.study-opt:hover { background: var(--surface-container); }
+.study-opt:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.study-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--shape-full);
+  background: var(--secondary-container); color: var(--on-secondary-container); }
+.study-txt { display: grid; gap: 2px; min-width: 0; }
+.study-t { font: var(--title-s); }
+.study-d { font: var(--body-m); color: var(--on-surface-variant); }
+.study-keep { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; font: var(--body-m); cursor: pointer; }
+.study-keep input { width: 20px; height: 20px; accent-color: var(--primary); }
+.study-help { margin: 0; font: var(--body-s); color: var(--on-surface-variant); }
