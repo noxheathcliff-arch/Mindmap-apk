@@ -339,7 +339,7 @@
       courses: [],
       folders: [],
       maps: [],
-      settings: { theme: 'system', motion: 'system', onboarded: false, reviewLog: {}, paneOpen: true, sessionSize: 20 },
+      settings: { theme: 'system', motion: 'system', onboarded: false, reviewLog: {}, paneOpen: true, sessionSize: 20, layoutFreeze: 1 },
     };
   }
 
@@ -624,6 +624,8 @@
       out.settings.readingAids = d.settings.readingAids !== false;
       // Ranger applique de lui-même les corrections d'organisation établies (vérifiées, annulables)
       out.settings.autoOrganize = d.settings.autoOrganize !== false;
+      // 1 : cartes existantes figées une fois (rangement auto réservé aux cartes importées sans positions)
+      out.settings.layoutFreeze = +d.settings.layoutFreeze || 0;
       out.settings.atelier = +d.settings.atelier || 0; // version du cours d'entraînement au rangement déjà ajoutée
       // typographie des cartes par niveau (chapitre, section… notes) : seules les valeurs valides sont gardées
       const typo = cleanTypo(d.settings.typo);
@@ -759,6 +761,8 @@
         try { this.data = sanitize(pick.data); } catch (e) { this.data = blank(); }
         // cartes importées jamais ouvertes (positions empilées) : rangées tout de suite (vignettes justes)
         let laid = false;
+        // une fois : toute carte déjà en place est figée (faite main ou déjà rangée) ; seul « Ranger » la rend au moteur
+        if (!this.data.settings.layoutFreeze) { this.freezeLayouts(this.data.maps); this.data.settings.layoutFreeze = 1; laid = true; }
         // plan rangé autrement qu'en pyramide (anciennes versions) : rangé à nouveau
         for (const m of this.data.maps) if (m.role === 'plan' && !m.layoutPick && m.layout !== 'down' && m.nodes.length && !m.arranged) { m.needsLayout = true; try { laid = this.prelayout(m, true) || laid; } catch (e) { /* idem */ } }
         for (const m of this.data.maps) { try { laid = this.prelayout(m) || laid; } catch (e) { /* rangement impossible : l'éditeur s'en chargera */ } }
@@ -993,7 +997,7 @@
       const root = this.newNode({ type: TYPES[rootType] ? rootType : 'notion', title: t, x: 0, y: 0 });
       const fid = folderId && this.folder(folderId) ? folderId : null;
       const m = { id: U.uid('m'), courseId, title: t, createdAt: Date.now(), updatedAt: Date.now(), viewport: null, nodes: [root], edges: [],
-        folderId: fid, order: this.nextOrder(courseId, fid), linkVer: LINK_VER, ...(R.layout ? { layoutVer: R.layout.ENGINE } : {}) };
+        folderId: fid, order: this.nextOrder(courseId, fid), linkVer: LINK_VER, arranged: true, ...(R.layout ? { layoutVer: R.layout.ENGINE } : {}) };
       this.data.maps.push(m);
       const c = this.course(courseId);
       if (c) c.updatedAt = Date.now();
@@ -1661,7 +1665,10 @@
       }
       for (const m of this.data.maps) if (inc.maps.some((x) => x.id === m.id)) this.prelayout(m);
       // cours importé (ou généré par le skill) : rangé avec ses liens hiérarchiques, puis tout en renvois
-      this.migrateLinks(this.data.maps.filter((m) => inc.maps.some((x) => x.id === m.id)));
+      const mine = this.data.maps.filter((m) => inc.maps.some((x) => x.id === m.id));
+      this.migrateLinks(mine);
+      // cours partagé : les cartes arrivées avec leurs positions restent exactement comme chez l'auteur
+      this.freezeLayouts(mine);
       this.changed('import');
       return { snapshot, courses: inc.courses.map((c) => c.id), maps: inc.maps.length };
     },
@@ -1670,6 +1677,11 @@
      * estimées — vignettes, plan et révision sont justes avant même la première ouverture. Le
      * drapeau needsLayout reste : l'éditeur affinera avec les tailles réelles, dans la même disposition.
      */
+    /** Disposition à garder : toute carte qui a ses positions (pas needsLayout) devient « faite main ».
+        Plus aucun rangement d'office (chargement, moteur, vérification, migration) ; « Ranger » la rend au moteur. */
+    freezeLayouts(maps) {
+      for (const m of maps) if (!m.needsLayout && m.nodes.length) m.arranged = true;
+    },
     prelayout(m, force = false) {
       if (!R.layout || !m.needsLayout || !m.nodes.length) return false;
       const stacked = m.nodes.every((n) => n.x === m.nodes[0].x && n.y === m.nodes[0].y);

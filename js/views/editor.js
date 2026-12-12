@@ -1901,7 +1901,8 @@
         S.touchMap(map, 'edit');
         render(); updateHistoryBtns();
         // la structure a changé : on range dans la foulée (une seule étape d'annulation)
-        setTimeout(() => tidy(null, { quiet: true, noUndo: true }), 60);
+        // disposition faite main : on n'y touche pas (« Ranger » reste au choix)
+        if (!map.arranged && !map.keepPos) setTimeout(() => tidy(null, { quiet: true, noUndo: true }), 60);
         ui.snack(n > 1 ? `${n} améliorations appliquées` : 'Amélioration appliquée', { action: 'Annuler', onAction: undo, duration: 4000 });
       });
     }

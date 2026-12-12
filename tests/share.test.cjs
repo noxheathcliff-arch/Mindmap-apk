@@ -118,5 +118,42 @@ test('import : arranged ne garde pas needsLayout, positions absentes si', () => 
   ok(S.sanitize({ courses: [{ id: 'c1' }], maps: [stacked] }, {}).maps[0].needsLayout, 'positions absentes : rangement attendu');
 });
 
+test('cours partagé SANS arranged (positions de l’auteur) : figé à l’import, jamais rangé ensuite', () => {
+  const src = authorMap(); delete src.arranged; src.layoutVer = 1; delete src.linkVer;
+  S.data = S.sanitize({ courses: [{ id: 'c1', title: 'Droit' }], maps: [src], settings: {} });
+  const pos = JSON.stringify(S.map('m1').nodes.map((x) => [x.x, x.y]));
+  const text = S.exportCourse('c1');
+  S.data = S.sanitize({ courses: [], maps: [], settings: {} });
+  S.applyImport(S.parseImport(text), 'add');
+  const m = S.data.maps[0];
+  ok(m.arranged && !m.needsLayout, 'carte partagée non figée');
+  ok(!S.relayoutOutdated(), 'carte partagée rangée par le moteur');
+  ok(JSON.stringify(m.nodes.map((x) => [x.x, x.y])) === pos, 'positions de l’auteur perdues');
+});
+
+test('cours d’IA sans positions : rangé automatiquement, pas figé', () => {
+  const ai = authorMap(); delete ai.arranged; for (const x of ai.nodes) { delete x.x; delete x.y; }
+  S.data = S.sanitize({ courses: [], maps: [], settings: {} });
+  S.applyImport(S.parseImport(JSON.stringify({ format: 'pioneer', version: 2, kind: 'course', courses: [{ id: 'c9', title: 'IA' }], maps: [{ ...ai, courseId: 'c9', needsLayout: true }] })), 'add');
+  const m = S.data.maps[0];
+  ok(m.needsLayout && !m.arranged, 'carte d’IA figée : ' + JSON.stringify({ nl: m.needsLayout, ar: m.arranged }));
+  ok(new Set(m.nodes.map((x) => x.x + ',' + x.y)).size > 1, 'carte d’IA non rangée');
+});
+
+test('carte créée à la main : figée dès sa naissance', () => {
+  S.data = S.sanitize({ courses: [{ id: 'c1', title: 'Droit' }], maps: [], settings: {} });
+  const m = S.addMap('c1', 'Ma carte');
+  ok(m.arranged, 'carte faite main non figée');
+  m.layoutVer = R.layout.ENGINE - 1;
+  ok(!S.relayoutOutdated(), 'carte faite main rangée');
+});
+
+test('données d’avant : toutes les cartes en place figées une fois', () => {
+  const d = S.sanitize({ courses: [{ id: 'c1' }], maps: [{ ...authorMap(), arranged: false }], settings: {} });
+  ok(!d.settings.layoutFreeze, 'drapeau déjà posé');
+  S.freezeLayouts(d.maps);
+  ok(d.maps[0].arranged, 'carte existante non figée');
+});
+
 console.log(`\n${passed} réussi(s), ${failed} échoué(s)`);
 process.exit(failed ? 1 : 0);
