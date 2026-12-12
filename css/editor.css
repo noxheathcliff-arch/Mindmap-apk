@@ -1236,3 +1236,27 @@
   .mode-ring path { animation: none; stroke-dashoffset: 0; }
   .mode-tip { animation: none; }
 }
+
+/* Repère de départ (ouverture) : la racine porte « Départ », le lien vers le n° 1 avance dans le
+   sens de lecture, la pastille 1 respire. Effacé au premier geste ou après 6 s. */
+.node.start-root { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px color-mix(in srgb, var(--primary) 55%, transparent); }
+.node-start {
+  position: absolute; z-index: 3; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
+  padding: 2px var(--sp-2); border-radius: 999px; white-space: nowrap; pointer-events: none;
+  background: var(--primary); color: var(--on-primary); font: 700 12px/18px var(--font-plain);
+  animation: start-in var(--dur-md) var(--ease-out) both;
+}
+.node.start-first .node-order { background: var(--primary); color: var(--on-primary); animation: start-pulse 1.2s var(--ease-out) 3; }
+.edge.start-path { stroke: var(--primary) !important; stroke-width: 3; stroke-dasharray: 8 6; animation: start-flow .8s linear infinite; }
+@keyframes start-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+@keyframes start-pulse { 50% { transform: scale(1.35); } }
+@keyframes start-flow { to { stroke-dashoffset: -14; } }
+
+/* Pas à pas : le dernier nœud apparu est entouré ; les autres restent normaux */
+.node.step-cur { outline: 2px solid var(--primary); outline-offset: 5px; }
+.is-steps .node:not(.step-cur) { transition: opacity var(--dur-md) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .node-start, .node.start-first .node-order { animation: none; }
+  .edge.start-path { animation: none; stroke-dasharray: none; }
+}

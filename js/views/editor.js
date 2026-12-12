@@ -56,6 +56,8 @@
       masked: false,
       revealed: new Set(),
       holes: null,           // carte à trous : { order, set, grade, only, cur, pending }
+      steps: null,           // pas à pas : { order, i, timer } — seuls les i premiers nœuds existent
+      start: null,           // repère de départ à l'ouverture : { root, first }
       undo: [], redo: [],
       coalesce: null, coalesceAt: 0,
       mode: startMode(route),
@@ -526,6 +528,15 @@
       el.classList.toggle('masked', masked);
       el.classList.toggle('hole-cur', !!HS && HS.cur === n.id && !HS.done);
       el.classList.toggle('hole-ko', !!HS && HS.grade.get(n.id) === 'ko');
+      el.classList.toggle('step-cur', !!st.steps && st.steps.i < st.steps.order.length && st.steps.order[st.steps.i - 1] === n.id);
+      {
+        const on = !!st.start && st.start.root === n.id;
+        el.classList.toggle('start-root', on);
+        const tag = el.querySelector(':scope > .node-start');
+        if (on && !tag) el.appendChild(h('span.node-start', { 'aria-hidden': 'true' }, 'Départ'));
+        else if (!on && tag) tag.remove();
+      }
+      el.classList.toggle('start-first', !!st.start && st.start.first === n.id);
       el.setAttribute('aria-selected', String(st.sel.has(n.id)));
       el.setAttribute('aria-label', `${ctx.kicker && T.rank ? ctx.kicker : T.label} : ${n.title || 'Sans titre'}`);
       el.style.transform = `translate(${n.x}px, ${n.y}px)`;
@@ -534,7 +545,7 @@
 
     function render() {
       if (st.destroyed) return;
-      const hidden = S.hiddenSet(map);
+      const hidden = hiddenNow();
       // hiérarchie réelle ou dérivée des renvois (S.hierarchy) : repli, racine, numéros
       const H = S.hierarchy(map);
       const parents = H.parent;
@@ -601,6 +612,8 @@
       updateBanner();
       paintLinkPreview();
       canvas.classList.toggle('is-masked', st.masked);
+      canvas.classList.toggle('is-steps', !!st.steps);
+      if (ed._stepsBtn) ed._stepsBtn.classList.toggle('on', !!st.steps);
       canvas.classList.toggle('is-rb', !!st.rb);
       if (st.rb) paintTray();
       canvas.classList.toggle('is-linking', !!st.linking);
@@ -1000,7 +1013,7 @@
       return checking;
     }
 
-    function renderEdges(hidden = S.hiddenSet(map)) {
+    function renderEdges(hidden = hiddenNow()) {
       const alive = new Set();
       const byId = new Map(map.nodes.map((n) => [n.id, n]));
       const visible = map.edges.filter((e) => {
@@ -1333,7 +1346,7 @@
         rec.path.setAttribute('d', c.d);
         rec.hit.setAttribute('d', c.d);
         rec.path.setAttribute('class', jn ? `edge k-join branch${sel ? ' sel' : ''}${related ? ' rel' : ''}`
-          : `edge k-${e.kind}${spine(e.from, e.kind)}${deco(e.from, e.to, e.kind)}${bundle ? ' branch' : ''}${sel ? ' sel' : ''}${related ? ' rel' : ''}`);
+          : `edge k-${e.kind}${spine(e.from, e.kind)}${deco(e.from, e.to, e.kind)}${bundle ? ' branch' : ''}${sel ? ' sel' : ''}${related ? ' rel' : ''}${st.start && e.from === st.start.root && e.to === st.start.first ? ' start-path' : ''}`);
         if (e.kind === 'tree' && hueOf(e.to) != null) rec.path.style.setProperty('--bh', hueOf(e.to));
         paintEdgeStyle(rec, e, sel);
         if (jn) { rec.path.removeAttribute('marker-end'); rec.path.removeAttribute('marker-start'); }
@@ -1457,7 +1470,7 @@
       return el;
     }
     function positionHandles() {
-      const e = st.selEdge && !ro() && !st.masked && !st.linking ? map.edges.find((x) => x.id === st.selEdge) : null;
+      const e = st.selEdge && !ro() && !st.masked && !st.steps && !st.linking ? map.edges.find((x) => x.id === st.selEdge) : null;
       const g = e && edgeGeom(e);
       if (!g) { handlesLayer.hidden = true; return; }
       const dragging = st.ehDrag;
@@ -2040,7 +2053,7 @@
     /* ------------------------------------------------------------------ */
     function startEdit(id, isNew = false) {
       if (guard()) return;
-      if (st.masked) return;
+      if (st.masked || st.steps) return;
       flushEdit();
       const n = S.node(map, id);
       const el = st.els.get(id);
@@ -2238,7 +2251,7 @@
     }
     let ctxKey = '';
     function positionCtx() {
-      if (U.isCompact() || st.mode !== 'map' || st.masked || st.linking || gesture?.moved || st.editing) { ctxBar.classList.remove('in'); return; }
+      if (U.isCompact() || st.mode !== 'map' || st.masked || st.steps || st.linking || gesture?.moved || st.editing) { ctxBar.classList.remove('in'); return; }
       const items = ctxItems();
       if (!items) { ctxBar.classList.remove('in'); ctxKey = ''; return; }
       const key = JSON.stringify([st.selEdge, items.map((i) => [i.label, i.on, i.icon, i.v, i.tip])]);
@@ -2840,6 +2853,7 @@
       add('plus', 'Nouveau nœud libre', () => addFreeCenter(), 'double-clic', 'vt-primary vt-edit');
       add('tidy', 'Ranger la carte', () => tidy(), 'R', 'vt-edit');
       add('fit', 'Ajuster à l’écran', () => fit(), 'F');
+      ed._stepsBtn = add('play', 'Pas à pas (nœud par nœud)', () => toggleSteps(), 'V');
       ed._maskBtn = add('eyeOff', 'Carte à trous (révision)', () => toggleMask(), 'H');
       add('swap', 'Reconstruire la carte (exercice)', () => toggleRebuild());
       t.appendChild(h('div.vt-sep'));
@@ -2864,6 +2878,17 @@
         { icon: 'close', label: 'Annuler', act: stopLinking },
         { icon: 'check', label: st.linking.picked.length ? `Terminer (${st.linking.picked.length})` : 'Terminer', act: finishLinking, on: !!st.linking.picked.length },
       ];
+      else if (st.steps) {
+        const P = st.steps, end = P.i >= P.order.length;
+        items = [
+          { icon: 'back', label: 'Précédent', act: () => stepBy(-1), tip: 'Retirer le dernier (←)' },
+          end ? { icon: 'undo', label: 'Revoir', act: stepRestart, on: true, tip: 'Recommencer depuis le début' }
+            : { icon: 'chevronRight', label: 'Suivant', act: () => stepBy(1), on: true, tip: 'Afficher le suivant (→, espace)' },
+          { icon: P.timer ? 'pause' : 'play', label: P.timer ? 'Pause' : 'Auto', act: stepAuto, tip: 'Défilement automatique (A)' },
+          { icon: 'eye', label: 'Tout', act: () => stepBy(P.order.length), tip: 'Tout afficher' },
+          { icon: 'close', label: 'Quitter', act: toggleSteps },
+        ];
+      }
       else if (st.masked) {
         const H = holeStats();
         items = H.pending ? [
@@ -2892,6 +2917,7 @@
           { icon: 'close', label: 'Désélect.', act: () => select(null) },
         ] : [
           { icon: 'fit', label: 'Ajuster', act: () => fit() },
+          { icon: 'play', label: 'Pas à pas', act: toggleSteps, tip: 'Afficher la carte nœud par nœud (V)' },
           { icon: 'eyeOff', label: 'Trous', act: toggleMask, tip: 'Carte à trous' },
           { icon: 'swap', label: 'Refaire', act: toggleRebuild, tip: 'Reconstruire la carte' },
           { icon: 'lockOpen', label: 'Modifier', act: () => S.setReadOnly(map.id, false), tip: 'Autoriser les modifications' },
@@ -2966,6 +2992,15 @@
             : h('span', what, h('b', (n && n.title) || 'Sans titre'), ' » à : ', k ? h('b', `${k} élément${k > 1 ? 's' : ''}`) : 'touche un ou plusieurs éléments'),
           ui.btn('Annuler', { variant: 'text', onClick: stopLinking }),
           ui.btn(k > 1 && !ext ? 'Créer la fourche' : 'Terminer', { variant: 'text', cls: 'banner-done', disabled: !k, onClick: finishLinking })];
+      } else if (st.steps) {
+        const P = st.steps, wide = !U.isCompact();
+        const cur = S.node(map, P.order[P.i - 1]);
+        const end = P.i >= P.order.length;
+        content = [R.icon(P.timer ? 'pause' : 'play', 18),
+          h('span', h('b', `${P.i} / ${P.order.length}`), end ? ' · carte complète' : (cur && cur.title ? ` · ${cur.title.length > 48 ? cur.title.slice(0, 47) + '…' : cur.title}` : '')),
+          wide ? ui.btn('Précédent', { variant: 'text', disabled: P.i <= 1, onClick: () => stepBy(-1) }) : null,
+          wide ? ui.btn(end ? 'Revoir' : 'Suivant', { variant: 'text', cls: 'banner-done', onClick: () => (end ? stepRestart() : stepBy(1)) }) : null,
+          wide ? ui.btn('Quitter', { variant: 'text', onClick: toggleSteps }) : null].filter(Boolean);
       } else if (st.masked) {
         const H = holeStats();
         const wide = !U.isCompact();
@@ -3150,6 +3185,92 @@
       const el = st.els.get(last);
       if (el && !S2.ko) { const r = el.getBoundingClientRect(); motion.burst(r.left + r.width / 2, r.top + r.height / 2); }
       ui.snack(S2.ko ? `${S2.ok} sur ${S2.total} retrouvés. Les oubliés reviendront en révision.` : `Sans faute : ${S2.total} sur ${S2.total} !`);
+    }
+
+    /* Pas à pas : la carte se construit dans l'ordre du cours. Au départ, seule la racine existe ;
+       chaque « Suivant » fait naître le nœud suivant depuis son parent (lien qui se dessine).
+       Les nœuds pas encore atteints sont absents (ni nœud, ni lien), pas seulement estompés. */
+    function hiddenNow() {
+      const base = S.hiddenSet(map);
+      if (!st.steps) return base;
+      const out = new Set(base);
+      const shown = new Set(st.steps.order.slice(0, st.steps.i));
+      for (const n of map.nodes) if (!shown.has(n.id)) out.add(n.id);
+      return out;
+    }
+    function stepOrder() {
+      const hidden = S.hiddenSet(map);
+      const rank = S.readingOrder(map);
+      return map.nodes.filter((n) => !hidden.has(n.id)).sort((x, y) => rank.get(x.id) - rank.get(y.id)).map((n) => n.id);
+    }
+    function toggleSteps() {
+      flushEdit();
+      if (st.steps) {
+        clearInterval(st.steps.timer);
+        st.steps = null;
+        render();
+        fit();
+        return;
+      }
+      if (st.masked) toggleMask();
+      if (st.rb) toggleRebuild();
+      if (st.linking) stopLinking();
+      clearStart();
+      select(null); closePaneIfOverlay();
+      const order = stepOrder();
+      if (!order.length) return;
+      st.steps = { order, i: 1, timer: null };
+      render();
+      focusHole(order[0]);
+    }
+    /** Avance (+1) ou recule (−1) d'un nœud ; « Tout » = d = Infinity. */
+    function stepBy(d, { auto = false } = {}) {
+      const P = st.steps;
+      if (!P) return;
+      if (!auto && P.timer) { clearInterval(P.timer); P.timer = null; }
+      const from = P.i;
+      const to = U.clamp(from + d, 1, P.order.length);
+      if (to === from) { if (d > 0 && P.timer) { clearInterval(P.timer); P.timer = null; render(); } return; }
+      const parentIn = (id, upto) => { const q = S.parentOf(map, id); return q && P.order.indexOf(q.id) < upto ? q.id : null; };
+      if (to > from) for (let k = from; k < to; k++) { const id = P.order[k]; const q = parentIn(id, k); if (q) st.origin.set(id, q); }
+      else for (let k = to; k < from; k++) { const id = P.order[k]; const q = parentIn(id, to); if (q) st.retract.set(id, q); }
+      P.i = to;
+      render();
+      if (to - from > 1) fit();
+      else focusHole(P.order[to - 1]);
+      if (to === P.order.length && P.timer) { clearInterval(P.timer); P.timer = null; render(); }
+    }
+    function stepAuto() {
+      const P = st.steps;
+      if (!P) return;
+      if (P.timer) { clearInterval(P.timer); P.timer = null; render(); return; }
+      if (P.i >= P.order.length) P.i = 1;
+      P.timer = setInterval(() => { if (st.destroyed || !st.steps) { clearInterval(P.timer); return; } stepBy(1, { auto: true }); }, 2400);
+      render();
+      stepBy(1, { auto: true });
+    }
+    function stepRestart() {
+      const P = st.steps;
+      if (!P) return;
+      stepBy(-P.order.length);
+    }
+
+    /* Repère de départ : à l'ouverture, la racine est signalée (« Départ ») et le lien vers la
+       première branche (n° 1) s'anime dans le sens de lecture. Disparaît au premier geste. */
+    function showStart() {
+      const root = S.roots(map)[0];
+      if (!root) return;
+      const first = S.courseKids(map, root.id).find((k) => !S.hiddenSet(map).has(k.id));
+      st.start = { root: root.id, first: first ? first.id : null };
+      render();
+      st.start.timer = setTimeout(clearStart, 6000);
+      canvas.addEventListener('pointerdown', clearStart, { once: true });
+    }
+    function clearStart() {
+      if (!st.start) return;
+      clearTimeout(st.start.timer);
+      st.start = null;
+      if (!st.destroyed) render();
     }
 
     /* Reconstruire la carte : la vraie carte reste en place (liens, libellés, disposition),
@@ -3383,7 +3504,7 @@
       flushEdit();
 
       const eh = e.target.closest && e.target.closest('[data-eh]');
-      if (eh && st.selEdge && !ro() && !st.masked && !st.linking) {
+      if (eh && st.selEdge && !ro() && !st.masked && !st.steps && !st.linking) {
         const which = eh.dataset.eh, now = Date.now(), cur = map.edges.find((x) => x.id === st.selEdge);
         // double-clic sur une poignée : l'ancre revient au tracé automatique, le point de passage disparaît
         if (st.lastEhTap && st.lastEhTap.w === which && now - st.lastEhTap.t < 350) {
@@ -3406,7 +3527,7 @@
         return;
       }
       const nodeId = hitNode(e.target);
-      if (nodeId && e.target.closest('[data-resize]') && !ro() && !st.masked && !st.linking) {
+      if (nodeId && e.target.closest('[data-resize]') && !ro() && !st.masked && !st.steps && !st.linking) {
         const n = S.node(map, nodeId), s = size(n), now = Date.now();
         // double-clic sur la poignée : retour à la taille automatique
         if (st.lastResizeTap && st.lastResizeTap.id === nodeId && now - st.lastResizeTap.t < 350) {
@@ -3664,7 +3785,7 @@
         return;
       }
       if (gesture.type === 'node') {
-        if (st.masked || st.linking) { gesture.type = 'none'; return; }
+        if (st.masked || st.steps || st.linking) { gesture.type = 'none'; return; }
         const id = gesture.nodeId;
         if (!st.sel.has(id)) { st.sel = new Set([id]); st.primary = id; st.selEdge = null; render(); renderPane(); }
         st.undo.push(snapshot()); st.redo = []; st.coalesce = null;
@@ -3765,7 +3886,7 @@
         return;
       }
       if (g.type === 'pan') {
-        if (!g.moved) onTapBackground(e);
+        if (!g.moved) { if (st.steps) stepBy(1); else onTapBackground(e); }
         else {
           // conservation du momentum : la carte continue sur sa lancée puis ralentit
           const v = panVel.get();
@@ -3809,13 +3930,13 @@
         clearTimeout(st.noteTimer);
         if (Math.hypot(e.clientX - g.start.x, e.clientY - g.start.y) < 10) openNote(g.nodeId);
       } else if (g.type === 'edge') {
-        if (st.linking || st.masked || ro()) return;
+        if (st.linking || st.masked || st.steps || ro()) return;
         selectEdge(g.edgeId);
         // pastille (ou point) d'une jonction : libellé, ET / OU, apparence, point de fusion, détacher, séparer
         const je = g.joinAnchor && map.edges.find((x) => x.id === g.edgeId);
         if (je && je.join) ui.menu(g.joinAnchor, joinMenuItems(je, g.joinAnchor));
       } else if (g.type === 'logic') {
-        if (st.linking || st.masked || ro()) return;
+        if (st.linking || st.masked || st.steps || ro()) return;
         const p = S.node(map, g.from);
         if (p) { select(p.id); logicMenu(g.anchor, p); }
       } else if (g.type === 'marquee') {
@@ -3889,6 +4010,7 @@
       const dbl = st.lastTap && st.lastTap.id === id && now - st.lastTap.t < 350;
       st.lastTap = { id, t: now };
       if (st.masked) { reveal(id); return; }
+      if (st.steps) { select(id); openNote(id); return; }
       if (st.linking) { togglePick(id); return; }
       if (g.shift || st.multi) { select(id, { toggle: true }); if (!st.sel.size) st.multi = false; return; }
       clearTimeout(st.noteTimer);
@@ -3903,7 +4025,7 @@
       const dbl = st.lastTap && st.lastTap.id === '__bg' && now - st.lastTap.t < 350 && Math.hypot(e.clientX - st.lastTap.x, e.clientY - st.lastTap.y) < 30;
       st.lastTap = { id: '__bg', t: now, x: e.clientX, y: e.clientY };
       if (st.linking) return; // en sélection multiple, un toucher dans le vide n'annule pas
-      if (dbl && !st.masked && !ro()) {
+      if (dbl && !st.masked && !st.steps && !ro()) {
         st.lastTap = null;
         const p = toWorld(e.clientX, e.clientY);
         addFree({ x: Math.round(p.x - 60), y: Math.round(p.y - 20) }, map.nodes.length ? 'idee' : 'notion');
@@ -3928,6 +4050,7 @@
           ro() ? null : { label: 'Nouveau nœud ici', icon: 'plus', onClick: () => addFree({ x: p.x - 60, y: p.y - 20 }) },
           ro() ? null : { label: 'Ranger la carte', icon: 'tidy', hint: 'R', onClick: tidy },
           { label: 'Ajuster à l’écran', icon: 'fit', hint: 'F', onClick: () => fit() },
+          { label: st.steps ? 'Quitter le pas à pas' : 'Pas à pas', icon: 'play', hint: 'V', onClick: toggleSteps },
           { label: st.masked ? 'Quitter la carte à trous' : 'Carte à trous', icon: 'eyeOff', hint: 'H', onClick: toggleMask },
           { label: st.rb ? 'Quitter l’exercice' : 'Reconstruire la carte', icon: 'swap', onClick: toggleRebuild },
           ro() ? { divider: true } : null,
@@ -3964,6 +4087,7 @@
       if (st.linking && k === 'Enter') { e.preventDefault(); finishLinking(); return; }
       if (k === 'Escape') {
         if (st.linking) stopLinking();
+        else if (st.steps) toggleSteps();
         else if (st.rb) toggleRebuild();
         else if (st.masked) toggleMask();
         else if (isPaneShown() && paneMode() !== 'docked') closePane();
@@ -3971,6 +4095,16 @@
         return;
       }
       if (st.rb) { if (k === 'f' || k === 'F') { e.preventDefault(); fit(); } return; }
+      if (k === 'v' || k === 'V') { e.preventDefault(); toggleSteps(); return; }
+      if (st.steps) {
+        if (k === 'ArrowRight' || k === ' ' || k === 'Enter' || k === 'n' || k === 'N') { e.preventDefault(); stepBy(1); return; }
+        if (k === 'ArrowLeft' || k === 'Backspace') { e.preventDefault(); stepBy(-1); return; }
+        if (k === 'a' || k === 'A') { e.preventDefault(); stepAuto(); return; }
+        if (k === 'f' || k === 'F') { e.preventDefault(); fit(); return; }
+        if (k === '+' || k === '=') { e.preventDefault(); zoomTo(st.view.k * 1.25); return; }
+        if (k === '-' || k === '_') { e.preventDefault(); zoomTo(st.view.k / 1.25); return; }
+        return;
+      }
       if (k === 'h' || k === 'H') { e.preventDefault(); toggleMask(); return; }
       if (st.masked && st.holes) {
         const H = st.holes;
@@ -4813,7 +4947,7 @@
     st.ready = true;
     renderPane(true);
     // Mode agent (tools/agent) : accès direct à la carte ouverte, sans effet pour l'utilisateur.
-    R.agentHook = { map, st, mutate, render, renderEdges, fit, centerOn, size, applyView, tidy, setMode, select, undo, canvas, world, handMade };
+    R.agentHook = { map, st, mutate, render, renderEdges, fit, centerOn, size, applyView, tidy, setMode, select, undo, canvas, world, handMade, toggleSteps, stepBy, showStart };
     // mesure et cadrage synchrones : la transition de page (View Transitions)
     // capture ainsi la carte déjà cadrée, sans saut à la frame suivante
     (() => {
@@ -4907,6 +5041,7 @@
         if (r0) { select(r0.id); centerOn(r0.id, { animate: false, minK: 1 }); }
         showCoach();
       }
+      if (!route.q.n && !route.q.new && !route.q.refaire && st.mode === 'map' && map.nodes.length > 2) setTimeout(() => { if (!st.destroyed && !st.steps && !st.masked && !st.rb) showStart(); }, 250);
       if (route.q.print && st.mode === 'plan') setTimeout(() => window.print(), 300);
       if (route.q.refaire && st.mode === 'map') setTimeout(toggleRebuild, 350);
       if (route.q.n || route.q.new || route.q.print || route.q.refaire) history.replaceState(null, '', '#/carte/' + map.id + (st.mode === 'plan' ? '/plan' : ''));
@@ -4927,6 +5062,8 @@
       flushEdit();
       dropHint();
       st.destroyed = true;
+      if (st.steps) clearInterval(st.steps.timer);
+      if (st.start) clearTimeout(st.start.timer);
       releaseLook();
       if (sizeWatch) sizeWatch.disconnect();
       if (R.actions.chooseLayout === chooseLayout) R.actions.chooseLayout = null;
