@@ -1173,6 +1173,13 @@
       }
       return list.sort((a, b) => a.y - b.y || a.x - b.x);
     },
+    /** Enfants dans l'ordre du cours (ordre d'écriture des liens), « À retenir » toujours en dernier.
+     *  Sert aux numéros de lecture et au parcours : ils ne dépendent pas de la place des nœuds. */
+    courseKids(map, id) {
+      const ids = this.hierarchy(map).kids.get(id) || [];
+      const list = ids.map((k) => this.node(map, k)).filter(Boolean);
+      return list.filter((n) => n.type !== 'retenir').concat(list.filter((n) => n.type === 'retenir'));
+    },
     roots(map) {
       const H = this.hierarchy(map);
       const list = map.nodes.filter((n) => !H.parent.has(n.id));
@@ -1382,7 +1389,7 @@
     /** Ordre du plan : rang de chaque nœud dans le parcours en profondeur de la carte */
     readingOrder(map) {
       const rank = new Map();
-      const visit = (n) => { if (rank.has(n.id)) return; rank.set(n.id, rank.size); for (const k of this.childrenOf(map, n.id)) visit(k); };
+      const visit = (n) => { if (rank.has(n.id)) return; rank.set(n.id, rank.size); for (const k of this.courseKids(map, n.id)) visit(k); };
       for (const r of this.roots(map)) visit(r);
       for (const n of map.nodes) if (!rank.has(n.id)) rank.set(n.id, rank.size);
       return rank;

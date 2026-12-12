@@ -544,11 +544,13 @@
       const emerging = [];
       const nums = S.structNumbers(map);
       const idx = S.structIndex(map);
-      // ordre de lecture des branches principales : 1, 2, 3… (sauf leçons/sections, déjà numérotées)
+      // ordre de lecture des branches principales : 1, 2, 3… dans l'ordre du cours, pas selon la place
+      // (sauf leçons/sections, déjà numérotées ; « À retenir » en dernier)
       const order = new Map();
       for (const r of S.roots(map)) {
-        const kids = S.childrenOf(map, r.id);
-        if (kids.filter((k) => !S.isStruct(k.type)).length >= 3) kids.forEach((k, i) => { if (!S.isStruct(k.type)) order.set(k.id, String(i + 1)); });
+        const kids = S.courseKids(map, r.id);
+        const own = kids.filter((k) => !S.isStruct(k.type));
+          if (own.length >= 3) own.forEach((k, i) => order.set(k.id, String(i + 1)));
       }
       for (const n of map.nodes) {
         if (hidden.has(n.id)) continue;
@@ -1989,7 +1991,7 @@
       const pickChanged = pick !== R.layout.pickOf(map);
       if (!moved && !modeChanged && !pickChanged) { fit(); if (userTidy && !announce()) setTimeout(hintOrganize, 500); selfCheck(true).then((d) => { if (d) fit(true); }); return; }
       if (!opts.noUndo) { st.undo.push(snapshot()); st.redo = []; st.coalesce = null; }
-      // l'ordre de lecture suit la disposition : on la fixe avant l'animation (rien ne se renumérote en route)
+      // on fixe la disposition avant l'animation (rien ne bouge en route)
       map.layout = res.mode;
       map.layoutVer = R.layout.ENGINE;
       delete map.relaid;
