@@ -12,7 +12,10 @@ Skill `quota-router` actif à chaque requête (hook `UserPromptSubmit`) : cavema
 
 ## Rangement : version du moteur
 Tout changement de disposition/rangement (`js/layout.js`, tailles, libellés, ordre) → incrémenter `ENGINE` dans `js/layout.js`.
-Au chargement, les cartes rangées par une version antérieure sont rangées à nouveau (`S.relayoutOutdated`), avec « Annuler » à l'ouverture. Cartes `keepPos` / cours « Atelier rangement » : jamais touchées.
+Au chargement, les cartes rangées par une version antérieure sont rangées à nouveau (`S.relayoutOutdated`), avec « Annuler » à l'ouverture. Cartes `keepPos` / `arranged` : jamais touchées.
+
+## Cours livrés avec l'app
+`BUNDLED` dans `js/app.js` : chargé chez tous au démarrage, remplace le cours du même titre ou id. Nouvelle version du fichier (`cours/cours-droit-consommation.json`) → incrémenter son `rev`.
 
 ## Cartes du plan (règle durable, compilateur v4.7)
 À appliquer à chaque cours, nouveau ou amélioré :

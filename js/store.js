@@ -626,7 +626,10 @@
       out.settings.autoOrganize = d.settings.autoOrganize !== false;
       // 1 : cartes existantes figées une fois (rangement auto réservé aux cartes importées sans positions)
       out.settings.layoutFreeze = +d.settings.layoutFreeze || 0;
-      out.settings.atelier = +d.settings.atelier || 0; // version du cours d'entraînement au rangement déjà ajoutée
+      out.settings.atelierOff = !!d.settings.atelierOff; // ancien cours « Atelier rangement » déjà retiré
+      // cours livrés avec l'app : version déjà ajoutée, par cours
+      const bd = d.settings.bundled && typeof d.settings.bundled === 'object' ? d.settings.bundled : {};
+      out.settings.bundled = Object.fromEntries(Object.entries(bd).filter(([, v]) => Number.isFinite(+v)).map(([k, v]) => [k, +v]));
       // typographie des cartes par niveau (chapitre, section… notes) : seules les valeurs valides sont gardées
       const typo = cleanTypo(d.settings.typo);
       if (Object.keys(typo).length) out.settings.typo = typo;

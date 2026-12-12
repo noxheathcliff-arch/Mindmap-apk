@@ -925,6 +925,40 @@
   /* ------------------------------------------------------------------ */
   /* Démarrage                                                          */
   /* ------------------------------------------------------------------ */
+  /* Cours livrés avec l'app : ajoutés chez tous, et remplacent l'ancienne version du même cours.
+     Changer `rev` à chaque nouvelle version du fichier. */
+  const BUNDLED = [{ key: 'conso', rev: 1, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' }];
+  const sameTitle = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+  // l'ancien cours d'entraînement au rangement est retiré, une seule fois
+  function dropAtelier() {
+    const st = S.data.settings;
+    if (st.atelierOff) return;
+    for (const c of S.data.courses.filter((x) => x.title === 'Atelier rangement')) S.deleteCourse(c.id);
+    st.atelierOff = true;
+    S.changed('settings');
+  }
+  async function loadBundled() {
+    const st = S.data.settings;
+    st.bundled = st.bundled || {};
+    for (const b of BUNDLED) {
+      if ((st.bundled[b.key] || 0) >= b.rev) continue;
+      try {
+        const res = await fetch(b.file, { cache: 'no-cache' });
+        if (!res.ok) continue;
+        const parsed = S.parseImport(await res.text());
+        const ids = new Set(parsed.data.courses.map((c) => c.id));
+        const old = S.data.courses.filter((c) => ids.has(c.id) || sameTitle(c.title, b.title));
+        for (const c of old) S.deleteCourse(c.id);
+        S.applyImport(parsed, 'update');
+        st.bundled[b.key] = b.rev;
+        S.changed('settings');
+        // page ouverte sur l'ancien cours : retour à l'accueil
+        if (old.some((c) => !ids.has(c.id) && location.hash.includes(c.id))) app.go('#/', { replace: true });
+        else if (old.length) render();
+      } catch (e) { /* hors-ligne : nouvel essai au prochain lancement */ }
+    }
+  }
+
   app.start = async function () {
     try { await S.load(); } catch (e) { /* stockage illisible : l'app démarre quand même (données vides) */ }
     applyTheme();
@@ -932,7 +966,7 @@
     applyMotion();
     applyNoteTypo();
     if (S.fresh) R.seed();
-    if (R.seedAtelier && (S.data.settings.atelier || 0) < R.seedAtelier.VERSION) R.seedAtelier(); // cours d’entraînement au rangement
+    dropAtelier();
     buildNav();
     const navLater = U.debounce(() => updateNav(), 800);
     S.on((type) => {
@@ -945,6 +979,7 @@
     });
     render();
     document.body.classList.add('ready');
+    loadBundled();
     // l'accueil attend la fin de l'écran d'ouverture
     if (!S.data.settings.onboarded) (R.splash ? R.splash.done : Promise.resolve()).then(() => setTimeout(onboarding, 450));
 
