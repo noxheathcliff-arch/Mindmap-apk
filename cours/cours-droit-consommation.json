@@ -709,7 +709,7 @@
      "title": "« Nous sommes tous des consommateurs »",
      "note": "Maxime populaire attribuée au président américain **John Kennedy**. À partir d'elle, on pourrait définir le consommateur comme ==le roi du système « production, distribution et consommation ».==",
      "x": -314,
-     "y": -202
+     "y": -347
     },
     {
      "id": "n3",
@@ -717,7 +717,7 @@
      "title": "Chacun est consommateur pour certains actes et professionnel pour d'autres",
      "note": "Toute personne physique prend, en de multiples occasions et pratiquement chaque jour, la qualité de consommateur, même si elle exerce par ailleurs une activité professionnelle. ==Tout individu, quel que soit son statut social, est un consommateur potentiel.==",
      "x": -565,
-     "y": -418
+     "y": -563
     },
     {
      "id": "n4",
@@ -839,16 +839,16 @@
      "type": "notion",
      "title": "Les textes s'appliquent-ils aux actes mixtes ?",
      "note": "Second problème : l'application des textes du droit de la consommation aux **actes mixtes**, comme l'acquisition d'une voiture par une personne qui s'en sert à la fois pour elle et pour son métier. ==La question reste posée sans réponse.== Le cours n'en dit pas plus.",
-     "x": 3,
-     "y": 222
+     "x": 145,
+     "y": 239
     },
     {
      "id": "n19",
      "type": "notion",
      "title": "2 critères cumulatifs des règles du droit de la consommation",
      "note": "Le cœur du droit de la consommation est constitué par des règles qui répondent **cumulativement** à deux critères. ==Une règle qui manque l'un des deux sort du cœur de la matière.==",
-     "x": -393.2,
-     "y": 150.6,
+     "x": -393,
+     "y": 273,
      "logic": "et"
     },
     {
@@ -857,7 +857,7 @@
      "title": "Une application réservée aux relations entre consommateurs et professionnels",
      "note": "Premier critère : la règle ne s'applique qu'aux relations entre consommateurs et professionnels. Elle ne régit ni les relations entre particuliers ni les relations entre professionnels.",
      "x": -339,
-     "y": 411
+     "y": 533
     },
     {
      "id": "n21",
@@ -865,7 +865,7 @@
      "title": "Un but : protéger le consommateur contre son ignorance et sa versatilité",
      "note": "Second critère : la règle a pour but de protéger le consommateur contre son **ignorance** et sa **versatilité**. On retrouve la versatilité involontaire du consommateur courtisé, décrite dans l'introduction.",
      "x": -638,
-     "y": 405,
+     "y": 527,
      "w": 278
     },
     {
@@ -873,8 +873,8 @@
      "type": "retenir",
      "title": "Le consommateur acquiert ou utilise dans un but non professionnel",
      "note": "**Point de départ.** « Nous sommes tous des consommateurs » (Kennedy) : chacun est consommateur pour certains actes et professionnel pour d'autres.\n\n**Définition légale (art. 1er, loi n° 2016-412).** Est consommateur, au choix, celui qui achète ou offre d'acheter pour d'autres raisons que la revente ou la production, ou celui qui reçoit ou utilise des biens ou services payés ou promis au paiement ; la définition s'étend aux tiers utilisateurs approuvés par l'acheteur, comme la famille.\n\n**Définition économique.** La consommation est le dernier stade du processus économique ; le consommateur contracte pour satisfaire des besoins personnels ou familiaux.\n\n**Personne morale ?** ==Par principe, le consommateur est une personne physique==, parce que le but non professionnel suppose des besoins privés ; d'où des règles réservées aux personnes physiques (démarchage, crédit, clauses abusives). Sauf certaines personnes morales de droit privé à activité non professionnelle (associations, syndicats de copropriétaires, partis), qui bénéficient des règles non réservées, comme l'abus de faiblesse.\n\n**Actes mixtes.** La question reste sans réponse.\n\n**Cœur de la matière.** Deux critères cumulatifs : application réservée aux relations consommateurs-professionnels, et but de protection contre l'ignorance et la versatilité.",
-     "x": -522,
-     "y": -84.8
+     "x": -53,
+     "y": 614
     }
    ],
    "edges": [
@@ -1032,7 +1032,11 @@
      "kind": "link",
      "wasTree": true,
      "label": "soulève la question :",
-     "group": "g1"
+     "group": "g1",
+     "a2": {
+      "s": "t",
+      "t": 0.2
+     }
     },
     {
      "id": "e18",
@@ -1076,8 +1080,8 @@
      "wasTree": true,
      "label": "se résume ainsi :",
      "a1": {
-      "s": "l",
-      "t": 0.26
+      "s": "b",
+      "t": 0.27
      }
     },
     {
@@ -9125,187 +9129,247 @@
    "label": "A",
    "order": 1,
    "title": "Les pratiques commerciales trompeuses",
-   "needsLayout": true,
+   "needsLayout": false,
    "nodes": [
     {
      "id": "n1",
      "type": "section",
      "title": "Les pratiques commerciales trompeuses",
-     "note": "Pratiques déloyales par excellence, elles trompent le consommateur moyen par action ; l'omission trompeuse n'est pas expressément visée, ce qui est une anomalie. La catégorie la plus importante ==repose sur des allégations fausses ou trompeuses.== Six pratiques sont réputées trompeuses, et c'est à l'annonceur de prouver l'exactitude de son message."
+     "note": "Pratiques déloyales par excellence, elles trompent le consommateur moyen par action ; l'omission trompeuse n'est pas expressément visée, ce qui est une anomalie. La catégorie la plus importante ==repose sur des allégations fausses ou trompeuses.== Six pratiques sont réputées trompeuses, et c'est à l'annonceur de prouver l'exactitude de son message.",
+     "x": 0,
+     "y": 0
     },
     {
      "id": "n2",
      "type": "notion",
      "title": "3 catégories de pratiques interdites",
-     "note": "La loi ivoirienne vise trois catégories de pratiques interdites. ==Le cours les traite dans l'ordre inverse de leur annonce== : pratiques déloyales, abus de faiblesse, ventes sans commande préalable."
+     "note": "La loi ivoirienne vise trois catégories de pratiques interdites. ==Le cours les traite dans l'ordre inverse de leur annonce== : pratiques déloyales, abus de faiblesse, ventes sans commande préalable.",
+     "x": 590,
+     "y": -553
     },
     {
      "id": "n3",
      "type": "idee",
      "title": "Les ventes sans commande préalable",
-     "note": "Première catégorie annoncée par la loi. Elle est étudiée dans la carte « Les ventes sans commande préalable »."
+     "note": "Première catégorie annoncée par la loi. Elle est étudiée dans la carte « Les ventes sans commande préalable ».",
+     "x": 994,
+     "y": -648
     },
     {
      "id": "n4",
      "type": "idee",
      "title": "L'abus de faiblesse",
-     "note": "Deuxième catégorie annoncée. Elle est étudiée dans la carte « L'abus de faiblesse »."
+     "note": "Deuxième catégorie annoncée. Elle est étudiée dans la carte « L'abus de faiblesse ».",
+     "x": 1010,
+     "y": -542
     },
     {
      "id": "n5",
      "type": "notion",
      "title": "Les pratiques commerciales déloyales",
-     "note": "Il s'agit de cibler toute pratique jugée ==contraire aux usages commerciaux.== La loi divise les pratiques déloyales en deux catégories : trompeuses, puis agressives (carte « Les pratiques commerciales agressives »)."
+     "note": "Il s'agit de cibler toute pratique jugée ==contraire aux usages commerciaux.== La loi divise les pratiques déloyales en deux catégories : trompeuses, puis agressives (carte « Les pratiques commerciales agressives »).",
+     "x": 991,
+     "y": -451
     },
     {
      "id": "n6",
      "type": "texte",
      "title": "Art. 60, al. 2 : contraire à la diligence et altérant le comportement du consommateur",
-     "note": "« Une pratique commerciale est déloyale lorsqu'elle est contraire aux exigences de la diligence professionnelle et qu'elle altère, ou est susceptible d'altérer de manière substantielle, le comportement économique du consommateur normalement informé et raisonnablement attentif et avisé, à l'égard d'un bien ou d'un service. » ==Le texte semble poser deux conditions.=="
+     "note": "« Une pratique commerciale est déloyale lorsqu'elle est contraire aux exigences de la diligence professionnelle et qu'elle altère, ou est susceptible d'altérer de manière substantielle, le comportement économique du consommateur normalement informé et raisonnablement attentif et avisé, à l'égard d'un bien ou d'un service. » ==Le texte semble poser deux conditions.==",
+     "x": 1397,
+     "y": -562
     },
     {
      "id": "n7",
      "type": "doctrine",
      "title": "Une seule condition : l'altération du comportement du consommateur moyen",
-     "note": "Relation discutée : selon certains auteurs, les deux conditions se ramènent à une seule, l'altération effective ou potentielle du comportement du consommateur moyen. ==Une pratique qui a cet effet serait nécessairement contraire à la diligence professionnelle.=="
+     "note": "Relation discutée : selon certains auteurs, les deux conditions se ramènent à une seule, l'altération effective ou potentielle du comportement du consommateur moyen. ==Une pratique qui a cet effet serait nécessairement contraire à la diligence professionnelle.==",
+     "x": 1855,
+     "y": -562
     },
     {
      "id": "n8",
      "type": "definition",
      "title": "Consommateur moyen",
-     "note": "Celui qui est normalement informé et raisonnablement attentif et avisé. C'est aussi la personne protégée contre les pratiques trompeuses."
+     "note": "Celui qui est normalement informé et raisonnablement attentif et avisé. C'est aussi la personne protégée contre les pratiques trompeuses.",
+     "x": 1394,
+     "y": -335
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "Le bon père de famille du Code civil, assez lucide pour déjouer les pièges",
-     "note": "Les personnes protégées sont celles que la pratique peut induire en erreur. Ce n'est pas le bon père de famille du Code civil, ==assez lucide et raisonnable pour déjouer les pièges des pratiques trompeuses.=="
+     "note": "Les personnes protégées sont celles que la pratique peut induire en erreur. Ce n'est pas le bon père de famille du Code civil, ==assez lucide et raisonnable pour déjouer les pièges des pratiques trompeuses.==",
+     "x": 1775,
+     "y": -417
     },
     {
      "id": "n10",
      "type": "idee",
      "title": "Pratique visant une catégorie vulnérable, jugée selon son discernement moyen",
-     "note": "Un correctif est apporté lorsque la pratique vise une catégorie particulière de consommateurs vulnérables en raison d'une infirmité mentale ou physique, de leur âge ou de leur crédulité. Le caractère déloyal s'apprécie alors ==au regard du discernement moyen de la catégorie.=="
+     "note": "Un correctif est apporté lorsque la pratique vise une catégorie particulière de consommateurs vulnérables en raison d'une infirmité mentale ou physique, de leur âge ou de leur crédulité. Le caractère déloyal s'apprécie alors ==au regard du discernement moyen de la catégorie.==",
+     "x": 1764,
+     "y": -272
     },
     {
      "id": "n11",
      "type": "texte",
      "title": "Art. 62 : actions trompeuses, et en principe omissions trompeuses",
-     "note": "On fait ressortir des dispositions de l'art. 62 deux sous-catégories : les actions trompeuses et les omissions trompeuses. ==La seconde ne semble pas expressément visée par le législateur ivoirien.=="
+     "note": "On fait ressortir des dispositions de l'art. 62 deux sous-catégories : les actions trompeuses et les omissions trompeuses. ==La seconde ne semble pas expressément visée par le législateur ivoirien.==",
+     "x": 590,
+     "y": 21
     },
     {
      "id": "n12",
      "type": "idee",
      "title": "Omissions trompeuses, ce qui constitue une anomalie",
-     "note": "Une pratique est aussi trompeuse si, compte tenu des limites des moyens de communication et des circonstances, elle omet, dissimule ou fournit de façon inintelligible *(le cours écrit « intelligible »)*, ambiguë ou à contretemps une information substantielle. Elle l'est encore si elle n'indique pas sa véritable intention commerciale, quand celle-ci ne ressort pas du contexte. ==Cette catégorie devrait être prise en compte par la loi.=="
+     "note": "Une pratique est aussi trompeuse si, compte tenu des limites des moyens de communication et des circonstances, elle omet, dissimule ou fournit de façon inintelligible *(le cours écrit « intelligible »)*, ambiguë ou à contretemps une information substantielle. Elle l'est encore si elle n'indique pas sa véritable intention commerciale, quand celle-ci ne ressort pas du contexte. ==Cette catégorie devrait être prise en compte par la loi.==",
+     "x": 1025,
+     "y": -123
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "Caractéristiques principales, prix, modalités de paiement, rétractation",
-     "note": "Les informations substantielles sont les caractéristiques principales du bien ou du service, le prix, les modalités de paiement ==ou encore un éventuel droit de rétractation.== Le droit de rétractation est étudié dans la carte « Information précontractuelle et droit de rétractation »."
+     "note": "Les informations substantielles sont les caractéristiques principales du bien ou du service, le prix, les modalités de paiement ==ou encore un éventuel droit de rétractation.== Le droit de rétractation est étudié dans la carte « Information précontractuelle et droit de rétractation ».",
+     "x": 1563,
+     "y": -131
     },
     {
      "id": "n14",
      "type": "notion",
      "title": "3 catégories d'actions trompeuses",
-     "note": "S'agissant des pratiques trompeuses par action, la loi distingue trois catégories. ==Les allégations fausses en sont la plus importante.=="
+     "note": "S'agissant des pratiques trompeuses par action, la loi distingue trois catégories. ==Les allégations fausses en sont la plus importante.==",
+     "x": 1021,
+     "y": 162
     },
     {
      "id": "n15",
      "type": "idee",
      "title": "Créer une confusion avec le bien, la marque ou le signe d'un concurrent",
-     "note": "Pratique qui crée une confusion avec un autre bien ou service, une marque, un nom commercial ou un autre signe distinctif d'un concurrent. Voir aussi le cours « Droit de la concurrence », carte « La confusion et le dénigrement »."
+     "note": "Pratique qui crée une confusion avec un autre bien ou service, une marque, un nom commercial ou un autre signe distinctif d'un concurrent. Voir aussi le cours « Droit de la concurrence », carte « La confusion et le dénigrement ».",
+     "x": 1493,
+     "y": 10
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "Reposer sur des allégations fausses ou de nature à induire en erreur",
-     "note": "Une pratique est trompeuse lorsqu'elle repose sur des allégations, indications ou présentations fausses ou de nature à induire en erreur. ==C'est la catégorie la plus importante.== Voir aussi le cours « Droit de la concurrence », carte « Bangui, Code pénal et action en concurrence déloyale »."
+     "note": "Une pratique est trompeuse lorsqu'elle repose sur des allégations, indications ou présentations fausses ou de nature à induire en erreur. ==C'est la catégorie la plus importante.== Voir aussi le cours « Droit de la concurrence », carte « Bangui, Code pénal et action en concurrence déloyale ».",
+     "x": 1515,
+     "y": 178
     },
     {
      "id": "n17",
      "type": "etude",
      "title": "Boisson chimique « au goût de fruits pressés », illustrée de fruits frais",
-     "note": "Une boisson faite de substances chimiques est présentée comme une boisson au goût de fruits pressés. L'allégation est exacte, mais l'image de fruits frais peut faire croire que la boisson est faite de fruits pressés, ce qui est inexact. ==Il faut interdire ces tromperies par suggestion, fréquentes et dangereuses.=="
+     "note": "Une boisson faite de substances chimiques est présentée comme une boisson au goût de fruits pressés. L'allégation est exacte, mais l'image de fruits frais peut faire croire que la boisson est faite de fruits pressés, ce qui est inexact. ==Il faut interdire ces tromperies par suggestion, fréquentes et dangereuses.==",
+     "x": 1916,
+     "y": 121
     },
     {
      "id": "n18",
      "type": "idee",
      "title": "La publicité hyperbolique, dont l'exagération est comprise",
-     "note": "N'est pas trompeuse la publicité hyperbolique, dont les messages exagèrent ouvertement. ==Le consommateur moyen est parfaitement capable d'en comprendre l'exagération.=="
+     "note": "N'est pas trompeuse la publicité hyperbolique, dont les messages exagèrent ouvertement. ==Le consommateur moyen est parfaitement capable d'en comprendre l'exagération.==",
+     "x": 1917,
+     "y": 250
     },
     {
      "id": "n19",
      "type": "idee",
      "title": "Ne pas identifier clairement la personne qui la met en œuvre",
-     "note": "Pratique qui n'identifie pas clairement la personne pour le compte de laquelle elle est mise en œuvre. Le consommateur ignore alors qui lui parle."
+     "note": "Pratique qui n'identifie pas clairement la personne pour le compte de laquelle elle est mise en œuvre. Le consommateur ignore alors qui lui parle.",
+     "x": 1501,
+     "y": 322
     },
     {
      "id": "n20",
      "type": "notion",
      "title": "6 pratiques réputées trompeuses",
-     "note": "Quelques pratiques sont réputées trompeuses. ==Il suffit de constater le comportement décrit.=="
+     "note": "Quelques pratiques sont réputées trompeuses. ==Il suffit de constater le comportement décrit.==",
+     "x": 590,
+     "y": 571
     },
     {
      "id": "n21",
      "type": "idee",
      "title": "Afficher un certificat ou un label sans autorisation",
-     "note": "Afficher un certificat, un label de qualité ou un équivalent sans avoir obtenu l'autorisation nécessaire. Voir la carte « L'information facultative »."
+     "note": "Afficher un certificat, un label de qualité ou un équivalent sans avoir obtenu l'autorisation nécessaire. Voir la carte « L'information facultative ».",
+     "x": 1028,
+     "y": 298
     },
     {
      "id": "n22",
      "type": "idee",
      "title": "Annoncer un prix puis refuser de présenter l'article",
-     "note": "Proposer l'achat d'un produit ou d'un service à un prix indiqué, puis refuser de présenter aux consommateurs l'article qui a fait l'objet de la publicité. Le prix annoncé n'est qu'un appât."
+     "note": "Proposer l'achat d'un produit ou d'un service à un prix indiqué, puis refuser de présenter aux consommateurs l'article qui a fait l'objet de la publicité. Le prix annoncé n'est qu'un appât.",
+     "x": 1028,
+     "y": 404
     },
     {
      "id": "n23",
      "type": "idee",
      "title": "Déclarer faussement une disponibilité très limitée",
-     "note": "Déclarer faussement qu'un produit ou un service ne sera disponible que pendant une période très limitée. La fausse urgence presse le consommateur."
+     "note": "Déclarer faussement qu'un produit ou un service ne sera disponible que pendant une période très limitée. La fausse urgence presse le consommateur.",
+     "x": 1028,
+     "y": 510
     },
     {
      "id": "n24",
      "type": "idee",
      "title": "Affirmer faussement qu'un produit guérit des maladies",
-     "note": "Affirmer faussement qu'un bien ou une prestation de service est de nature à guérir des maladies. Le cours écrit « des malades »."
+     "note": "Affirmer faussement qu'un bien ou une prestation de service est de nature à guérir des maladies. Le cours écrit « des malades ».",
+     "x": 1028,
+     "y": 616
     },
     {
      "id": "n25",
      "type": "idee",
      "title": "Annoncer un concours ou un prix sans l'attribuer",
-     "note": "Affirmer qu'un concours est organisé ou qu'un prix peut être gagné, sans attribuer les prix décrits ou un équivalent raisonnable. Voir la carte « Les loteries publicitaires »."
+     "note": "Affirmer qu'un concours est organisé ou qu'un prix peut être gagné, sans attribuer les prix décrits ou un équivalent raisonnable. Voir la carte « Les loteries publicitaires ».",
+     "x": 1028,
+     "y": 734
     },
     {
      "id": "n26",
      "type": "idee",
      "title": "Dire gratuit un produit qui oblige à payer autre chose",
-     "note": "Décrire un produit ou un service comme gratuit alors que le consommateur doit payer autre chose que les coûts inévitables de reprise et de livraison. Seuls ces coûts inévitables restent compatibles avec la gratuité."
+     "note": "Décrire un produit ou un service comme gratuit alors que le consommateur doit payer autre chose que les coûts inévitables de reprise et de livraison. Seuls ces coûts inévitables restent compatibles avec la gratuité.",
+     "x": 1028,
+     "y": 859
     },
     {
      "id": "n27",
      "type": "idee",
      "title": "L'annonceur, qui justifie l'exactitude de son message",
-     "note": "Le responsable d'une pratique trompeuse met à la disposition des autorités compétentes tous les éléments propres à justifier ses allégations, indications ou présentations. ==La charge de la preuve est inversée.== L'art. 90 prévoit les sanctions, que le cours ne détaille pas."
+     "note": "Le responsable d'une pratique trompeuse met à la disposition des autorités compétentes tous les éléments propres à justifier ses allégations, indications ou présentations. ==La charge de la preuve est inversée.== L'art. 90 prévoit les sanctions, que le cours ne détaille pas.",
+     "x": -510,
+     "y": 159
     },
     {
      "id": "n28",
      "type": "idee",
      "title": "Faciliter le contrôle, la preuve pesant sur le mieux placé",
-     "note": "Le législateur veut faciliter le contrôle. Il met la preuve à la charge de ==celui qui est le mieux à même de l'apporter.=="
+     "note": "Le législateur veut faciliter le contrôle. Il met la preuve à la charge de ==celui qui est le mieux à même de l'apporter.==",
+     "x": -919,
+     "y": 160
     },
     {
      "id": "n29",
      "type": "retenir",
      "title": "Tromper le consommateur moyen, par action ou par omission, est déloyal",
-     "note": "**Cadre.** Trois catégories de pratiques sont interdites (ventes sans commande, abus de faiblesse, pratiques déloyales). Est déloyale la pratique contraire à la diligence professionnelle qui altère, ou peut altérer substantiellement, le comportement du consommateur moyen (art. 60, al. 2) ; certains auteurs ramènent ces deux conditions à la seule altération. ==Le consommateur moyen est normalement informé et raisonnablement attentif et avisé==, plus faible et plus crédule que le bon père de famille ; pour une catégorie vulnérable, on retient son discernement moyen.\n\n**Actions et omissions.** L'art. 62 vise les actions trompeuses ; les omissions trompeuses (taire ou rendre inintelligible une information substantielle : caractéristiques, prix, paiement, rétractation) ne sont pas expressément visées, ce qui est une anomalie. Trois catégories d'actions : confusion avec un concurrent, allégations fausses ou trompeuses (la plus importante, y compris la tromperie par suggestion comme la boisson « au goût de fruits pressés », mais non la publicité hyperbolique), défaut d'identification de l'auteur.\n\n**Pratiques réputées trompeuses.** Faux label, prix d'appel sans article, fausse disponibilité limitée, fausse guérison, concours sans prix, fausse gratuité.\n\n**Preuve.** Inversée : l'annonceur justifie l'exactitude de son message, pour faciliter le contrôle. Sanctions : art. 90."
+     "note": "**Cadre.** Trois catégories de pratiques sont interdites (ventes sans commande, abus de faiblesse, pratiques déloyales). Est déloyale la pratique contraire à la diligence professionnelle qui altère, ou peut altérer substantiellement, le comportement du consommateur moyen (art. 60, al. 2) ; certains auteurs ramènent ces deux conditions à la seule altération. ==Le consommateur moyen est normalement informé et raisonnablement attentif et avisé==, plus faible et plus crédule que le bon père de famille ; pour une catégorie vulnérable, on retient son discernement moyen.\n\n**Actions et omissions.** L'art. 62 vise les actions trompeuses ; les omissions trompeuses (taire ou rendre inintelligible une information substantielle : caractéristiques, prix, paiement, rétractation) ne sont pas expressément visées, ce qui est une anomalie. Trois catégories d'actions : confusion avec un concurrent, allégations fausses ou trompeuses (la plus importante, y compris la tromperie par suggestion comme la boisson « au goût de fruits pressés », mais non la publicité hyperbolique), défaut d'identification de l'auteur.\n\n**Pratiques réputées trompeuses.** Faux label, prix d'appel sans article, fausse disponibilité limitée, fausse guérison, concours sans prix, fausse gratuité.\n\n**Preuve.** Inversée : l'annonceur justifie l'exactitude de son message, pour faciliter le contrôle. Sanctions : art. 90.",
+     "x": -510,
+     "y": -130
     },
     {
      "id": "n30",
      "type": "texte",
      "title": "Art. 90 : sanctions des pratiques trompeuses",
-     "note": "Les sanctions des pratiques commerciales trompeuses sont prévues par l'art. 90 de la loi relative à la consommation. ==Le même article organise la nullité du contrat issu d'une pratique agressive.=="
+     "note": "Les sanctions des pratiques commerciales trompeuses sont prévues par l'art. 90 de la loi relative à la consommation. ==Le même article organise la nullité du contrat issu d'une pratique agressive.==",
+     "x": -510,
+     "y": 8
     }
    ],
    "edges": [
@@ -9313,14 +9377,16 @@
      "id": "e1",
      "from": "n1",
      "to": "n2",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "font partie des"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "désignent :",
      "group": "fn2"
     },
@@ -9328,7 +9394,8 @@
      "id": "e3",
      "from": "n2",
      "to": "n4",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "désignent :",
      "group": "fn2"
     },
@@ -9336,7 +9403,8 @@
      "id": "e4",
      "from": "n2",
      "to": "n5",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "désignent :",
      "group": "fn2"
     },
@@ -9344,70 +9412,80 @@
      "id": "e5",
      "from": "n5",
      "to": "n6",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "définies par l'"
     },
     {
      "id": "e6",
      "from": "n6",
      "to": "n7",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "ramené par certains auteurs à"
     },
     {
      "id": "e7",
      "from": "n5",
      "to": "n8",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "s'apprécient au regard du"
     },
     {
      "id": "e8",
      "from": "n8",
      "to": "n9",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "plus faible et plus crédule que"
     },
     {
      "id": "e9",
      "from": "n8",
      "to": "n10",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "sauf"
     },
     {
      "id": "e10",
      "from": "n1",
      "to": "n11",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "sont organisées par l'"
     },
     {
      "id": "e11",
      "from": "n11",
      "to": "n12",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "ne semble pas viser expressément les"
     },
     {
      "id": "e12",
      "from": "n12",
      "to": "n13",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "portant sur une information substantielle :"
     },
     {
      "id": "e13",
      "from": "n11",
      "to": "n14",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "distingue"
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn14"
     },
@@ -9415,7 +9493,8 @@
      "id": "e15",
      "from": "n14",
      "to": "n16",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn14"
     },
@@ -9423,21 +9502,24 @@
      "id": "e16",
      "from": "n16",
      "to": "n17",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "illustré par"
     },
     {
      "id": "e17",
      "from": "n16",
      "to": "n18",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "sauf"
     },
     {
      "id": "e18",
      "from": "n14",
      "to": "n19",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn14"
     },
@@ -9445,14 +9527,16 @@
      "id": "e19",
      "from": "n1",
      "to": "n20",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "englobent d'office"
     },
     {
      "id": "e20",
      "from": "n20",
      "to": "n21",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn20"
     },
@@ -9460,7 +9544,8 @@
      "id": "e21",
      "from": "n20",
      "to": "n22",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn20"
     },
@@ -9468,7 +9553,8 @@
      "id": "e22",
      "from": "n20",
      "to": "n23",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn20"
     },
@@ -9476,7 +9562,8 @@
      "id": "e23",
      "from": "n20",
      "to": "n24",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn20"
     },
@@ -9484,7 +9571,8 @@
      "id": "e24",
      "from": "n20",
      "to": "n25",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn20"
     },
@@ -9492,7 +9580,8 @@
      "id": "e25",
      "from": "n20",
      "to": "n26",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "consistent à :",
      "group": "fn20"
     },
@@ -9500,21 +9589,24 @@
      "id": "e26",
      "from": "n1",
      "to": "n27",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "font peser la preuve sur"
     },
     {
      "id": "e27",
      "from": "n27",
      "to": "n28",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "afin de"
     },
     {
      "id": "e28",
      "from": "n1",
      "to": "n29",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se résume ainsi :"
     },
     {
@@ -9528,7 +9620,8 @@
      "id": "e29",
      "from": "n1",
      "to": "n30",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "sont sanctionnées selon l'"
     }
    ],
@@ -9707,7 +9800,9 @@
      ],
      "id": "x15"
     }
-   ]
+   ],
+   "linkVer": 1,
+   "arranged": true
   },
   {
    "id": "m-a-p2-c2-s2-p1b",
@@ -10131,129 +10226,169 @@
    "label": "Paragraphe 2",
    "order": 2,
    "title": "L'abus de faiblesse",
-   "needsLayout": true,
+   "needsLayout": false,
    "nodes": [
     {
      "id": "n1",
      "type": "paragraphe",
      "title": "L'abus de faiblesse",
-     "note": "Tous les consommateurs sont faibles face au professionnel, certains plus que d'autres. ==L'art. 56 interdit d'abuser de la faiblesse ou de l'ignorance d'autrui.== Le but prohibé est de faire souscrire des engagements. Le délit suppose l'une des six circonstances de l'art. 57 et réunit trois éléments ; il est puni par l'art. 89."
+     "note": "Tous les consommateurs sont faibles face au professionnel, certains plus que d'autres. ==L'art. 56 interdit d'abuser de la faiblesse ou de l'ignorance d'autrui.== Le but prohibé est de faire souscrire des engagements. Le délit suppose l'une des six circonstances de l'art. 57 et réunit trois éléments ; il est puni par l'art. 89.",
+     "x": 0,
+     "y": 0
     },
     {
      "id": "n2",
      "type": "notion",
      "title": "Les consommateurs sont, en général, en situation de faiblesse",
-     "note": "Les consommateurs sont, de façon générale, en situation de faiblesse par rapport aux professionnels. ==C'est la donnée de base du droit de la consommation.=="
+     "note": "Les consommateurs sont, de façon générale, en situation de faiblesse par rapport aux professionnels. ==C'est la donnée de base du droit de la consommation.==",
+     "x": 547,
+     "y": -519
     },
     {
      "id": "n3",
      "type": "notion",
      "title": "Le déséquilibre à la fois économique et de connaissances",
-     "note": "Cette situation s'explique par un déséquilibre ==à la fois économique et de connaissances.== Le professionnel est plus puissant et mieux informé."
+     "note": "Cette situation s'explique par un déséquilibre ==à la fois économique et de connaissances.== Le professionnel est plus puissant et mieux informé.",
+     "x": 947,
+     "y": -590
     },
     {
      "id": "n4",
      "type": "idee",
      "title": "Certains consommateurs sont plus faibles que d'autres",
-     "note": "Certains le sont pour des raisons intrinsèques : âge, maladie, timidité excessive. D'autres le sont pour des raisons extrinsèques ; ==le passage du cours qui les énumère est tronqué==, et le cours n'en dit pas plus."
+     "note": "Certains le sont pour des raisons intrinsèques : âge, maladie, timidité excessive. D'autres le sont pour des raisons extrinsèques ; ==le passage du cours qui les énumère est tronqué==, et le cours n'en dit pas plus.",
+     "x": 947,
+     "y": -440
     },
     {
      "id": "n5",
      "type": "texte",
      "title": "Art. 56, al. 1 : interdiction d'abuser de la faiblesse ou de l'ignorance",
-     "note": "Il est interdit d'abuser de la faiblesse ou de l'ignorance d'une personne pour lui faire souscrire des engagements ==au comptant ou à crédit, sous quelque forme que ce soit.=="
+     "note": "Il est interdit d'abuser de la faiblesse ou de l'ignorance d'une personne pour lui faire souscrire des engagements ==au comptant ou à crédit, sous quelque forme que ce soit.==",
+     "x": 547,
+     "y": -331
     },
     {
      "id": "n6",
      "type": "texte",
      "title": "Exploiter la vulnérabilité pour faire prendre des engagements mal mesurés",
-     "note": "Pour la loi ivoirienne, l'abus de faiblesse est « l'exploitation de la vulnérabilité, de l'ignorance ou de l'état de sujétion psychologique ou physique d'une personne afin de la conduire à prendre des engagements ==dont elle ne peut apprécier la portée== »."
+     "note": "Pour la loi ivoirienne, l'abus de faiblesse est « l'exploitation de la vulnérabilité, de l'ignorance ou de l'état de sujétion psychologique ou physique d'une personne afin de la conduire à prendre des engagements ==dont elle ne peut apprécier la portée== ».",
+     "x": 1030,
+     "y": -318
     },
     {
      "id": "n7",
      "type": "notion",
      "title": "6 circonstances de l'art. 57",
      "note": "Pour que l'abus de faiblesse constitue un délit, il faut d'abord qu'il soit commis à l'occasion de l'une des circonstances énumérées par l'art. 57. ==Une seule suffit.==",
+     "x": 547,
+     "y": 271,
      "logic": "ou"
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "Visites à domicile",
-     "note": "Le professionnel se rend chez la personne. Voir aussi la carte « Les pratiques commerciales agressives »."
+     "note": "Le professionnel se rend chez la personne. Voir aussi la carte « Les pratiques commerciales agressives ».",
+     "x": 1043,
+     "y": -82
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "Démarchage par téléphone ou télécopie",
-     "note": "La sollicitation se fait à distance. La victime n'a pas choisi d'être démarchée."
+     "note": "La sollicitation se fait à distance. La victime n'a pas choisi d'être démarchée.",
+     "x": 1045,
+     "y": 37
     },
     {
      "id": "n10",
      "type": "idee",
      "title": "Sollicitation à domicile à se rendre sur un lieu de vente, avec avantages",
-     "note": "La sollicitation personnalisée est faite à domicile et assortie de l'offre d'avantages particuliers. Elle attire la personne vers le lieu de vente."
+     "note": "La sollicitation personnalisée est faite à domicile et assortie de l'offre d'avantages particuliers. Elle attire la personne vers le lieu de vente.",
+     "x": 1043,
+     "y": 171
     },
     {
      "id": "n11",
      "type": "idee",
      "title": "Réunions ou excursions organisées par l'auteur ou à son profit",
-     "note": "Les réunions ou excursions sont organisées par l'auteur de l'infraction ou à son profit. Voir la carte « Démarchage, vente à domicile ou dans les lieux de travail »."
+     "note": "Les réunions ou excursions sont organisées par l'auteur de l'infraction ou à son profit. Voir la carte « Démarchage, vente à domicile ou dans les lieux de travail ».",
+     "x": 1043,
+     "y": 314
     },
     {
      "id": "n12",
      "type": "idee",
      "title": "Transaction hors des lieux de vente, ou en foire ou salon",
-     "note": "La transaction est réalisée hors des lieux de vente, ou dans le cadre de foires ou de salons. Le cadre inhabituel affaiblit la vigilance."
+     "note": "La transaction est réalisée hors des lieux de vente, ou dans le cadre de foires ou de salons. Le cadre inhabituel affaiblit la vigilance.",
+     "x": 1043,
+     "y": 479
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "Transaction en urgence, sans pouvoir faire jouer la concurrence",
-     "note": "La transaction est conclue dans une situation d'urgence. ==L'urgence a mis la victime dans l'impossibilité de faire jouer la concurrence.=="
+     "note": "La transaction est conclue dans une situation d'urgence. ==L'urgence a mis la victime dans l'impossibilité de faire jouer la concurrence.==",
+     "x": 1043,
+     "y": 619
     },
     {
      "id": "n14",
      "type": "idee",
      "title": "Hors de ces circonstances, l'abus ne serait pas punissable",
-     "note": "Quid d'un abus de faiblesse commis en dehors des circonstances citées ? Il ne devrait pas être punissable. ==Cette impunité paraît inéquitable.=="
+     "note": "Quid d'un abus de faiblesse commis en dehors des circonstances citées ? Il ne devrait pas être punissable. ==Cette impunité paraît inéquitable.==",
+     "x": 547,
+     "y": 499
     },
     {
      "id": "n15",
      "type": "notion",
      "title": "3 éléments du délit",
      "note": "Dans l'une des circonstances, le délit consiste à abuser de la faiblesse ou de l'ignorance d'une personne pour lui faire souscrire des engagements. Il faut que les circonstances montrent qu'elle ne pouvait apprécier la portée de ses engagements ou déceler les ruses employées, ==ou qu'elle a été soumise à une contrainte.==",
+     "x": -537,
+     "y": 117,
      "logic": "et"
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "La faiblesse ou l'ignorance de la personne",
-     "note": "Certaines personnes sont naturellement vulnérables : enfants, vieillards, illettrés. Le délit est aussi constitué quand des circonstances extérieures rendent vulnérable une personne qui, autrement, serait en pleine possession de ses moyens. ==La vulnérabilité peut être momentanée.=="
+     "note": "Certaines personnes sont naturellement vulnérables : enfants, vieillards, illettrés. Le délit est aussi constitué quand des circonstances extérieures rendent vulnérable une personne qui, autrement, serait en pleine possession de ses moyens. ==La vulnérabilité peut être momentanée.==",
+     "x": -985,
+     "y": -20
     },
     {
      "id": "n17",
      "type": "idee",
      "title": "L'abus de cette faiblesse ou de cette ignorance",
-     "note": "Le délit suppose encore que l'auteur ait abusé de la faiblesse ou de l'ignorance d'autrui. La seule faiblesse de la victime ne suffit pas."
+     "note": "Le délit suppose encore que l'auteur ait abusé de la faiblesse ou de l'ignorance d'autrui. La seule faiblesse de la victime ne suffit pas.",
+     "x": -986,
+     "y": 135
     },
     {
      "id": "n18",
      "type": "idee",
      "title": "Des engagements souscrits au comptant ou à crédit",
-     "note": "Il faut enfin que l'abus ait conduit la victime à souscrire des engagements, au comptant ou à crédit. ==L'abus doit avoir produit un engagement.=="
+     "note": "Il faut enfin que l'abus ait conduit la victime à souscrire des engagements, au comptant ou à crédit. ==L'abus doit avoir produit un engagement.==",
+     "x": -985,
+     "y": 241
     },
     {
      "id": "n19",
      "type": "retenir",
      "title": "Abuser de la faiblesse, dans des circonstances précises, est un délit",
-     "note": "**Constat.** Les consommateurs sont faibles face aux professionnels en raison d'un déséquilibre économique et de connaissances ; certains le sont davantage (âge, maladie, timidité excessive…).\n\n**Interdiction.** L'art. 56, al. 1, interdit d'abuser de la faiblesse ou de l'ignorance d'une personne pour lui faire souscrire des engagements au comptant ou à crédit ; l'abus est l'exploitation de la vulnérabilité, de l'ignorance ou de la sujétion pour obtenir des engagements dont la portée échappe à la victime.\n\n**Circonstances.** ==Le délit suppose l'une des six circonstances de l'art. 57== : visites à domicile, démarchage téléphonique, sollicitation à domicile avec avantages, réunions ou excursions, transaction hors des lieux de vente ou en foire, urgence. Hors de ces circonstances, l'abus serait impuni, ce qui paraît inéquitable.\n\n**Éléments.** Trois éléments cumulés : faiblesse ou ignorance (naturelle ou momentanée), abus, engagements souscrits. Sanctions : art. 89, que le cours ne détaille pas."
+     "note": "**Constat.** Les consommateurs sont faibles face aux professionnels en raison d'un déséquilibre économique et de connaissances ; certains le sont davantage (âge, maladie, timidité excessive…).\n\n**Interdiction.** L'art. 56, al. 1, interdit d'abuser de la faiblesse ou de l'ignorance d'une personne pour lui faire souscrire des engagements au comptant ou à crédit ; l'abus est l'exploitation de la vulnérabilité, de l'ignorance ou de la sujétion pour obtenir des engagements dont la portée échappe à la victime.\n\n**Circonstances.** ==Le délit suppose l'une des six circonstances de l'art. 57== : visites à domicile, démarchage téléphonique, sollicitation à domicile avec avantages, réunions ou excursions, transaction hors des lieux de vente ou en foire, urgence. Hors de ces circonstances, l'abus serait impuni, ce qui paraît inéquitable.\n\n**Éléments.** Trois éléments cumulés : faiblesse ou ignorance (naturelle ou momentanée), abus, engagements souscrits. Sanctions : art. 89, que le cours ne détaille pas.",
+     "x": -613,
+     "y": -121
     },
     {
      "id": "n20",
      "type": "texte",
      "title": "Art. 89 : sanctions du délit d'abus de faiblesse",
-     "note": "Réunis dans l'une des circonstances de l'art. 57, la faiblesse, l'abus et l'engagement souscrit forment un délit. ==Ses sanctions sont fixées par l'art. 89 de la loi.=="
+     "note": "Réunis dans l'une des circonstances de l'art. 57, la faiblesse, l'abus et l'engagement souscrit forment un délit. ==Ses sanctions sont fixées par l'art. 89 de la loi.==",
+     "x": -613,
+     "y": -17
     }
    ],
    "edges": [
@@ -10261,49 +10396,56 @@
      "id": "e1",
      "from": "n1",
      "to": "n2",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "repose sur le constat que"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "a pour cause"
     },
     {
      "id": "e3",
      "from": "n2",
      "to": "n4",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "s'aggrave quand"
     },
     {
      "id": "e4",
      "from": "n1",
      "to": "n5",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "interdit par l'"
     },
     {
      "id": "e5",
      "from": "n5",
      "to": "n6",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "précisé par la définition légale :"
     },
     {
      "id": "e6",
      "from": "n1",
      "to": "n7",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "n'est un délit que dans l'une des"
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se rapportent à :",
      "group": "fn7"
     },
@@ -10311,7 +10453,8 @@
      "id": "e8",
      "from": "n7",
      "to": "n9",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se rapportent à :",
      "group": "fn7"
     },
@@ -10319,7 +10462,8 @@
      "id": "e9",
      "from": "n7",
      "to": "n10",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se rapportent à :",
      "group": "fn7"
     },
@@ -10327,7 +10471,8 @@
      "id": "e10",
      "from": "n7",
      "to": "n11",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se rapportent à :",
      "group": "fn7"
     },
@@ -10335,7 +10480,8 @@
      "id": "e11",
      "from": "n7",
      "to": "n12",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se rapportent à :",
      "group": "fn7"
     },
@@ -10343,7 +10489,8 @@
      "id": "e12",
      "from": "n7",
      "to": "n13",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se rapportent à :",
      "group": "fn7"
     },
@@ -10351,21 +10498,24 @@
      "id": "e13",
      "from": "n1",
      "to": "n14",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "critiqué parce que"
     },
     {
      "id": "e14",
      "from": "n1",
      "to": "n15",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "est constitué de"
     },
     {
      "id": "e15",
      "from": "n15",
      "to": "n16",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "réunissent :",
      "group": "fn15"
     },
@@ -10373,7 +10523,8 @@
      "id": "e16",
      "from": "n15",
      "to": "n17",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "réunissent :",
      "group": "fn15"
     },
@@ -10381,7 +10532,8 @@
      "id": "e17",
      "from": "n15",
      "to": "n18",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "réunissent :",
      "group": "fn15"
     },
@@ -10389,7 +10541,8 @@
      "id": "e18",
      "from": "n1",
      "to": "n19",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se résume ainsi :"
     },
     {
@@ -10403,7 +10556,8 @@
      "id": "e19",
      "from": "n1",
      "to": "n20",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "est puni selon l'"
     }
    ],
@@ -10517,7 +10671,9 @@
      ],
      "id": "x9"
     }
-   ]
+   ],
+   "linkVer": 1,
+   "arranged": true
   },
   {
    "id": "m-a-p2-c2-s2-p3",
