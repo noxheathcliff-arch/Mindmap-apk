@@ -250,5 +250,5 @@
   };
   AG.undo = () => { H().undo(); return 'ok'; };
   AG.tidy = (mode) => { H().tidy(mode || undefined); return 'ok'; };
-  AG.dump = () => { const m = H().map; return JSON.stringify({ id: m.id, nodes: m.nodes, edges: m.edges, layout: m.layout, arranged: m.arranged, keepPos: m.keepPos }); };
+  AG.dump = () => { const m = H().map; return JSON.stringify({ id: m.id, nodes: m.nodes, edges: m.edges, layout: m.layout, arranged: m.arranged, keepPos: m.keepPos, linkVer: m.linkVer }); };
 })();

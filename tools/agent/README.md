@@ -32,6 +32,10 @@ Une ligne `js …` est exécutée telle quelle dans la page.
 ## Sauver
 `save` écrit la carte ouverte dans `cours/cours-droit-consommation.json` (indentation 1),
 pose `arranged:true` et incrémente le `rev` de `BUNDLED` (`js/app.js`) → mise à jour chez tous.
+Les liens sont écrits tels que l'agent les voit (`kind`, `wasTree`, `linkVer`) : une carte `arranged`
+n'est plus migrée chez l'utilisateur, donc tout écart changerait le tracé chez lui.
+Puis `save` lance `verif` : un navigateur neuf recharge le cours livré et compare positions, tailles,
+liens et diagnostic → `IDENTIQUE` attendu. `verif` existe aussi seul.
 `lib` recharge `inpage.js` sans redémarrer.
 
 ## Recette type

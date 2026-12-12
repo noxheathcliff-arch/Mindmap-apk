@@ -70,6 +70,24 @@ const resolvePt = async (a, b) => (/^[ne]\d+$|^[a-z]/i.test(a) && b === undefine
 
 async function settle() { await page.waitForTimeout(120); }
 
+/* Ce que l'agent voit = ce que l'utilisateur recevra : un navigateur neuf (stockage vide) recharge
+   le cours livré, ouvre la carte et compare positions, tailles, liens et diagnostic. */
+const SIG = () => { const m = R.agentHook.map; return JSON.stringify([m.nodes.map((n) => [n.id, Math.round(n.x), Math.round(n.y), n.w, n.h, n.title]), m.edges.map((e) => [e.id, e.from, e.to, e.kind, !!e.wasTree, e.label || '', e.bend || 0]), !!m.arranged, m.linkVer || 0]); };
+async function verify(id) {
+  const a = await page.evaluate(SIG);
+  const c2 = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
+  try {
+    await c2.addInitScript(LIB); const p2 = await c2.newPage();
+    await p2.goto(`http://127.0.0.1:${APP_PORT}/`);
+    await p2.waitForFunction(() => window.R && R.store && R.store.data && R.store.data.maps && R.store.data.maps.length > 0, null, { timeout: 30000 });
+    await p2.evaluate((id) => { location.hash = '#/carte/' + id; }, id);
+    await p2.waitForFunction((id) => window.R && R.agentHook && R.agentHook.map.id === id, id, { timeout: 10000 });
+    await p2.waitForTimeout(800);
+    const b = await p2.evaluate(SIG); const k = await p2.evaluate(() => AG.chk());
+    return (a === b ? 'vérif : IDENTIQUE chez un utilisateur neuf' : 'vérif : DIFFÉRENT chez un utilisateur neuf !') + ' · chk ' + k;
+  } finally { await c2.close(); }
+}
+
 /* ---------- commandes ---------- */
 const C = {
   async ls(f) { return page.evaluate((f) => R.store.data.maps.filter((m) => !f || (m.title + m.id).toLowerCase().includes(f.toLowerCase())).map((m) => `${m.id} "${m.title}" ${m.nodes.length}n`).join('\n'), f || ''); },
@@ -82,6 +100,7 @@ const C = {
   async mode(m) { await page.evaluate((m) => R.agentHook.setMode(m), m); await settle(); return 'ok'; },
   async st(full) { return ev('st', !!full); },
   async chk() { await settle(); return ev('chk'); },
+  async verif() { return verify(await page.evaluate(() => R.agentHook.map.id)); },
   mv: (id, x, y) => ev('mv', id, x, y), mvt: (id, dx, dy) => ev('mvt', id, dx, dy), at: (id, x, y, t) => ev('at', id, x, y, !!t),
   ttl: (id, ...t) => ev('ttl', id, t.join(' ')), note: (id, ...t) => ev('note', id, t.join(' ')), lbl: (id, ...t) => ev('lbl', id, t.join(' ')),
   w: (id, px) => ev('w', id, px), bend: (id, x, y) => ev('bend', id, x, y), flip: (id) => ev('flip', id),
@@ -123,18 +142,18 @@ const C = {
     const t = d.maps.find((x) => x.id === m.id); if (!t) throw new Error('carte absente du fichier : ' + m.id);
     const keep = new Set(['id', 'type', 'title', 'note', 'x', 'y', 'w', 'h', 'r', 'fs', 'font', 'bold', 'pre', 'color', 'em', 'collapsed', 'logic', 'ref', 'refNode', 'img']);
     t.nodes = m.nodes.map((n) => Object.fromEntries(Object.entries(n).filter(([k, v]) => keep.has(k) && v !== undefined && v !== null && v !== '' && !(k === 'collapsed' && !v)).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 10) / 10 : v])));
-    const kindOf = new Map(t.edges.map((e) => [e.id, e.kind]));
-    t.edges = m.edges.map((e) => { const o = {}; for (const k of ['id', 'from', 'to', 'kind', 'label', 'group', 'join', 'a1', 'a2', 'bend', 'via', 'style']) if (e[k] !== undefined && e[k] !== null && e[k] !== '') o[k] = e[k]; if (kindOf.has(e.id)) o.kind = kindOf.get(e.id); else if (e.wasTree) o.kind = 'tree'; if (o.bend) o.bend = { x: Math.round(o.bend.x), y: Math.round(o.bend.y) }; return o; });
+    // liens écrits EXACTEMENT comme vus par l'agent (kind + wasTree) : une carte arranged n'est plus
+    // migrée chez l'utilisateur, donc remettre 'tree' ici changerait le tracé et les libellés chez lui
+    t.edges = m.edges.map((e) => { const o = {}; for (const k of ['id', 'from', 'to', 'kind', 'wasTree', 'label', 'group', 'join', 'a1', 'a2', 'bend', 'via', 'style']) if (e[k] !== undefined && e[k] !== null && e[k] !== '' && e[k] !== false) o[k] = e[k]; if (o.bend) o.bend = { x: Math.round(o.bend.x), y: Math.round(o.bend.y) }; return o; });
+    if (m.linkVer) t.linkVer = m.linkVer; else delete t.linkVer;
     t.arranged = true; t.needsLayout = false; delete t.layoutPick;
     fs.writeFileSync(fp, JSON.stringify(d, null, 1) + '\n');
     // nouvelle version du cours livré : rev + 1 (CLAUDE.md)
     const ap = path.join(ROOT, 'js/app.js'); let s = fs.readFileSync(ap, 'utf8');
-    const re = new RegExp(`(file: '${file.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}'[^}]*)`);
     let rev = null;
     s = s.replace(/\{ key: '[^']+', rev: (\d+), file: '([^']+)'/g, (all, r, f) => { if (f !== file) return all; rev = +r + 1; return all.replace('rev: ' + r, 'rev: ' + rev); });
     if (rev) fs.writeFileSync(ap, s);
-    void re;
-    return `sauvé ${m.id} → ${file}${rev ? ' (rev ' + rev + ')' : ''}`;
+    return `sauvé ${m.id} → ${file}${rev ? ' (rev ' + rev + ')' : ''}\n` + await verify(m.id);
   },
   /** recharge la bibliothèque inpage.js sans relancer le navigateur */
   async lib() { await page.evaluate(fs.readFileSync(path.join(__dirname, 'inpage.js'), 'utf8')); return 'lib ok'; },

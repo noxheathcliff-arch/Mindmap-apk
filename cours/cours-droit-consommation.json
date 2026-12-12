@@ -806,8 +806,8 @@
      "type": "idee",
      "title": "Démarchage, crédit à la consommation et clauses abusives sont réservés aux personnes physiques",
      "note": "Le bénéfice de quelques dispositions est réservé aux personnes physiques : les règles sur le **démarchage**, celles sur le **crédit à la consommation** et celles sur les **clauses abusives**. Nuance : le domaine des clauses abusives s'étend aussi aux non-professionnels (voir la carte « Le domaine d'application », Partie II, Chapitre 3).",
-     "x": 1097.4,
-     "y": 367.5
+     "x": 1137.4,
+     "y": 407.5
     },
     {
      "id": "n15",
@@ -882,28 +882,32 @@
      "id": "e1",
      "from": "n1",
      "to": "n2",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "part de la formule"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "ce qui suggère que"
     },
     {
      "id": "e3",
      "from": "n1",
      "to": "n4",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "est donnée par l'"
     },
     {
      "id": "e4",
      "from": "n4",
      "to": "n5",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "vise",
      "group": "g2"
     },
@@ -911,7 +915,8 @@
      "id": "e5",
      "from": "n4",
      "to": "n6",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "vise",
      "group": "g2"
     },
@@ -919,35 +924,40 @@
      "id": "e6",
      "from": "n6",
      "to": "n7",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "y compris"
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "illustré par"
     },
     {
      "id": "e8",
      "from": "n1",
      "to": "n9",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "repose sur"
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "d'où la définition du"
     },
     {
      "id": "e10",
      "from": "n1",
      "to": "n11",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "soulève la question :",
      "group": "g1"
     },
@@ -955,49 +965,56 @@
      "id": "e11",
      "from": "n11",
      "to": "n12",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "reçoit pour réponse :"
     },
     {
      "id": "e12",
      "from": "n12",
      "to": "n13",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "parce que"
     },
     {
      "id": "e13",
      "from": "n12",
      "to": "n14",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "c'est pourquoi"
     },
     {
      "id": "e14",
      "from": "n12",
      "to": "n15",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "sauf"
     },
     {
      "id": "e15",
      "from": "n15",
      "to": "n16",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "illustré par"
     },
     {
      "id": "e16",
      "from": "n15",
      "to": "n17",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "bénéficient alors de"
     },
     {
      "id": "e17",
      "from": "n1",
      "to": "n18",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "soulève la question :",
      "group": "g1"
     },
@@ -1005,14 +1022,16 @@
      "id": "e18",
      "from": "n1",
      "to": "n19",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "en délimite le cœur par"
     },
     {
      "id": "e19",
      "from": "n19",
      "to": "n20",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "tiennent à :",
      "group": "fn19"
     },
@@ -1020,7 +1039,8 @@
      "id": "e20",
      "from": "n19",
      "to": "n21",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "tiennent à :",
      "group": "fn19"
     },
@@ -1028,7 +1048,8 @@
      "id": "e21",
      "from": "n1",
      "to": "n22",
-     "kind": "tree",
+     "kind": "link",
+     "wasTree": true,
      "label": "se résume ainsi :"
     },
     {
@@ -1159,7 +1180,8 @@
      ]
     }
    ],
-   "arranged": true
+   "arranged": true,
+   "linkVer": 1
   },
   {
    "id": "m-a-p1-s1-p1b",
