@@ -197,19 +197,19 @@
      "id": "n3",
      "type": "idee",
      "title": "Un ensemble de lois spéciales, à l'opposé du droit commun",
-     "note": ""
+     "note": "Le droit de la consommation est fait de **lois spéciales**. Elles s'écartent du droit commun des contrats, qui traite les parties comme égales."
     },
     {
      "id": "n4",
      "type": "idee",
      "title": "Assurer la protection du consommateur",
-     "note": ""
+     "note": "Ces lois ont un but : **protéger le consommateur**, partie jugée faible face au professionnel."
     },
     {
      "id": "n5",
      "type": "idee",
      "title": "Avant ou lors de l'exécution du contrat",
-     "note": ""
+     "note": "La protection joue **avant** le contrat (information, publicité, démarchage) et **pendant son exécution** (livraison, garanties, clauses)."
     },
     {
      "id": "n6",
@@ -516,7 +516,7 @@
      "from": "n1",
      "to": "n26",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -742,7 +742,7 @@
      "id": "n8",
      "type": "idee",
      "title": "La famille qui utilise le bien acheté par l'un de ses membres",
-     "note": "Illustre : Les tiers utilisateurs approuvés par l'acheteur. Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs."
+     "note": "Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs."
     },
     {
      "id": "n9",
@@ -790,7 +790,7 @@
      "id": "n16",
      "type": "idee",
      "title": "Associations sans but lucratif, syndicats de copropriétaires, voire partis politiques",
-     "note": "Illustre : Les personnes morales de droit privé à activité non professionnelle. Ces groupements n'exercent pas d'activité professionnelle et peuvent donc être traités en consommateurs."
+     "note": "Ces groupements n'exercent pas d'activité professionnelle et peuvent donc être traités en consommateurs."
     },
     {
      "id": "n17",
@@ -909,7 +909,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": ""
+     "label": "reçoit pour réponse :"
     },
     {
      "id": "e12",
@@ -966,21 +966,23 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": ""
+     "label": "tiennent à :",
+     "group": "fn19"
     },
     {
      "id": "e20",
      "from": "n19",
      "to": "n21",
      "kind": "tree",
-     "label": ""
+     "label": "tiennent à :",
+     "group": "fn19"
     },
     {
      "id": "e21",
      "from": "n1",
      "to": "n22",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -1178,7 +1180,7 @@
      "id": "n10",
      "type": "etude",
      "title": "Privés de leur téléphone, beaucoup feraient n'importe quoi pour le récupérer",
-     "note": "Illustre : Un consentement qui manque d'intégrité et de clairvoyance. Des études ont porté sur le comportement des personnes privées de leurs ordinateurs, téléphones ou tablettes : beaucoup d'utilisateurs seraient prêts à faire n'importe quoi pour récupérer l'outil. On s'est même demandé si ces outils étaient devenus des biens indispensables."
+     "note": "Des études ont porté sur le comportement des personnes privées de leurs ordinateurs, téléphones ou tablettes : beaucoup d'utilisateurs seraient prêts à faire n'importe quoi pour récupérer l'outil. On s'est même demandé si ces outils étaient devenus des biens indispensables."
     },
     {
      "id": "n11",
@@ -1262,7 +1264,7 @@
      "id": "n24",
      "type": "idee",
      "title": "Le droit des obligations revivifié : cause, bonne foi, abus de droit",
-     "note": "Illustre : Une complémentarité incontournable avec le droit commun. Le droit de la consommation a sans doute contribué à revivifier le droit des obligations, par la ==redécouverte de la cause, de la bonne foi et de l'abus de droit.=="
+     "note": "Le droit de la consommation a sans doute contribué à revivifier le droit des obligations, par la ==redécouverte de la cause, de la bonne foi et de l'abus de droit.=="
     },
     {
      "id": "n25",
@@ -1504,21 +1506,24 @@
      "from": "n25",
      "to": "n26",
      "kind": "tree",
-     "label": ""
+     "label": "se voient dans :",
+     "group": "fn25"
     },
     {
      "id": "e26",
      "from": "n25",
      "to": "n27",
      "kind": "tree",
-     "label": ""
+     "label": "se voient dans :",
+     "group": "fn25"
     },
     {
      "id": "e27",
      "from": "n25",
      "to": "n28",
      "kind": "tree",
-     "label": ""
+     "label": "se voient dans :",
+     "group": "fn25"
     },
     {
      "id": "e28",
@@ -1560,7 +1565,7 @@
      "from": "n1",
      "to": "n34",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -1824,7 +1829,7 @@
      "id": "n8",
      "type": "idee",
      "title": "Achat pour revendre, banque, bourse, change, courtage, assurances, transit",
-     "note": "Illustre : Acte de commerce par nature. L'achat de biens meubles ou immeubles en vue de leur revente et les opérations de banque, de bourse, de change, de courtage, d'assurances et de transit ont le caractère d'actes de commerce."
+     "note": "L'achat de biens meubles ou immeubles en vue de leur revente et les opérations de banque, de bourse, de change, de courtage, d'assurances et de transit ont le caractère d'actes de commerce."
     },
     {
      "id": "n9",
@@ -1920,7 +1925,7 @@
      "id": "n24",
      "type": "etude",
      "title": "Les gérants de cabine, qui achètent de la technologie pour la revendre",
-     "note": "Illustre : Faire obstacle à la protection de la personne physique. Faute d'emploi dans leur domaine de formation, des personnes physiques gèrent des cabines téléphoniques. Le taux élevé de chômage les pousse à contracter avec les opérateurs de téléphonie mobile pour acheter de la technologie à des fins de revente. On aurait pu les traiter en consommateurs si l'article 1er, alinéa 2, ne visait pas celui qui achète une technologie pour sa revente."
+     "note": "Faute d'emploi dans leur domaine de formation, des personnes physiques gèrent des cabines téléphoniques. Le taux élevé de chômage les pousse à contracter avec les opérateurs de téléphonie mobile pour acheter de la technologie à des fins de revente. On aurait pu les traiter en consommateurs si l'article 1er, alinéa 2, ne visait pas celui qui achète une technologie pour sa revente."
     },
     {
      "id": "n25",
@@ -1950,7 +1955,7 @@
      "id": "n29",
      "type": "idee",
      "title": "Le petit commerçant comme la grande distribution, l'artisan comme l'industrie",
-     "note": "Illustre : Indistinctement aux petites et aux grandes entreprises. Le petit commerçant de quartier lui est soumis comme la grande entreprise de distribution, le petit artisan comme la grande entreprise industrielle."
+     "note": "Le petit commerçant de quartier lui est soumis comme la grande entreprise de distribution, le petit artisan comme la grande entreprise industrielle."
     },
     {
      "id": "n30",
@@ -2125,7 +2130,7 @@
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": ""
+     "label": "reçoit pour réponse :"
     },
     {
      "id": "e18",
@@ -2244,7 +2249,8 @@
      "from": "n34",
      "to": "n35",
      "kind": "tree",
-     "label": ""
+     "label": "reçoit une réponse double :",
+     "group": "fn34"
     },
     {
      "id": "e35",
@@ -2258,14 +2264,15 @@
      "from": "n34",
      "to": "n37",
      "kind": "tree",
-     "label": ""
+     "label": "reçoit une réponse double :",
+     "group": "fn34"
     },
     {
      "id": "e37",
      "from": "n1",
      "to": "n38",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -2863,28 +2870,32 @@
      "from": "n27",
      "to": "n28",
      "kind": "tree",
-     "label": ""
+     "label": "se composent de :",
+     "group": "fn27"
     },
     {
      "id": "e28",
      "from": "n27",
      "to": "n29",
      "kind": "tree",
-     "label": ""
+     "label": "se composent de :",
+     "group": "fn27"
     },
     {
      "id": "e29",
      "from": "n27",
      "to": "n30",
      "kind": "tree",
-     "label": ""
+     "label": "se composent de :",
+     "group": "fn27"
     },
     {
      "id": "e30",
      "from": "n27",
      "to": "n31",
      "kind": "tree",
-     "label": ""
+     "label": "se composent de :",
+     "group": "fn27"
     },
     {
      "id": "e31",
@@ -2898,7 +2909,7 @@
      "from": "n1",
      "to": "n33",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -3255,7 +3266,7 @@
      "from": "n1",
      "to": "n12",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -3477,7 +3488,7 @@
      "from": "n1",
      "to": "n11",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -3878,7 +3889,8 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": ""
+     "label": "trouve sa réponse dans :",
+     "group": "fn14"
     },
     {
      "id": "e15",
@@ -3892,7 +3904,8 @@
      "from": "n14",
      "to": "n17",
      "kind": "tree",
-     "label": ""
+     "label": "trouve sa réponse dans :",
+     "group": "fn14"
     },
     {
      "id": "e17",
@@ -3913,7 +3926,8 @@
      "from": "n14",
      "to": "n20",
      "kind": "tree",
-     "label": ""
+     "label": "trouve sa réponse dans :",
+     "group": "fn14"
     },
     {
      "id": "e20",
@@ -3927,7 +3941,8 @@
      "from": "n14",
      "to": "n22",
      "kind": "tree",
-     "label": ""
+     "label": "trouve sa réponse dans :",
+     "group": "fn14"
     },
     {
      "id": "e22",
@@ -4025,7 +4040,7 @@
      "from": "n1",
      "to": "n36",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -4568,14 +4583,16 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": ""
+     "label": "se nomment :",
+     "group": "fn14"
     },
     {
      "id": "e16",
      "from": "n14",
      "to": "n16",
      "kind": "tree",
-     "label": ""
+     "label": "se nomment :",
+     "group": "fn14"
     },
     {
      "id": "e17",
@@ -4713,7 +4730,7 @@
      "from": "n1",
      "to": "n35",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -5167,7 +5184,7 @@
      "from": "n1",
      "to": "n18",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -5311,19 +5328,19 @@
      "id": "n3",
      "type": "idee",
      "title": "Un message bref : un mot ou un groupe de mots",
-     "note": ""
+     "note": "Le signe de qualité est un **message bref** : un mot ou un groupe de mots porté à la connaissance des consommateurs."
     },
     {
      "id": "n4",
      "type": "idee",
      "title": "Certaines qualités d'un produit ou d'un service",
-     "note": ""
+     "note": "Ce message atteste qu'un produit ou un service présente **certaines qualités**, que le consommateur ne peut pas vérifier seul."
     },
     {
      "id": "n5",
      "type": "idee",
      "title": "Un organisme indépendant",
-     "note": "",
+     "note": "Les qualités annoncées sont garanties par un **organisme indépendant** du professionnel. Sans cette garantie, le signe n'est qu'une allégation.",
      "em": "indépendant"
     },
     {
@@ -5366,14 +5383,14 @@
      "id": "n12",
      "type": "idee",
      "title": "Un organisme distinct du professionnel, saisi à sa demande",
-     "note": "",
+     "note": "La certification est exercée par un organisme **distinct** du fabricant, de l'importateur, du vendeur ou du prestataire, qui le saisit lui-même (art. 7, al. 1).",
      "em": "distinct"
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "La conformité du produit à un référentiel, sous contrôles",
-     "note": ""
+     "note": "L'organisme atteste que le produit est **conforme à un référentiel** : des caractéristiques décrites à l'avance et soumises à des contrôles."
     },
     {
      "id": "n15",
@@ -5514,7 +5531,7 @@
      "from": "n1",
      "to": "n18",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -6540,7 +6557,7 @@
      "from": "n1",
      "to": "n13",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -6894,42 +6911,48 @@
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": ""
+     "label": "exigent :",
+     "group": "fn15"
     },
     {
      "id": "e16",
      "from": "n15",
      "to": "n17",
      "kind": "tree",
-     "label": ""
+     "label": "exigent :",
+     "group": "fn15"
     },
     {
      "id": "e17",
      "from": "n15",
      "to": "n18",
      "kind": "tree",
-     "label": ""
+     "label": "exigent :",
+     "group": "fn15"
     },
     {
      "id": "e18",
      "from": "n15",
      "to": "n19",
      "kind": "tree",
-     "label": ""
+     "label": "exigent :",
+     "group": "fn15"
     },
     {
      "id": "e19",
      "from": "n15",
      "to": "n20",
      "kind": "tree",
-     "label": ""
+     "label": "exigent :",
+     "group": "fn15"
     },
     {
      "id": "e20",
      "from": "n15",
      "to": "n21",
      "kind": "tree",
-     "label": ""
+     "label": "exigent :",
+     "group": "fn15"
     },
     {
      "id": "e21",
@@ -6943,7 +6966,7 @@
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -7454,7 +7477,7 @@
      "from": "n1",
      "to": "n26",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -7874,21 +7897,24 @@
      "from": "n5",
      "to": "n6",
      "kind": "tree",
-     "label": ""
+     "label": "naissent de ce que :",
+     "group": "fn5"
     },
     {
      "id": "e6",
      "from": "n5",
      "to": "n7",
      "kind": "tree",
-     "label": ""
+     "label": "naissent de ce que :",
+     "group": "fn5"
     },
     {
      "id": "e7",
      "from": "n5",
      "to": "n8",
      "kind": "tree",
-     "label": ""
+     "label": "naissent de ce que :",
+     "group": "fn5"
     },
     {
      "id": "e8",
@@ -7987,7 +8013,7 @@
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": ""
+     "label": "est tranchée ainsi :"
     },
     {
      "id": "e22",
@@ -8017,21 +8043,24 @@
      "from": "n25",
      "to": "n26",
      "kind": "tree",
-     "label": ""
+     "label": "se rencontrent en pratique :",
+     "group": "fn25"
     },
     {
      "id": "e26",
      "from": "n25",
      "to": "n27",
      "kind": "tree",
-     "label": ""
+     "label": "se rencontrent en pratique :",
+     "group": "fn25"
     },
     {
      "id": "e27",
      "from": "n25",
      "to": "n28",
      "kind": "tree",
-     "label": ""
+     "label": "se rencontrent en pratique :",
+     "group": "fn25"
     },
     {
      "id": "e28",
@@ -8059,7 +8088,7 @@
      "from": "n1",
      "to": "n32",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -8554,7 +8583,7 @@
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -8893,7 +8922,7 @@
      "from": "n1",
      "to": "n12",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -9194,21 +9223,24 @@
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": ""
+     "label": "désignent :",
+     "group": "fn2"
     },
     {
      "id": "e3",
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": ""
+     "label": "désignent :",
+     "group": "fn2"
     },
     {
      "id": "e4",
      "from": "n2",
      "to": "n5",
      "kind": "tree",
-     "label": ""
+     "label": "désignent :",
+     "group": "fn2"
     },
     {
      "id": "e5",
@@ -9278,14 +9310,16 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn14"
     },
     {
      "id": "e15",
      "from": "n14",
      "to": "n16",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn14"
     },
     {
      "id": "e16",
@@ -9306,7 +9340,8 @@
      "from": "n14",
      "to": "n19",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn14"
     },
     {
      "id": "e19",
@@ -9320,42 +9355,48 @@
      "from": "n20",
      "to": "n21",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn20"
     },
     {
      "id": "e21",
      "from": "n20",
      "to": "n22",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn20"
     },
     {
      "id": "e22",
      "from": "n20",
      "to": "n23",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn20"
     },
     {
      "id": "e23",
      "from": "n20",
      "to": "n24",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn20"
     },
     {
      "id": "e24",
      "from": "n20",
      "to": "n25",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn20"
     },
     {
      "id": "e25",
      "from": "n20",
      "to": "n26",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn20"
     },
     {
      "id": "e26",
@@ -9376,7 +9417,7 @@
      "from": "n1",
      "to": "n29",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -9734,21 +9775,24 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": ""
+     "label": "reviennent à :",
+     "group": "fn4"
     },
     {
      "id": "e5",
      "from": "n4",
      "to": "n6",
      "kind": "tree",
-     "label": ""
+     "label": "reviennent à :",
+     "group": "fn4"
     },
     {
      "id": "e6",
      "from": "n4",
      "to": "n7",
      "kind": "tree",
-     "label": ""
+     "label": "reviennent à :",
+     "group": "fn4"
     },
     {
      "id": "e7",
@@ -9797,14 +9841,16 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn13"
     },
     {
      "id": "e14",
      "from": "n13",
      "to": "n15",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn13"
     },
     {
      "id": "e15",
@@ -9818,21 +9864,24 @@
      "from": "n13",
      "to": "n17",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn13"
     },
     {
      "id": "e17",
      "from": "n13",
      "to": "n18",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn13"
     },
     {
      "id": "e18",
      "from": "n13",
      "to": "n19",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn13"
     },
     {
      "id": "e19",
@@ -9846,7 +9895,7 @@
      "from": "n1",
      "to": "n21",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -10157,42 +10206,48 @@
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": ""
+     "label": "se rapportent à :",
+     "group": "fn7"
     },
     {
      "id": "e8",
      "from": "n7",
      "to": "n9",
      "kind": "tree",
-     "label": ""
+     "label": "se rapportent à :",
+     "group": "fn7"
     },
     {
      "id": "e9",
      "from": "n7",
      "to": "n10",
      "kind": "tree",
-     "label": ""
+     "label": "se rapportent à :",
+     "group": "fn7"
     },
     {
      "id": "e10",
      "from": "n7",
      "to": "n11",
      "kind": "tree",
-     "label": ""
+     "label": "se rapportent à :",
+     "group": "fn7"
     },
     {
      "id": "e11",
      "from": "n7",
      "to": "n12",
      "kind": "tree",
-     "label": ""
+     "label": "se rapportent à :",
+     "group": "fn7"
     },
     {
      "id": "e12",
      "from": "n7",
      "to": "n13",
      "kind": "tree",
-     "label": ""
+     "label": "se rapportent à :",
+     "group": "fn7"
     },
     {
      "id": "e13",
@@ -10213,28 +10268,31 @@
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": ""
+     "label": "réunissent :",
+     "group": "fn15"
     },
     {
      "id": "e16",
      "from": "n15",
      "to": "n17",
      "kind": "tree",
-     "label": ""
+     "label": "réunissent :",
+     "group": "fn15"
     },
     {
      "id": "e17",
      "from": "n15",
      "to": "n18",
      "kind": "tree",
-     "label": ""
+     "label": "réunissent :",
+     "group": "fn15"
     },
     {
      "id": "e18",
      "from": "n1",
      "to": "n19",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -10461,21 +10519,24 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": ""
+     "label": "tiennent à :",
+     "group": "fn4"
     },
     {
      "id": "e5",
      "from": "n4",
      "to": "n6",
      "kind": "tree",
-     "label": ""
+     "label": "tiennent à :",
+     "group": "fn4"
     },
     {
      "id": "e6",
      "from": "n4",
      "to": "n7",
      "kind": "tree",
-     "label": ""
+     "label": "tiennent à :",
+     "group": "fn4"
     },
     {
      "id": "e7",
@@ -10496,7 +10557,7 @@
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -10717,21 +10778,23 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": ""
+     "label": "misent sur :",
+     "group": "fn10"
     },
     {
      "id": "e11",
      "from": "n10",
      "to": "n12",
      "kind": "tree",
-     "label": ""
+     "label": "misent sur :",
+     "group": "fn10"
     },
     {
      "id": "e12",
      "from": "n1",
      "to": "n13",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -11016,7 +11079,8 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": ""
+     "label": "imposent :",
+     "group": "fn8"
     },
     {
      "id": "e9",
@@ -11037,7 +11101,8 @@
      "from": "n8",
      "to": "n12",
      "kind": "tree",
-     "label": ""
+     "label": "imposent :",
+     "group": "fn8"
     },
     {
      "id": "e12",
@@ -11051,14 +11116,16 @@
      "from": "n8",
      "to": "n14",
      "kind": "tree",
-     "label": ""
+     "label": "imposent :",
+     "group": "fn8"
     },
     {
      "id": "e14",
      "from": "n8",
      "to": "n15",
      "kind": "tree",
-     "label": ""
+     "label": "imposent :",
+     "group": "fn8"
     },
     {
      "id": "e15",
@@ -11125,7 +11192,7 @@
      "from": "n1",
      "to": "n24",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -11559,7 +11626,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": ""
+     "label": "est tranchée ainsi :"
     },
     {
      "id": "e15",
@@ -11645,7 +11712,7 @@
      "from": "n1",
      "to": "n27",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -12193,7 +12260,8 @@
      "from": "n23",
      "to": "n24",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn23"
     },
     {
      "id": "e24",
@@ -12207,14 +12275,16 @@
      "from": "n23",
      "to": "n26",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn23"
     },
     {
      "id": "e26",
      "from": "n23",
      "to": "n27",
      "kind": "tree",
-     "label": ""
+     "label": "consistent à :",
+     "group": "fn23"
     },
     {
      "id": "e27",
@@ -12237,7 +12307,7 @@
      "from": "n1",
      "to": "n30",
      "kind": "tree",
-     "label": ""
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",

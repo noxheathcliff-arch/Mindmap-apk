@@ -7,7 +7,7 @@
   'use strict';
   const { U } = R;
 
-  const ART_RE = /\b((?:art(?:icles?)?\.?|arts\.)\s?(?:[LRDA]\.?\s?)?\d{1,4}(?:[-–‑.]\d+)*(?:\s(?:bis|ter|quater|quinquies))?(?:\s(?:et|à)\s(?:[LRDA]\.?\s?)?\d{1,4}(?:[-–.]\d+)*)?)/gi;
+  const ART_RE = /\b((?:art(?:icles?)?\.?|arts\.)\s?(?:[LRDA]\.?\s?)?\d{1,4}(?:er|re)?(?:[-–‑.]\d+)*(?:\s(?:bis|ter|quater|quinquies))?(?:\s(?:et|à)\s(?:[LRDA]\.?\s?)?\d{1,4}(?:[-–.]\d+)*)?)/gi;
 
   /** « art. L. 132-1 » → recherche Légifrance « article L132-1 » */
   function legifrance(ref) {

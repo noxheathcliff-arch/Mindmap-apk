@@ -171,7 +171,8 @@
 
     /** Annonce du plan : la fourche libellée ou les éléments ET/OU, en phrase + liste */
     const forkBox = (r, from, lg) => h('div.pl-announce',
-      h('p', h('span.pl-from', short(from, 60)), ' ', h('span.pl-verb', r.label.replace(/\s*:\s*$/, '') + (lg ? ` ${lg.adv}` : '')), ' :'),
+      // l'adverbe ET/OU va avant le verbe : « 3 effets, au choix, reviennent à : » (pas « reviennent à au choix »)
+      h('p', h('span.pl-from', short(from, 60)), lg ? `, ${lg.adv}, ` : ' ', h('span.pl-verb', r.label.replace(/\s*:\s*$/, '')), ' :'),
       h('ul', r.targets.map((t) => h('li', target(t)))));
     const announce = (item, from) => {
       const n = item.node;
