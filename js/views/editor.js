@@ -4810,6 +4810,8 @@
     render();
     st.ready = true;
     renderPane(true);
+    // Mode agent (tools/agent) : accès direct à la carte ouverte, sans effet pour l'utilisateur.
+    R.agentHook = { map, st, mutate, render, renderEdges, fit, centerOn, size, applyView, tidy, setMode, select, undo, canvas, world, handMade };
     // mesure et cadrage synchrones : la transition de page (View Transitions)
     // capture ainsi la carte déjà cadrée, sans saut à la frame suivante
     (() => {
@@ -4919,6 +4921,7 @@
       if (r.q && r.q.print) setTimeout(() => window.print(), 300);
     };
     this.unmount = () => {
+      if (R.agentHook && R.agentHook.map === map) R.agentHook = null;
       flushEdit();
       dropHint();
       st.destroyed = true;

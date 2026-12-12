@@ -693,141 +693,188 @@
    "label": "A",
    "order": 1,
    "title": "La définition du consommateur",
-   "needsLayout": true,
+   "needsLayout": false,
    "nodes": [
     {
      "id": "n1",
      "type": "section",
      "title": "La définition du consommateur",
-     "note": "Dans le triptyque production-distribution-consommation, le consommateur est l'**élément déterminant** qui bénéficie des droits. Est consommateur ==celui qui acquiert ou utilise un bien ou un service dans un but non professionnel.== C'est en principe une personne physique."
+     "note": "Dans le triptyque production-distribution-consommation, le consommateur est l'**élément déterminant** qui bénéficie des droits. Est consommateur ==celui qui acquiert ou utilise un bien ou un service dans un but non professionnel.== C'est en principe une personne physique.",
+     "x": 0,
+     "y": 0
     },
     {
      "id": "n2",
      "type": "citation",
      "title": "« Nous sommes tous des consommateurs »",
-     "note": "Maxime populaire attribuée au président américain **John Kennedy**. À partir d'elle, on pourrait définir le consommateur comme ==le roi du système « production, distribution et consommation ».=="
+     "note": "Maxime populaire attribuée au président américain **John Kennedy**. À partir d'elle, on pourrait définir le consommateur comme ==le roi du système « production, distribution et consommation ».==",
+     "x": -240.9,
+     "y": -155.7
     },
     {
      "id": "n3",
      "type": "idee",
      "title": "Chacun est consommateur pour certains actes et professionnel pour d'autres",
-     "note": "Toute personne physique prend, en de multiples occasions et pratiquement chaque jour, la qualité de consommateur, même si elle exerce par ailleurs une activité professionnelle. ==Tout individu, quel que soit son statut social, est un consommateur potentiel.=="
+     "note": "Toute personne physique prend, en de multiples occasions et pratiquement chaque jour, la qualité de consommateur, même si elle exerce par ailleurs une activité professionnelle. ==Tout individu, quel que soit son statut social, est un consommateur potentiel.==",
+     "x": -474.2,
+     "y": -305.2
     },
     {
      "id": "n4",
      "type": "texte",
      "title": "Art. 1er de la loi n° 2016-412 : toute personne qui achète ou utilise",
      "note": "Après plusieurs hésitations et tâtonnements sémantiques, la loi ivoirienne définit le consommateur comme :\n\n« Toute personne qui :\n- achète ou offre d'acheter des biens ou services pour des raisons autres que la revente ou l'utilisation à des fins de production, de fabrication, de fourniture de technologies ou de prestations de services ;\n- reçoit ou utilise des biens ou des services pour lesquels il y a déjà eu un paiement ou une promesse de paiement, ou tout autre système de paiement différé. »\n\nL'article vise ainsi ==deux catégories de consommateurs.==",
+     "x": 40,
+     "y": -218.1,
      "logic": "ou"
     },
     {
      "id": "n5",
      "type": "idee",
      "title": "Celui qui se procure biens ou services dans un but non professionnel",
-     "note": "Première catégorie : celui qui achète ou offre d'acheter, pour d'autres raisons que la revente ou la production. Les biens et services lui sont généralement fournis par un professionnel."
+     "note": "Première catégorie : celui qui achète ou offre d'acheter, pour d'autres raisons que la revente ou la production. Les biens et services lui sont généralement fournis par un professionnel.",
+     "x": -130.8,
+     "y": -402.5
     },
     {
      "id": "n6",
      "type": "idee",
      "title": "Celui qui reçoit ou utilise des biens ou services payés ou promis au paiement",
-     "note": "Deuxième catégorie : celui qui utilise les biens et services. Le consommateur qui se procure un bien est souvent celui qui l'utilise, ==mais il n'en est pas toujours ainsi.=="
+     "note": "Deuxième catégorie : celui qui utilise les biens et services. Le consommateur qui se procure un bien est souvent celui qui l'utilise, ==mais il n'en est pas toujours ainsi.==",
+     "x": 210.8,
+     "y": -402.5
     },
     {
      "id": "n7",
      "type": "idee",
      "title": "Les tiers utilisateurs approuvés par l'acheteur",
-     "note": "L'article 1er précise que la définition inclut tout utilisateur de technologies, de biens et services autre que la personne qui les a achetés ou en paie le prix, lorsque cette utilisation est approuvée par l'acheteur. Ces tiers utilisateurs sont eux aussi des consommateurs, ==bien qu'un peu en marge d'un droit encore enchaîné au contrat.=="
+     "note": "L'article 1er précise que la définition inclut tout utilisateur de technologies, de biens et services autre que la personne qui les a achetés ou en paie le prix, lorsque cette utilisation est approuvée par l'acheteur. Ces tiers utilisateurs sont eux aussi des consommateurs, ==bien qu'un peu en marge d'un droit encore enchaîné au contrat.==",
+     "x": 296.2,
+     "y": -586.2
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "La famille qui utilise le bien acheté par l'un de ses membres",
-     "note": "Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs."
+     "note": "Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs.",
+     "x": 417.5,
+     "y": -860.6
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "La consommation, dernier stade du processus économique",
-     "note": "La consommation forme le dernier stade du processus économique. ==Elle se distingue de la production et de la distribution==, situées aux stades antérieurs, qui consistent à recueillir, transformer et répartir les richesses. Agir dans un but non professionnel revient à agir pour un usage personnel ou familial."
+     "note": "La consommation forme le dernier stade du processus économique. ==Elle se distingue de la production et de la distribution==, situées aux stades antérieurs, qui consistent à recueillir, transformer et répartir les richesses. Agir dans un but non professionnel revient à agir pour un usage personnel ou familial.",
+     "x": 320.9,
+     "y": -154.2
     },
     {
      "id": "n10",
      "type": "definition",
      "title": "Consommateur",
-     "note": "Une ==personne qui contracte en vue de satisfaire ses besoins d'ordre personnel ou familial.=="
+     "note": "Une ==personne qui contracte en vue de satisfaire ses besoins d'ordre personnel ou familial.==",
+     "x": 646.7,
+     "y": -310.6,
+     "w": 150
     },
     {
      "id": "n11",
      "type": "notion",
      "title": "Le consommateur peut-il être une personne morale ?",
-     "note": "Les dispositions du droit de la consommation sont-elles cantonnées aux seules personnes physiques, ou applicables aussi aux personnes morales ? L'article 1er de la loi de 2016 vise toutes personnes, morales et physiques."
+     "note": "Les dispositions du droit de la consommation sont-elles cantonnées aux seules personnes physiques, ou applicables aussi aux personnes morales ? L'article 1er de la loi de 2016 vise toutes personnes, morales et physiques.",
+     "x": 361.6,
+     "y": 121.5
     },
     {
      "id": "n12",
      "type": "idee",
      "title": "Par principe, le consommateur est une personne physique",
-     "note": "Même si l'article 1er vise toutes personnes, on admet que, par principe, le consommateur demeure une personne physique. ==Qu'il se procure ou qu'il utilise, le consommateur est presque toujours une personne physique.=="
+     "note": "Même si l'article 1er vise toutes personnes, on admet que, par principe, le consommateur demeure une personne physique. ==Qu'il se procure ou qu'il utilise, le consommateur est presque toujours une personne physique.==",
+     "x": 747.3,
+     "y": 263.5
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "Le but non professionnel suppose des besoins privés, propres aux personnes physiques",
-     "note": "Le but non professionnel suppose l'existence de **besoins privés**, qui sont essentiellement ceux de personnes physiques."
+     "note": "Le but non professionnel suppose l'existence de **besoins privés**, qui sont essentiellement ceux de personnes physiques.",
+     "x": 1015.2,
+     "y": 61.3
     },
     {
      "id": "n14",
      "type": "idee",
      "title": "Démarchage, crédit à la consommation et clauses abusives sont réservés aux personnes physiques",
-     "note": "Le bénéfice de quelques dispositions est réservé aux personnes physiques : les règles sur le **démarchage**, celles sur le **crédit à la consommation** et celles sur les **clauses abusives**. Nuance : le domaine des clauses abusives s'étend aussi aux non-professionnels (voir la carte « Le domaine d'application », Partie II, Chapitre 3)."
+     "note": "Le bénéfice de quelques dispositions est réservé aux personnes physiques : les règles sur le **démarchage**, celles sur le **crédit à la consommation** et celles sur les **clauses abusives**. Nuance : le domaine des clauses abusives s'étend aussi aux non-professionnels (voir la carte « Le domaine d'application », Partie II, Chapitre 3).",
+     "x": 1097.4,
+     "y": 367.5
     },
     {
      "id": "n15",
      "type": "idee",
      "title": "Les personnes morales de droit privé à activité non professionnelle",
-     "note": "Règle écartée : le consommateur est par principe une personne physique. Il peut arriver que certaines personnes morales de droit privé, ayant une activité non professionnelle, ==prennent la qualité de consommateur.=="
+     "note": "Règle écartée : le consommateur est par principe une personne physique. Il peut arriver que certaines personnes morales de droit privé, ayant une activité non professionnelle, ==prennent la qualité de consommateur.==",
+     "x": 836.7,
+     "y": 581.1
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "Associations sans but lucratif, syndicats de copropriétaires, voire partis politiques",
-     "note": "Ces groupements n'exercent pas d'activité professionnelle et peuvent donc être traités en consommateurs."
+     "note": "Ces groupements n'exercent pas d'activité professionnelle et peuvent donc être traités en consommateurs.",
+     "x": 1081.1,
+     "y": 780.6,
+     "w": 278
     },
     {
      "id": "n17",
      "type": "idee",
      "title": "Les règles non réservées aux personnes physiques, comme l'abus de faiblesse",
-     "note": "Ces personnes morales peuvent certainement bénéficier des règles protectrices qui ne sont pas exclusivement réservées aux personnes physiques. Exemple donné : les dispositions relatives à l'**abus de faiblesse**."
+     "note": "Ces personnes morales peuvent certainement bénéficier des règles protectrices qui ne sont pas exclusivement réservées aux personnes physiques. Exemple donné : les dispositions relatives à l'**abus de faiblesse**.",
+     "x": 727.7,
+     "y": 883.1
     },
     {
      "id": "n18",
      "type": "notion",
      "title": "Les textes s'appliquent-ils aux actes mixtes ?",
-     "note": "Second problème : l'application des textes du droit de la consommation aux **actes mixtes**, comme l'acquisition d'une voiture par une personne qui s'en sert à la fois pour elle et pour son métier. ==La question reste posée sans réponse.== Le cours n'en dit pas plus."
+     "note": "Second problème : l'application des textes du droit de la consommation aux **actes mixtes**, comme l'acquisition d'une voiture par une personne qui s'en sert à la fois pour elle et pour son métier. ==La question reste posée sans réponse.== Le cours n'en dit pas plus.",
+     "x": -45.4,
+     "y": 202.2
     },
     {
      "id": "n19",
      "type": "notion",
      "title": "2 critères cumulatifs des règles du droit de la consommation",
      "note": "Le cœur du droit de la consommation est constitué par des règles qui répondent **cumulativement** à deux critères. ==Une règle qui manque l'un des deux sort du cœur de la matière.==",
+     "x": -393.2,
+     "y": 150.6,
      "logic": "et"
     },
     {
      "id": "n20",
      "type": "idee",
      "title": "Une application réservée aux relations entre consommateurs et professionnels",
-     "note": "Premier critère : la règle ne s'applique qu'aux relations entre consommateurs et professionnels. Elle ne régit ni les relations entre particuliers ni les relations entre professionnels."
+     "note": "Premier critère : la règle ne s'applique qu'aux relations entre consommateurs et professionnels. Elle ne régit ni les relations entre particuliers ni les relations entre professionnels.",
+     "x": -574.1,
+     "y": 340.9
     },
     {
      "id": "n21",
      "type": "idee",
      "title": "Un but : protéger le consommateur contre son ignorance et sa versatilité",
-     "note": "Second critère : la règle a pour but de protéger le consommateur contre son **ignorance** et sa **versatilité**. On retrouve la versatilité involontaire du consommateur courtisé, décrite dans l'introduction."
+     "note": "Second critère : la règle a pour but de protéger le consommateur contre son **ignorance** et sa **versatilité**. On retrouve la versatilité involontaire du consommateur courtisé, décrite dans l'introduction.",
+     "x": -755.9,
+     "y": 171.1,
+     "w": 278
     },
     {
      "id": "n22",
      "type": "retenir",
      "title": "Le consommateur acquiert ou utilise dans un but non professionnel",
-     "note": "**Point de départ.** « Nous sommes tous des consommateurs » (Kennedy) : chacun est consommateur pour certains actes et professionnel pour d'autres.\n\n**Définition légale (art. 1er, loi n° 2016-412).** Est consommateur, au choix, celui qui achète ou offre d'acheter pour d'autres raisons que la revente ou la production, ou celui qui reçoit ou utilise des biens ou services payés ou promis au paiement ; la définition s'étend aux tiers utilisateurs approuvés par l'acheteur, comme la famille.\n\n**Définition économique.** La consommation est le dernier stade du processus économique ; le consommateur contracte pour satisfaire des besoins personnels ou familiaux.\n\n**Personne morale ?** ==Par principe, le consommateur est une personne physique==, parce que le but non professionnel suppose des besoins privés ; d'où des règles réservées aux personnes physiques (démarchage, crédit, clauses abusives). Sauf certaines personnes morales de droit privé à activité non professionnelle (associations, syndicats de copropriétaires, partis), qui bénéficient des règles non réservées, comme l'abus de faiblesse.\n\n**Actes mixtes.** La question reste sans réponse.\n\n**Cœur de la matière.** Deux critères cumulatifs : application réservée aux relations consommateurs-professionnels, et but de protection contre l'ignorance et la versatilité."
+     "note": "**Point de départ.** « Nous sommes tous des consommateurs » (Kennedy) : chacun est consommateur pour certains actes et professionnel pour d'autres.\n\n**Définition légale (art. 1er, loi n° 2016-412).** Est consommateur, au choix, celui qui achète ou offre d'acheter pour d'autres raisons que la revente ou la production, ou celui qui reçoit ou utilise des biens ou services payés ou promis au paiement ; la définition s'étend aux tiers utilisateurs approuvés par l'acheteur, comme la famille.\n\n**Définition économique.** La consommation est le dernier stade du processus économique ; le consommateur contracte pour satisfaire des besoins personnels ou familiaux.\n\n**Personne morale ?** ==Par principe, le consommateur est une personne physique==, parce que le but non professionnel suppose des besoins privés ; d'où des règles réservées aux personnes physiques (démarchage, crédit, clauses abusives). Sauf certaines personnes morales de droit privé à activité non professionnelle (associations, syndicats de copropriétaires, partis), qui bénéficient des règles non réservées, comme l'abus de faiblesse.\n\n**Actes mixtes.** La question reste sans réponse.\n\n**Cœur de la matière.** Deux critères cumulatifs : application réservée aux relations consommateurs-professionnels, et but de protection contre l'ignorance et la versatilité.",
+     "x": -522,
+     "y": -84.8
     }
    ],
    "edges": [
@@ -1111,7 +1158,8 @@
       "n22"
      ]
     }
-   ]
+   ],
+   "arranged": true
   },
   {
    "id": "m-a-p1-s1-p1b",
