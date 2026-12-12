@@ -414,7 +414,6 @@
   border-radius: var(--shape-full);
   background: var(--inverse-surface); color: var(--inverse-on-surface);
   font: var(--body-m);
-  box-shadow: var(--elev-3);
   transform: translate(-50%, -12px); opacity: 0;
   transition: transform var(--dur-sm) var(--ease-in), opacity var(--dur-sm) var(--ease-in);
 }
@@ -431,7 +430,6 @@
   padding: var(--sp-4) var(--sp-4) var(--sp-2) var(--sp-5);
   border-radius: var(--shape-l);
   background: var(--inverse-surface); color: var(--inverse-on-surface);
-  box-shadow: var(--elev-3);
   transform: translate(-50%, 16px); opacity: 0;
   transition: transform var(--dur-sm) var(--ease-in), opacity var(--dur-sm) var(--ease-in);
 }
@@ -1266,7 +1264,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1);
   border: 0; border-radius: var(--shape-full); cursor: pointer;
   background: var(--primary); color: var(--on-primary); font: 700 13px/1 var(--font-plain);
-  box-shadow: var(--elev-3);
+  outline: 2px solid var(--surface); /* plat : un liseré détache la pastille, sans ombre */
 }
 .guide-pin[hidden] { display: none; }
 .guide-pin-arrow { display: inline-flex; transition: rotate var(--dur-md) var(--ease-out); }
@@ -1284,7 +1282,7 @@
 .tour-ring { position: absolute; z-index: 60; pointer-events: none; border-radius: var(--shape-full); box-shadow: 0 0 0 2.5px var(--tertiary), 0 0 0 7px color-mix(in srgb, var(--tertiary) 22%, transparent); animation: tour-pulse 1.8s var(--ease-out) infinite; }
 @keyframes tour-pulse { 0%, 100% { box-shadow: 0 0 0 2.5px var(--tertiary), 0 0 0 4px color-mix(in srgb, var(--tertiary) 30%, transparent); } 50% { box-shadow: 0 0 0 2.5px var(--tertiary), 0 0 0 10px color-mix(in srgb, var(--tertiary) 0%, transparent); } }
 .tour-tip { position: absolute; z-index: 61; width: min(312px, calc(100vw - 24px)); padding: var(--sp-3) var(--sp-2) var(--sp-1) var(--sp-4);
-  border-radius: var(--shape-m); background: var(--surface-container-high); color: var(--on-surface); box-shadow: var(--elev-3);
+  border-radius: var(--shape-m); background: var(--inverse-surface); color: var(--inverse-on-surface);
   opacity: 0; transform: translateY(4px); }
 .tour-tip.in { opacity: 1; transform: none; transition: opacity var(--dur-sm) var(--ease-out), transform var(--dur-md) var(--ease-out); }
 .tour-tip::before { content: ''; position: absolute; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); left: calc(var(--ax, 50%) - 6px); }
@@ -1292,9 +1290,9 @@
 .tour-tip[data-side="bottom"]::before { bottom: -6px; }
 .tour-tip[data-side="left"]::before { left: -6px; top: calc(var(--ay, 50%) - 6px); }
 .tour-t { font: var(--title-s); padding-right: var(--sp-2); }
-.tour-d { font: var(--body-m); color: var(--on-surface-variant); margin-top: var(--sp-1); padding-right: var(--sp-2); }
+.tour-d { font: var(--body-m); color: color-mix(in srgb, var(--inverse-on-surface) 82%, transparent); margin-top: var(--sp-1); padding-right: var(--sp-2); }
 .tour-foot { display: flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-2); }
-.tour-n { font: var(--body-s); color: var(--on-surface-variant); margin-right: auto; font-variant-numeric: tabular-nums; }
-.tour-foot .btn { color: var(--primary); }
+.tour-n { font: var(--body-s); color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent); margin-right: auto; font-variant-numeric: tabular-nums; }
+.tour-foot .btn { color: var(--inverse-primary); }
 .tour-foot .tour-next { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .tour-ring { animation: none; } .tour-tip.in { transition: none; } }

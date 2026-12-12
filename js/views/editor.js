@@ -3283,7 +3283,7 @@
        branche s'anime ; un nœud sélectionné montre le suivant à lire (« Ensuite »), dans l'ordre
        du cours. Permanent : il avance avec la sélection. « Fin » sur le dernier nœud. */
     function guideNow() {
-      if (st.steps || st.masked || st.rb || st.linking || st.mode !== 'map' || map.nodes.length < 3) return null;
+      if (!ro() || st.steps || st.masked || st.rb || st.linking || st.mode !== 'map' || map.nodes.length < 3) return null; // en édition : aucun fil de lecture
       const order = stepOrder();
       if (!order.length) return null;
       let from, to, start = false;
