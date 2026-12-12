@@ -17,6 +17,7 @@ Sur une carte de contenu, chaque arête d'arbre se lit comme une phrase : « tit
   - Mauvais : « Introduction » —fonction→ « Il se détermine par sa fonction : protéger le consommateur ».
   - Bon : « Le droit de la consommation » —se définit par sa fonction :→ « Protéger le consommateur ».
 - Le validateur signale racine générique, libellé nominal et enfant-pronom (avertissements L15) ; 0 avertissement avant livraison.
+- **Vue Plan (fiche rédigée)** : la vue Plan lit chaque carte en phrases, « titre du parent + libellé ↓ » puis le titre de l'enfant, puis sa note (précédée d'une amorce : « Explications : », « Définition : », « Ce que dit le texte : », « En bref : »…). Sans libellé, l'enfant arrive sans phrase : libeller toutes les arêtes d'arbre, y compris sous les fourches. Une fourche ou un nœud ET/OU devient une annonce de plan (liste). Un lien vers la sœur suivante devient « Transition ». La fiche doit suffire à apprendre le cours sans le PDF : notes complètes, autonomes.
 
 ## Nouveautés v4.6 — cartes du plan (priment sur la suite)
 

@@ -1,18 +1,25 @@
 /* Pioneer — impression de la fiche (vue Plan) */
-@page { margin: 18mm 16mm; }
+@page { margin: 18mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #666; } }
 html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #111 !important; }
 .app { display: block !important; height: auto !important; opacity: 1 !important; }
 .rail, .dock, .navbar, .topbar, .vtoolbar, .ctx-bar, .bottombar, .pane, .canvas, .ed-banner, .coach, .fab-float, .snack-host, #overlays, .no-print, .skip-link { display: none !important; }
 .view, .page-wrap, .page, .page-editor, .ed-body, .ed-stage, .plan-host { position: static !important; display: block !important; height: auto !important; overflow: visible !important; animation: none !important; transform: none !important; }
 .plan { max-width: none; padding: 0; }
 .plan * { animation: none !important; color: #111 !important; }
-.plan-sec { break-inside: avoid-page; }
-.plan-h { break-after: avoid; }
-.md mark { background: #ffe45c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.md blockquote { background: #f3f3f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.plan-struct-sec { break-inside: auto; }
-.plan-struct { break-after: avoid; }
-.plan-struct-k, .plan-sec.t-retenir { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pl-wrap { display: block !important; padding: 0 !important; }
+.pl-h, .pl-bridge, .pl-retenir-t { break-after: avoid; }
+.pl-sec.d-2, .pl-sec.d-3, .pl-announce, .pl-retenir { break-inside: avoid-page; }
+.pl-ideas > .pl-sec.d-0 { border-top-color: #ccc !important; padding-top: 8mm; }
+.pl-kids > .pl-sec { border-left-color: #ccc !important; }
+.plan .pl-verb, .plan .pl-arrow { color: #333 !important; }
+/* tout s'affiche à l'impression, même en mode « Se tester » */
+.quiz .pl-body, .quiz .plan-intro { display: grid !important; }
+.quiz .plan-intro { display: block !important; }
+.plan .md mark { background: none !important; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.md blockquote { background: none !important; border-left: 2px solid #999 !important; }
+.pl-announce { background: none !important; border: 1px solid #ccc; }
+.pl-retenir { background: none !important; border: 1.5px solid #111; }
+.pl-tag { border-color: #999 !important; }
 .md .md-table { overflow: visible !important; border-color: #bbb !important; }
 .md th, .md td { border-color: #bbb !important; }
 .md thead th { background: #f0f0ec !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

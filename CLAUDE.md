@@ -28,3 +28,4 @@ Sur chaque carte de contenu, « parent + libellé + enfant » se lit comme une p
 - Libellé = verbe ou groupe verbal (« se définit par sa fonction : », « vise à »), jamais un nom nu (fonction, notion, sources, objectif, essor, piste…). Fourches comprises.
 - Titre d'enfant autonome : pas de pronom en tête (« Il… »), pas de redite du parent.
 - Le validateur (avertissements L15) doit finir à 0.
+- La vue Plan (`js/views/outline.js`) lit ces phrases telles quelles : parent + libellé ↓ enfant, puis la note. Toute arête d'arbre sans libellé y laisse un trou.
