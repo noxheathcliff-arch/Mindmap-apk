@@ -7511,7 +7511,7 @@
      "from": "n1",
      "to": "n4",
      "kind": "tree",
-     "label": "vise",
+     "label": "touche trois domaines :",
      "group": "g1"
     },
     {
@@ -7519,7 +7519,7 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": "interdite par l'"
+     "label": "est interdite par l'"
     },
     {
      "id": "e5",
@@ -7577,14 +7577,14 @@
      "from": "n4",
      "to": "n13",
      "kind": "tree",
-     "label": "la vente étant soumise à"
+     "label": "la vente étant encadrée par l'"
     },
     {
      "id": "e13",
      "from": "n1",
      "to": "n14",
      "kind": "tree",
-     "label": "vise",
+     "label": "touche trois domaines :",
      "group": "g1"
     },
     {
@@ -7592,7 +7592,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "ont pour finalité de"
+     "label": "sont réglementés pour"
     },
     {
      "id": "e15",
@@ -7620,7 +7620,7 @@
      "from": "n1",
      "to": "n19",
      "kind": "tree",
-     "label": "vise",
+     "label": "touche trois domaines :",
      "group": "g1"
     },
     {
@@ -7628,7 +7628,7 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "protègent"
+     "label": "sont encadrés pour garantir"
     },
     {
      "id": "e20",
