@@ -1432,7 +1432,7 @@
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "justifié par"
+     "label": "nécessaire parce que"
     },
     {
      "id": "e3",
@@ -1474,21 +1474,21 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "donc"
+     "label": "qui aboutit à"
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "comme le montrent des études :"
     },
     {
      "id": "e10",
      "from": "n1",
      "to": "n11",
      "kind": "tree",
-     "label": "repose sur un rapport de force où"
+     "label": "part d'un paradoxe : en théorie,"
     },
     {
      "id": "e11",
@@ -1502,7 +1502,7 @@
      "from": "n12",
      "to": "n13",
      "kind": "tree",
-     "label": "parce qu'il peut exister",
+     "label": "parce qu'il fait face à",
      "group": "g1"
     },
     {
@@ -1510,7 +1510,7 @@
      "from": "n12",
      "to": "n14",
      "kind": "tree",
-     "label": "parce qu'il peut exister",
+     "label": "parce qu'il fait face à",
      "group": "g1"
     },
     {
@@ -1518,14 +1518,14 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "ce qui fausse"
+     "label": "qui faussent"
     },
     {
      "id": "e15",
      "from": "n12",
      "to": "n16",
      "kind": "tree",
-     "label": "à quoi s'ajoutent",
+     "label": "parce qu'il fait aussi face à",
      "group": "g2"
     },
     {
@@ -1533,7 +1533,7 @@
      "from": "n12",
      "to": "n17",
      "kind": "tree",
-     "label": "à quoi s'ajoutent",
+     "label": "parce qu'il fait aussi face à",
      "group": "g2"
     },
     {
@@ -1541,7 +1541,7 @@
      "from": "n12",
      "to": "n18",
      "kind": "tree",
-     "label": "à quoi s'ajoutent",
+     "label": "parce qu'il fait aussi face à",
      "group": "g2"
     },
     {
@@ -1549,14 +1549,14 @@
      "from": "n1",
      "to": "n19",
      "kind": "tree",
-     "label": "déborde son but premier :"
+     "label": "ne se limite pas aux règles protectrices :"
     },
     {
      "id": "e19",
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "le mot lui-même étant ambigu"
+     "label": "attention au double sens du mot"
     },
     {
      "id": "e20",
@@ -1584,21 +1584,21 @@
      "from": "n23",
      "to": "n24",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "qui se voit dans"
     },
     {
      "id": "e24",
      "from": "n23",
      "to": "n25",
      "kind": "tree",
-     "label": "se marque par"
+     "label": "se traduit par"
     },
     {
      "id": "e25",
      "from": "n25",
      "to": "n26",
      "kind": "tree",
-     "label": "se voient dans :",
+     "label": "sont :",
      "group": "fn25"
     },
     {
@@ -1606,7 +1606,7 @@
      "from": "n25",
      "to": "n27",
      "kind": "tree",
-     "label": "se voient dans :",
+     "label": "sont :",
      "group": "fn25"
     },
     {
@@ -1614,7 +1614,7 @@
      "from": "n25",
      "to": "n28",
      "kind": "tree",
-     "label": "se voient dans :",
+     "label": "sont :",
      "group": "fn25"
     },
     {
@@ -1622,7 +1622,7 @@
      "from": "n1",
      "to": "n29",
      "kind": "tree",
-     "label": "se situe comme"
+     "label": "est, selon le cours,"
     },
     {
      "id": "e29",
@@ -1636,21 +1636,21 @@
      "from": "n29",
      "to": "n31",
      "kind": "tree",
-     "label": "justifié par"
+     "label": "car il vise"
     },
     {
      "id": "e31",
      "from": "n29",
      "to": "n32",
      "kind": "tree",
-     "label": "se singularise comme"
+     "label": "se distingue des autres branches :"
     },
     {
      "id": "e32",
      "from": "n29",
      "to": "n33",
      "kind": "tree",
-     "label": "coexiste avec"
+     "label": "a pour proches voisins"
     },
     {
      "id": "e33",
