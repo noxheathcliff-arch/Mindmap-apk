@@ -1212,211 +1212,279 @@
    "label": "B",
    "order": 2,
    "title": "Le droit de la consommation",
-   "needsLayout": true,
+   "needsLayout": false,
    "nodes": [
     {
      "id": "n1",
      "type": "section",
      "title": "Le droit de la consommation",
-     "note": "Le droit de la consommation est un ensemble de lois spéciales qui protègent le consommateur, dont le consentement est fragilisé par le besoin et par la puissance du professionnel. ==C'est sa fonction, non la nature de ses règles, qui le caractérise.=="
+     "note": "Le droit de la consommation est un ensemble de lois spéciales qui protègent le consommateur, dont le consentement est fragilisé par le besoin et par la puissance du professionnel. ==C'est sa fonction, non la nature de ses règles, qui le caractérise.==",
+     "x": 0,
+     "y": 0
     },
     {
      "id": "n2",
      "type": "definition",
      "title": "Un ensemble de lois spéciales qui protègent le consommateur",
-     "note": "> Le droit de la consommation peut être défini comme un ensemble de lois spéciales (à l'opposé des règles du droit commun) destinées à assurer la protection du consommateur, soit avant qu'il ne s'engage soit lors de l'exécution du contrat.\n\nAutres formulations : l'ensemble des dispositions qui régissent les relations des consommateurs ; l'ensemble des règles qui gouvernent le droit des consommateurs ; l'ensemble des règles destinées à protéger le consommateur dans ses relations avec les professionnels."
+     "note": "> Le droit de la consommation peut être défini comme un ensemble de lois spéciales (à l'opposé des règles du droit commun) destinées à assurer la protection du consommateur, soit avant qu'il ne s'engage soit lors de l'exécution du contrat.\n\nAutres formulations : l'ensemble des dispositions qui régissent les relations des consommateurs ; l'ensemble des règles qui gouvernent le droit des consommateurs ; l'ensemble des règles destinées à protéger le consommateur dans ses relations avec les professionnels.",
+     "x": 80,
+     "y": -260
     },
     {
      "id": "n3",
      "type": "idee",
      "title": "Le droit commun des contrats n'est pas assez protecteur",
-     "note": "En droit ivoirien, on a jugé que le droit commun des contrats ==n'était pas suffisamment protecteur.== La question de l'équilibre contractuel se pose en effet dans un contexte particulier, celui de la consommation."
+     "note": "En droit ivoirien, on a jugé que le droit commun des contrats ==n'était pas suffisamment protecteur.== La question de l'équilibre contractuel se pose en effet dans un contexte particulier, celui de la consommation.",
+     "x": -60,
+     "y": -520
     },
     {
      "id": "n4",
      "type": "idee",
      "title": "Rétablir le déséquilibre contractuel engendré par le marché",
-     "note": "C'est un droit qui permet de rétablir le déséquilibre contractuel engendré par le marché économique ==entre les entreprises et les consommateurs.=="
+     "note": "C'est un droit qui permet de rétablir le déséquilibre contractuel engendré par le marché économique ==entre les entreprises et les consommateurs.==",
+     "x": 330,
+     "y": -520
     },
     {
      "id": "n5",
      "type": "idee",
      "title": "Le juste équilibre entre libre concurrence et libre consentement",
-     "note": "En clair, le droit de la consommation cherche à concilier la **libre concurrence** entre professionnels et le **libre consentement** du consommateur. Il ne supprime pas la concurrence : il protège le consentement de celui qui en est la cible."
+     "note": "En clair, le droit de la consommation cherche à concilier la **libre concurrence** entre professionnels et le **libre consentement** du consommateur. Il ne supprime pas la concurrence : il protège le consentement de celui qui en est la cible.",
+     "x": 130,
+     "y": -780
     },
     {
      "id": "n6",
      "type": "idee",
      "title": "La consommation est liée au besoin",
-     "note": "Le contexte spécifique de la consommation est qu'elle répond à un **besoin**. ==Le besoin crée une pression que la discussion d'un contrat ordinaire ne connaît pas.=="
+     "note": "Le contexte spécifique de la consommation est qu'elle répond à un **besoin**. ==Le besoin crée une pression que la discussion d'un contrat ordinaire ne connaît pas.==",
+     "x": -420,
+     "y": -230
     },
     {
      "id": "n7",
      "type": "idee",
      "title": "La nécessité et, très souvent, l'urgence",
-     "note": "Parce qu'elle répond à un besoin, la consommation est liée à la nécessité et très souvent à l'urgence. Le consommateur n'a pas toujours le loisir d'attendre ou de comparer."
+     "note": "Parce qu'elle répond à un besoin, la consommation est liée à la nécessité et très souvent à l'urgence. Le consommateur n'a pas toujours le loisir d'attendre ou de comparer.",
+     "x": -560,
+     "y": -470
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "Une forme de paralysie de la réflexion",
-     "note": "Lorsque l'on combine la nécessité à l'urgence, il se produit une forme de **paralysie de la réflexion**. Le consommateur décide sans prendre le recul nécessaire."
+     "note": "Lorsque l'on combine la nécessité à l'urgence, il se produit une forme de **paralysie de la réflexion**. Le consommateur décide sans prendre le recul nécessaire.",
+     "x": -420,
+     "y": -710
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "Un consentement qui manque d'intégrité et de clairvoyance",
-     "note": "La paralysie de la réflexion aboutit à un consentement qui ==manque d'intégrité et de clairvoyance.== C'est ce consentement fragilisé que le droit de la consommation entend protéger."
+     "note": "La paralysie de la réflexion aboutit à un consentement qui ==manque d'intégrité et de clairvoyance.== C'est ce consentement fragilisé que le droit de la consommation entend protéger.",
+     "x": -560,
+     "y": -950
     },
     {
      "id": "n10",
      "type": "etude",
      "title": "Privés de leur téléphone, beaucoup feraient n'importe quoi pour le récupérer",
-     "note": "Des études ont porté sur le comportement des personnes privées de leurs ordinateurs, téléphones ou tablettes : beaucoup d'utilisateurs seraient prêts à faire n'importe quoi pour récupérer l'outil. On s'est même demandé si ces outils étaient devenus des biens indispensables."
+     "note": "Des études ont porté sur le comportement des personnes privées de leurs ordinateurs, téléphones ou tablettes : beaucoup d'utilisateurs seraient prêts à faire n'importe quoi pour récupérer l'outil. On s'est même demandé si ces outils étaient devenus des biens indispensables.",
+     "x": -420,
+     "y": -1200
     },
     {
      "id": "n11",
      "type": "notion",
      "title": "Le consommateur pourrait dominer en faisant jouer la concurrence",
-     "note": "En théorie, le consommateur pourrait parfaitement être en **état de domination**, parce qu'il a le pouvoir de faire jouer la concurrence ; la finalité du triptyque production-distribution-consommation, c'est lui."
+     "note": "En théorie, le consommateur pourrait parfaitement être en **état de domination**, parce qu'il a le pouvoir de faire jouer la concurrence ; la finalité du triptyque production-distribution-consommation, c'est lui.",
+     "x": 700,
+     "y": -150
     },
     {
      "id": "n12",
      "type": "notion",
      "title": "Le consommateur perd cette position de force",
-     "note": "En réalité, le consommateur ==perd cette force et cette position.== Plusieurs facteurs retournent le rapport en faveur du professionnel."
+     "note": "En réalité, le consommateur ==perd cette force et cette position.== Plusieurs facteurs retournent le rapport en faveur du professionnel.",
+     "x": 720,
+     "y": -450
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "Des ententes entre professionnels",
-     "note": "Les professionnels peuvent s'entendre entre eux ; la concurrence dont le consommateur pourrait jouer disparaît alors. Il ne peut plus comparer des offres réellement indépendantes."
+     "note": "Les professionnels peuvent s'entendre entre eux ; la concurrence dont le consommateur pourrait jouer disparaît alors. Il ne peut plus comparer des offres réellement indépendantes.",
+     "x": 640,
+     "y": -740
     },
     {
      "id": "n14",
      "type": "idee",
      "title": "Des sollicitations sans intérêt, voire superflues",
-     "note": "Le consommateur est assailli de sollicitations sans intérêt, voire superflues. Leur nombre l'empêche de distinguer l'utile de l'inutile."
+     "note": "Le consommateur est assailli de sollicitations sans intérêt, voire superflues. Leur nombre l'empêche de distinguer l'utile de l'inutile.",
+     "x": 960,
+     "y": -740
     },
     {
      "id": "n15",
      "type": "idee",
      "title": "Le jugement du consommateur",
-     "note": "Assailli de sollicitations, le consommateur voit son jugement faussé. ==Il ne choisit plus en connaissance de cause.=="
+     "note": "Assailli de sollicitations, le consommateur voit son jugement faussé. ==Il ne choisit plus en connaissance de cause.==",
+     "x": 960,
+     "y": -980
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "Des mécanismes qui multiplient ses désirs : mode, publicité, nouveaux besoins",
-     "note": "Certains mécanismes multiplient les désirs du consommateur : la **mode**, la **publicité**, mais aussi les nouveaux besoins de la vie. Exemple : chercher un emploi est devenu difficile sans internet ou sans téléphone."
+     "note": "Certains mécanismes multiplient les désirs du consommateur : la **mode**, la **publicité**, mais aussi les nouveaux besoins de la vie. Exemple : chercher un emploi est devenu difficile sans internet ou sans téléphone.",
+     "x": 1270,
+     "y": -480
     },
     {
      "id": "n17",
      "type": "idee",
      "title": "Des mécanismes qui facilitent la réalisation des désirs, comme le crédit",
-     "note": "D'autres mécanismes facilitent la réalisation des désirs : le **crédit**, par exemple. Le consommateur peut acheter tout de suite ce qu'il ne peut pas payer."
+     "note": "D'autres mécanismes facilitent la réalisation des désirs : le **crédit**, par exemple. Le consommateur peut acheter tout de suite ce qu'il ne peut pas payer.",
+     "x": 1270,
+     "y": -270
     },
     {
      "id": "n18",
      "type": "idee",
      "title": "Un professionnel qui détient le pouvoir",
-     "note": "Enfin, le professionnel est un interlocuteur qui **détient le pouvoir** : il fixe l'offre, les conditions et l'information disponible."
+     "note": "Enfin, le professionnel est un interlocuteur qui **détient le pouvoir** : il fixe l'offre, les conditions et l'information disponible.",
+     "x": 1270,
+     "y": -60
     },
     {
      "id": "n19",
      "type": "idee",
      "title": "Des règles sans but directement consumériste s'appliquent aussi",
-     "note": "Même si la Côte d'Ivoire s'est dotée d'un droit spécial, il paraît difficile de se limiter aux seules règles dont le but est de protéger le consommateur. ==Les rapports entre professionnels et consommateurs appellent parfois des règles au but non consumériste.== Ces règles peuvent avoir un effet positif ou négatif sur le consommateur."
+     "note": "Même si la Côte d'Ivoire s'est dotée d'un droit spécial, il paraît difficile de se limiter aux seules règles dont le but est de protéger le consommateur. ==Les rapports entre professionnels et consommateurs appellent parfois des règles au but non consumériste.== Ces règles peuvent avoir un effet positif ou négatif sur le consommateur.",
+     "x": 560,
+     "y": 200
     },
     {
      "id": "n20",
      "type": "definition",
      "title": "Consumériste",
-     "note": "Le mot a un ==double sens== : il désigne à la fois une société vouée à la consommation de masse et le mouvement qui lutte contre ses dangers."
+     "note": "Le mot a un ==double sens== : il désigne à la fois une société vouée à la consommation de masse et le mouvement qui lutte contre ses dangers.",
+     "x": 1170,
+     "y": 230
     },
     {
      "id": "n21",
      "type": "notion",
      "title": "Un droit interdisciplinaire, bâti sur de nombreuses branches",
-     "note": "Le droit de la consommation s'est construit sur le **droit des obligations** et le **droit pénal**, mais aussi sur le droit commercial, le droit judiciaire privé et le droit administratif. Le droit bancaire, des assurances, de la concurrence, de la distribution et de la santé l'influencent aussi ; dans quelle mesure et à quelle dose, la question reste ouverte. ==Ce caractère interdisciplinaire bouscule les cloisonnements traditionnels.=="
+     "note": "Le droit de la consommation s'est construit sur le **droit des obligations** et le **droit pénal**, mais aussi sur le droit commercial, le droit judiciaire privé et le droit administratif. Le droit bancaire, des assurances, de la concurrence, de la distribution et de la santé l'influencent aussi ; dans quelle mesure et à quelle dose, la question reste ouverte. ==Ce caractère interdisciplinaire bouscule les cloisonnements traditionnels.==",
+     "x": 60,
+     "y": 330
     },
     {
      "id": "n22",
      "type": "idee",
      "title": "Sa fonctionnalité, non la nature de ses règles, le caractérise",
-     "note": "À la classification classique des disciplines, fondée sur la **nature** de la règle, se superpose une classification moderne fondée sur la **fonction** de la règle. Le droit de la consommation en est une parfaite illustration : il importe des règles qui transcendent les classifications traditionnelles. ==C'est sa fonctionnalité qui le caractérise.=="
+     "note": "À la classification classique des disciplines, fondée sur la **nature** de la règle, se superpose une classification moderne fondée sur la **fonction** de la règle. Le droit de la consommation en est une parfaite illustration : il importe des règles qui transcendent les classifications traditionnelles. ==C'est sa fonctionnalité qui le caractérise.==",
+     "x": 200,
+     "y": 560
     },
     {
      "id": "n23",
      "type": "notion",
      "title": "Une complémentarité incontournable avec le droit commun",
-     "note": "Le droit de la consommation ne remplace pas le droit commun : il le complète. Il existe notamment une **forte interaction** entre le droit commun des obligations et le droit de la consommation."
+     "note": "Le droit de la consommation ne remplace pas le droit commun : il le complète. Il existe notamment une **forte interaction** entre le droit commun des obligations et le droit de la consommation.",
+     "x": 60,
+     "y": 790
     },
     {
      "id": "n24",
      "type": "idee",
      "title": "Le droit des obligations revivifié : cause, bonne foi, abus de droit",
-     "note": "Le droit de la consommation a sans doute contribué à revivifier le droit des obligations, par la ==redécouverte de la cause, de la bonne foi et de l'abus de droit.=="
+     "note": "Le droit de la consommation a sans doute contribué à revivifier le droit des obligations, par la ==redécouverte de la cause, de la bonne foi et de l'abus de droit.==",
+     "x": -280,
+     "y": 1040
     },
     {
      "id": "n25",
      "type": "notion",
      "title": "3 marques du rapprochement entre droit commun et droit de la consommation",
-     "note": "Trois évolutions marquent le rapprochement des deux disciplines. Chacune est reprise dans la Partie II."
+     "note": "Trois évolutions marquent le rapprochement des deux disciplines. Chacune est reprise dans la Partie II.",
+     "x": 200,
+     "y": 1040
     },
     {
      "id": "n26",
      "type": "idee",
      "title": "La consécration de l'obligation d'information",
-     "note": "L'obligation d'information est consacrée au cœur de la loi sur la consommation. Elle est développée en Partie II, Chapitre 1, « L'information du consommateur »."
+     "note": "L'obligation d'information est consacrée au cœur de la loi sur la consommation. Elle est développée en Partie II, Chapitre 1, « L'information du consommateur ».",
+     "x": -80,
+     "y": 1300
     },
     {
      "id": "n27",
      "type": "idee",
      "title": "La consécration de la violence économique",
-     "note": "La violence économique est consacrée ; elle n'est pas sans lien avec le droit des **pratiques déloyales agressives** (voir la carte « Les pratiques commerciales agressives »)."
+     "note": "La violence économique est consacrée ; elle n'est pas sans lien avec le droit des **pratiques déloyales agressives** (voir la carte « Les pratiques commerciales agressives »).",
+     "x": 220,
+     "y": 1300
     },
     {
      "id": "n28",
      "type": "idee",
      "title": "L'intégration des délais de réflexion et de repentir",
-     "note": "Les délais de réflexion et de repentir sont intégrés au droit des contrats de consommation. Ils sont étudiés avec le droit de rétractation et l'exigence d'un consentement éclairé (Partie II)."
+     "note": "Les délais de réflexion et de repentir sont intégrés au droit des contrats de consommation. Ils sont étudiés avec le droit de rétractation et l'exigence d'un consentement éclairé (Partie II).",
+     "x": 520,
+     "y": 1300
     },
     {
      "id": "n29",
      "type": "notion",
      "title": "Un droit économique d'ordre public, étranger au droit des affaires",
-     "note": "Le droit de la consommation est un droit économique **d'ordre public** ; il est présenté comme un droit étranger au droit des affaires. ⚠ Le cours affirme ailleurs (chapeau de la Partie II) que le droit de la consommation est « une composante du droit des affaires »."
+     "note": "Le droit de la consommation est un droit économique **d'ordre public** ; il est présenté comme un droit étranger au droit des affaires. ⚠ Le cours affirme ailleurs (chapeau de la Partie II) que le droit de la consommation est « une composante du droit des affaires ».",
+     "x": -420,
+     "y": 360
     },
     {
      "id": "n30",
      "type": "doctrine",
      "title": "Une partie de la doctrine : une branche du droit des affaires",
-     "note": "Une partie de la doctrine assimile le droit de la consommation à une **branche du droit des affaires**, aux côtés du droit de la concurrence et du droit de la distribution. ==Les deux positions coexistent sans être tranchées.=="
+     "note": "Une partie de la doctrine assimile le droit de la consommation à une **branche du droit des affaires**, aux côtés du droit de la concurrence et du droit de la distribution. ==Les deux positions coexistent sans être tranchées.==",
+     "x": -800,
+     "y": 150
     },
     {
      "id": "n31",
      "type": "idee",
      "title": "La préservation de la partie faible, quand le droit des affaires organise les entreprises",
-     "note": "Le droit des affaires a pour objet d'organiser la vie des entreprises et des opérateurs économiques. Le droit de la consommation ==préserve la partie faible de la partie forte==, par des règles de défense de ses intérêts."
+     "note": "Le droit des affaires a pour objet d'organiser la vie des entreprises et des opérateurs économiques. Le droit de la consommation ==préserve la partie faible de la partie forte==, par des règles de défense de ses intérêts.",
+     "x": -400,
+     "y": 640
     },
     {
      "id": "n32",
      "type": "idee",
      "title": "Un droit spécial en raison de ses sujets, non de son objet",
-     "note": "Les autres branches sont circonscrites en fonction de leur **objet** ; le droit de la consommation l'est en fonction de ses **sujets**. Il diffère ainsi du droit de la propriété intellectuelle, du droit des nouvelles technologies ou du droit pénal. Sa spécificité tient aussi à ce qu'il confère au consommateur des droits singuliers."
+     "note": "Les autres branches sont circonscrites en fonction de leur **objet** ; le droit de la consommation l'est en fonction de ses **sujets**. Il diffère ainsi du droit de la propriété intellectuelle, du droit des nouvelles technologies ou du droit pénal. Sa spécificité tient aussi à ce qu'il confère au consommateur des droits singuliers.",
+     "x": -780,
+     "y": 820
     },
     {
      "id": "n33",
      "type": "idee",
      "title": "Le droit de la concurrence et le droit de la distribution",
-     "note": "Ce sont deux disciplines voisines, dont les interférences avec le droit de la consommation sont parfois très perceptibles. Voir aussi le cours « Droit de la concurrence », carte « L'application et les caractères du droit de la concurrence »."
+     "note": "Ce sont deux disciplines voisines, dont les interférences avec le droit de la consommation sont parfois très perceptibles. Voir aussi le cours « Droit de la concurrence », carte « L'application et les caractères du droit de la concurrence ».",
+     "x": -820,
+     "y": 560
     },
     {
      "id": "n34",
      "type": "retenir",
      "title": "Un droit spécial défini par sa fonction : protéger un consentement fragilisé",
-     "note": "**Définition.** Un ensemble de lois spéciales, à l'opposé du droit commun, qui protègent le consommateur avant qu'il s'engage ou pendant l'exécution du contrat. Il est justifié par l'insuffisance du droit commun des contrats ; il permet de rétablir le déséquilibre engendré par le marché et vise le juste équilibre entre libre concurrence et libre consentement.\n\n**Pourquoi protéger.** La consommation est liée au besoin, donc à la nécessité et à l'urgence ; leur combinaison paralyse la réflexion et donne un consentement sans intégrité ni clairvoyance (études sur les personnes privées de téléphone). Le consommateur pourrait dominer en faisant jouer la concurrence, mais il perd cette force : ententes entre professionnels, sollicitations superflues qui faussent son jugement, mécanismes qui multiplient ses désirs (mode, publicité, nouveaux besoins) ou en facilitent la réalisation (crédit), professionnel qui détient le pouvoir.\n\n**Nature.** Des règles au but non consumériste s'appliquent aussi (« consumériste » est ambigu). Droit interdisciplinaire, ==il se caractérise par sa fonction, non par la nature de ses règles== ; il complète le droit commun, qu'il a revivifié (cause, bonne foi, abus de droit), et s'en rapproche par trois marques : obligation d'information, violence économique, délais de réflexion et de repentir.\n\n**Place.** Droit économique d'ordre public, étranger au droit des affaires (une partie de la doctrine en fait au contraire une branche ; le cours le dit ailleurs « composante ») ; il préserve la partie faible, quand le droit des affaires organise les entreprises ; droit spécial par ses sujets ; voisin du droit de la concurrence et de la distribution."
+     "note": "**Définition.** Un ensemble de lois spéciales, à l'opposé du droit commun, qui protègent le consommateur avant qu'il s'engage ou pendant l'exécution du contrat. Il est justifié par l'insuffisance du droit commun des contrats ; il permet de rétablir le déséquilibre engendré par le marché et vise le juste équilibre entre libre concurrence et libre consentement.\n\n**Pourquoi protéger.** La consommation est liée au besoin, donc à la nécessité et à l'urgence ; leur combinaison paralyse la réflexion et donne un consentement sans intégrité ni clairvoyance (études sur les personnes privées de téléphone). Le consommateur pourrait dominer en faisant jouer la concurrence, mais il perd cette force : ententes entre professionnels, sollicitations superflues qui faussent son jugement, mécanismes qui multiplient ses désirs (mode, publicité, nouveaux besoins) ou en facilitent la réalisation (crédit), professionnel qui détient le pouvoir.\n\n**Nature.** Des règles au but non consumériste s'appliquent aussi (« consumériste » est ambigu). Droit interdisciplinaire, ==il se caractérise par sa fonction, non par la nature de ses règles== ; il complète le droit commun, qu'il a revivifié (cause, bonne foi, abus de droit), et s'en rapproche par trois marques : obligation d'information, violence économique, délais de réflexion et de repentir.\n\n**Place.** Droit économique d'ordre public, étranger au droit des affaires (une partie de la doctrine en fait au contraire une branche ; le cours le dit ailleurs « composante ») ; il préserve la partie faible, quand le droit des affaires organise les entreprises ; droit spécial par ses sujets ; voisin du droit de la concurrence et de la distribution.",
+     "x": -780,
+     "y": -90
     }
    ],
    "edges": [
@@ -1424,240 +1492,273 @@
      "id": "e1",
      "from": "n1",
      "to": "n2",
-     "kind": "tree",
-     "label": "se définit comme"
+     "kind": "link",
+     "label": "se définit comme",
+     "wasTree": true
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
-     "kind": "tree",
-     "label": "nécessaire parce que"
+     "kind": "link",
+     "label": "nécessaire parce que",
+     "wasTree": true
     },
     {
      "id": "e3",
      "from": "n2",
      "to": "n4",
-     "kind": "tree",
-     "label": "permet de"
+     "kind": "link",
+     "label": "permet de",
+     "wasTree": true
     },
     {
      "id": "e4",
      "from": "n2",
      "to": "n5",
-     "kind": "tree",
-     "label": "vise à trouver"
+     "kind": "link",
+     "label": "vise à trouver",
+     "wasTree": true
     },
     {
      "id": "e5",
      "from": "n1",
      "to": "n6",
-     "kind": "tree",
-     "label": "s'explique par un contexte où"
+     "kind": "link",
+     "label": "s'explique par un contexte où",
+     "wasTree": true
     },
     {
      "id": "e6",
      "from": "n6",
      "to": "n7",
-     "kind": "tree",
-     "label": "donc à"
+     "kind": "link",
+     "label": "donc à",
+     "wasTree": true
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
-     "kind": "tree",
-     "label": "dont la combinaison entraîne"
+     "kind": "link",
+     "label": "dont la combinaison entraîne",
+     "wasTree": true
     },
     {
      "id": "e8",
      "from": "n8",
      "to": "n9",
-     "kind": "tree",
-     "label": "qui aboutit à"
+     "kind": "link",
+     "label": "qui aboutit à",
+     "wasTree": true
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
-     "kind": "tree",
-     "label": "comme le montrent des études :"
+     "kind": "link",
+     "label": "comme le montrent des études :",
+     "wasTree": true
     },
     {
      "id": "e10",
      "from": "n1",
      "to": "n11",
-     "kind": "tree",
-     "label": "part d'un paradoxe : en théorie,"
+     "kind": "link",
+     "label": "part d'un paradoxe : en théorie,",
+     "wasTree": true
     },
     {
      "id": "e11",
      "from": "n11",
      "to": "n12",
-     "kind": "tree",
-     "label": "mais en réalité"
+     "kind": "link",
+     "label": "mais en réalité",
+     "wasTree": true
     },
     {
      "id": "e12",
      "from": "n12",
      "to": "n13",
-     "kind": "tree",
+     "kind": "link",
      "label": "parce qu'il fait face à",
-     "group": "g1"
+     "group": "g1",
+     "wasTree": true
     },
     {
      "id": "e13",
      "from": "n12",
      "to": "n14",
-     "kind": "tree",
+     "kind": "link",
      "label": "parce qu'il fait face à",
-     "group": "g1"
+     "group": "g1",
+     "wasTree": true
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
-     "kind": "tree",
-     "label": "qui faussent"
+     "kind": "link",
+     "label": "qui faussent",
+     "wasTree": true
     },
     {
      "id": "e15",
      "from": "n12",
      "to": "n16",
-     "kind": "tree",
+     "kind": "link",
      "label": "parce qu'il fait aussi face à",
-     "group": "g2"
+     "group": "g2",
+     "wasTree": true
     },
     {
      "id": "e16",
      "from": "n12",
      "to": "n17",
-     "kind": "tree",
+     "kind": "link",
      "label": "parce qu'il fait aussi face à",
-     "group": "g2"
+     "group": "g2",
+     "wasTree": true
     },
     {
      "id": "e17",
      "from": "n12",
      "to": "n18",
-     "kind": "tree",
+     "kind": "link",
      "label": "parce qu'il fait aussi face à",
-     "group": "g2"
+     "group": "g2",
+     "wasTree": true
     },
     {
      "id": "e18",
      "from": "n1",
      "to": "n19",
-     "kind": "tree",
-     "label": "ne se limite pas aux règles protectrices :"
+     "kind": "link",
+     "label": "ne se limite pas aux règles protectrices :",
+     "wasTree": true
     },
     {
      "id": "e19",
      "from": "n19",
      "to": "n20",
-     "kind": "tree",
-     "label": "attention au double sens du mot"
+     "kind": "link",
+     "label": "attention au double sens du mot",
+     "wasTree": true
     },
     {
      "id": "e20",
      "from": "n1",
      "to": "n21",
-     "kind": "tree",
-     "label": "s'est construit comme"
+     "kind": "link",
+     "label": "s'est construit comme",
+     "wasTree": true
     },
     {
      "id": "e21",
      "from": "n21",
      "to": "n22",
-     "kind": "tree",
-     "label": "si bien que"
+     "kind": "link",
+     "label": "si bien que",
+     "wasTree": true
     },
     {
      "id": "e22",
      "from": "n22",
      "to": "n23",
-     "kind": "tree",
-     "label": "d'où"
+     "kind": "link",
+     "label": "d'où",
+     "wasTree": true
     },
     {
      "id": "e23",
      "from": "n23",
      "to": "n24",
-     "kind": "tree",
-     "label": "qui se voit dans"
+     "kind": "link",
+     "label": "qui se voit dans",
+     "wasTree": true
     },
     {
      "id": "e24",
      "from": "n23",
      "to": "n25",
-     "kind": "tree",
-     "label": "se traduit par"
+     "kind": "link",
+     "label": "se traduit par",
+     "wasTree": true
     },
     {
      "id": "e25",
      "from": "n25",
      "to": "n26",
-     "kind": "tree",
+     "kind": "link",
      "label": "sont :",
-     "group": "fn25"
+     "group": "fn25",
+     "wasTree": true
     },
     {
      "id": "e26",
      "from": "n25",
      "to": "n27",
-     "kind": "tree",
+     "kind": "link",
      "label": "sont :",
-     "group": "fn25"
+     "group": "fn25",
+     "wasTree": true
     },
     {
      "id": "e27",
      "from": "n25",
      "to": "n28",
-     "kind": "tree",
+     "kind": "link",
      "label": "sont :",
-     "group": "fn25"
+     "group": "fn25",
+     "wasTree": true
     },
     {
      "id": "e28",
      "from": "n1",
      "to": "n29",
-     "kind": "tree",
-     "label": "est, selon le cours,"
+     "kind": "link",
+     "label": "est, selon le cours,",
+     "wasTree": true
     },
     {
      "id": "e29",
      "from": "n29",
      "to": "n30",
-     "kind": "tree",
-     "label": "à l'inverse, selon"
+     "kind": "link",
+     "label": "à l'inverse, selon",
+     "wasTree": true
     },
     {
      "id": "e30",
      "from": "n29",
      "to": "n31",
-     "kind": "tree",
-     "label": "car il vise"
+     "kind": "link",
+     "label": "car il vise",
+     "wasTree": true
     },
     {
      "id": "e31",
      "from": "n29",
      "to": "n32",
-     "kind": "tree",
-     "label": "se distingue des autres branches :"
+     "kind": "link",
+     "label": "se distingue des autres branches :",
+     "wasTree": true
     },
     {
      "id": "e32",
      "from": "n29",
      "to": "n33",
-     "kind": "tree",
-     "label": "a pour proches voisins"
+     "kind": "link",
+     "label": "a pour proches voisins",
+     "wasTree": true
     },
     {
      "id": "e33",
      "from": "n1",
      "to": "n34",
-     "kind": "tree",
-     "label": "se résume ainsi :"
+     "kind": "link",
+     "label": "se résume ainsi :",
+     "wasTree": true
     },
     {
      "id": "l1",
@@ -1864,7 +1965,9 @@
       "n34"
      ]
     }
-   ]
+   ],
+   "arranged": true,
+   "linkVer": 1
   },
   {
    "id": "m-a-p1-s1-p2",
