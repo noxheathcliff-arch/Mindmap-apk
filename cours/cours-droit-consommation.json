@@ -11076,7 +11076,7 @@
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": "fréquentes en consommation, y obéissent à"
+     "label": ", fréquentes en consommation, y obéissent à"
     },
     {
      "id": "e4",
@@ -11391,14 +11391,14 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "complétées, faute d'être parfaitement efficaces, par"
+     "label": "sont complétées, faute d'être parfaitement efficaces, par"
     },
     {
      "id": "e4",
      "from": "n1",
      "to": "n5",
      "kind": "tree",
-     "label": "s'obtient par"
+     "label": "passe par"
     },
     {
      "id": "e5",
@@ -11441,7 +11441,7 @@
      "from": "n9",
      "to": "n11",
      "kind": "tree",
-     "label": "sanctionnée par l'"
+     "label": "est sanctionnée par l'"
     },
     {
      "id": "e11",
@@ -11479,7 +11479,7 @@
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": "organisé par l'"
+     "label": "est organisé par l'"
     },
     {
      "id": "e16",
@@ -11493,21 +11493,21 @@
      "from": "n15",
      "to": "n18",
      "kind": "tree",
-     "label": "garanti par l'"
+     "label": "est garanti par l'"
     },
     {
      "id": "e18",
      "from": "n1",
      "to": "n19",
      "kind": "tree",
-     "label": "dont le défaut ou le vice entraîne"
+     "label": ", si elle n'est pas respectée, entraîne"
     },
     {
      "id": "e19",
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11515,7 +11515,7 @@
      "from": "n19",
      "to": "n21",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11523,7 +11523,7 @@
      "from": "n19",
      "to": "n22",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11531,7 +11531,7 @@
      "from": "n19",
      "to": "n23",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11896,7 +11896,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "malgré les théories correctrices"
+     "label": ", et les théories correctrices ont leurs limites :"
     },
     {
      "id": "e4",
@@ -11917,7 +11917,7 @@
      "from": "n2",
      "to": "n7",
      "kind": "tree",
-     "label": "définie par l'"
+     "label": "est définie par l'"
     },
     {
      "id": "e7",
@@ -11931,14 +11931,14 @@
      "from": "n7",
      "to": "n9",
      "kind": "tree",
-     "label": "complété par l'"
+     "label": "est complété par l'"
     },
     {
      "id": "e9",
      "from": "n2",
      "to": "n10",
      "kind": "tree",
-     "label": "en cas de litige, fait peser"
+     "label": "fait peser, en cas de litige,"
     },
     {
      "id": "e10",
@@ -11952,7 +11952,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "conclus aussi bien par les"
+     "label": "sont conclus aussi bien par les"
     },
     {
      "id": "e12",
@@ -11966,28 +11966,28 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "laisse ouverte la question :"
+     "label": ", dont la définition laisse ouverte la question :"
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "est tranchée ainsi :"
+     "label": "Réponse de la"
     },
     {
      "id": "e15",
      "from": "n11",
      "to": "n16",
      "kind": "tree",
-     "label": "étendus, par le mot « non-professionnel », au"
+     "label": "visent aussi, par le mot « non-professionnel », le"
     },
     {
      "id": "e16",
      "from": "n11",
      "to": "n17",
      "kind": "tree",
-     "label": "ouverts aussi aux"
+     "label": "visent aussi les"
     },
     {
      "id": "e17",
@@ -12009,7 +12009,7 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "s'étend à"
+     "label": "importe peu : la loi vise"
     },
     {
      "id": "e20",
@@ -12031,7 +12031,7 @@
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "s'étend à"
+     "label": "importe peu : la loi vise"
     },
     {
      "id": "e23",
@@ -12045,14 +12045,14 @@
      "from": "n22",
      "to": "n25",
      "kind": "tree",
-     "label": "s'étend au-delà des conditions générales :"
+     "label": ": le contrôle dépasse les conditions générales et vise,"
     },
     {
      "id": "e25",
      "from": "n22",
      "to": "n26",
      "kind": "tree",
-     "label": "réserve faite des"
+     "label": "importe peu, réserve faite des"
     },
     {
      "id": "e26",
@@ -12449,7 +12449,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "se détermine selon"
+     "label": "porte d'abord sur"
     },
     {
      "id": "e2",
@@ -12470,7 +12470,7 @@
      "from": "n3",
      "to": "n5",
      "kind": "tree",
-     "label": "difficile à appliquer quand"
+     "label": "est difficile à appliquer quand"
     },
     {
      "id": "e5",
@@ -12484,7 +12484,7 @@
      "from": "n2",
      "to": "n7",
      "kind": "tree",
-     "label": "confiée en pratique au juge, qui reçoit"
+     "label": "est confiée en pratique au juge, qui reçoit"
     },
     {
      "id": "e7",
@@ -12498,7 +12498,7 @@
      "from": "n1",
      "to": "n9",
      "kind": "tree",
-     "label": "s'élimine par"
+     "label": "porte ensuite sur"
     },
     {
      "id": "e9",
@@ -12513,7 +12513,7 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "fondée sur l'",
+     "label": "est fondée sur l'",
      "group": "g2"
     },
     {
@@ -12521,7 +12521,7 @@
      "from": "n10",
      "to": "n12",
      "kind": "tree",
-     "label": "fondée sur l'",
+     "label": "est fondée sur l'",
      "group": "g2"
     },
     {
@@ -12543,7 +12543,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "nécessaire mais insuffisante, car elle suppose"
+     "label": "est nécessaire mais insuffisante, car elle suppose"
     },
     {
      "id": "e15",
@@ -12565,7 +12565,7 @@
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": "confiée à"
+     "label": "est confiée à"
     },
     {
      "id": "e18",
@@ -12579,7 +12579,7 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "dont les recommandations doivent"
+     "label": "; ses recommandations doivent"
     },
     {
      "id": "e20",
@@ -12593,14 +12593,14 @@
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "a pour cause"
+     "label": ", à cause de"
     },
     {
      "id": "e22",
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": "relèverait d'une nouvelle morale contractuelle au"
+     "label": "souligne, au nom d'une nouvelle morale contractuelle, les"
     },
     {
      "id": "e23",
@@ -12661,7 +12661,7 @@
      "from": "n16",
      "to": "n17",
      "kind": "link",
-     "label": "appelle"
+     "label": ", ce qui appelle"
     },
     {
      "id": "l2",
