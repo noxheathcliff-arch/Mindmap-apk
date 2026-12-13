@@ -884,7 +884,7 @@
      "to": "n2",
      "kind": "link",
      "wasTree": true,
-     "label": "part de la formule",
+     "label": "part de la maxime de Kennedy :",
      "a1": {
       "s": "t",
       "t": 0.14
@@ -896,7 +896,7 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "ce qui suggère que",
+     "label": "veut dire que",
      "a1": {
       "s": "t",
       "t": 0.13
@@ -912,7 +912,7 @@
      "to": "n4",
      "kind": "link",
      "wasTree": true,
-     "label": "est donnée par l'"
+     "label": "est d'abord légale : elle figure à l'"
     },
     {
      "id": "e4",
@@ -920,7 +920,7 @@
      "to": "n5",
      "kind": "link",
      "wasTree": true,
-     "label": "vise",
+     "label": "vise, au choix :",
      "group": "g2"
     },
     {
@@ -929,7 +929,7 @@
      "to": "n6",
      "kind": "link",
      "wasTree": true,
-     "label": "vise",
+     "label": "vise, au choix :",
      "group": "g2"
     },
     {
@@ -946,7 +946,7 @@
      "to": "n8",
      "kind": "link",
      "wasTree": true,
-     "label": "comme"
+     "label": "sont par exemple"
     },
     {
      "id": "e8",
@@ -954,7 +954,7 @@
      "to": "n9",
      "kind": "link",
      "wasTree": true,
-     "label": "repose sur",
+     "label": "est aussi économique : elle part de",
      "a1": {
       "s": "t",
       "t": 0.87
@@ -966,7 +966,7 @@
      "to": "n10",
      "kind": "link",
      "wasTree": true,
-     "label": "d'où la définition du"
+     "label": "permet de définir le"
     },
     {
      "id": "e10",
@@ -982,7 +982,7 @@
      "to": "n12",
      "kind": "link",
      "wasTree": true,
-     "label": "reçoit pour réponse :"
+     "label": "Malgré l'art. 1er qui vise toute personne, on répond :"
     },
     {
      "id": "e12",
@@ -1006,7 +1006,7 @@
      "to": "n15",
      "kind": "link",
      "wasTree": true,
-     "label": "sauf"
+     "label": "mais peuvent aussi être consommateurs :"
     },
     {
      "id": "e15",
@@ -1014,7 +1014,7 @@
      "to": "n16",
      "kind": "link",
      "wasTree": true,
-     "label": "comme"
+     "label": "sont par exemple"
     },
     {
      "id": "e16",
@@ -1038,7 +1038,7 @@
      "to": "n19",
      "kind": "link",
      "wasTree": true,
-     "label": "se tranche par les"
+     "label": "Sans réponse dans le cours, qui passe ensuite aux"
     },
     {
      "id": "e19",
@@ -1046,7 +1046,7 @@
      "to": "n20",
      "kind": "link",
      "wasTree": true,
-     "label": "tiennent à :",
+     "label": "sont :",
      "group": "fn19"
     },
     {
@@ -1055,7 +1055,7 @@
      "to": "n21",
      "kind": "link",
      "wasTree": true,
-     "label": "tiennent à :",
+     "label": "sont :",
      "group": "fn19",
      "a2": {
       "s": "r",
@@ -1079,7 +1079,7 @@
      "from": "n7",
      "to": "n10",
      "kind": "link",
-     "label": "débordent la définition contractuelle du"
+     "label": "n'ont pas contracté, contrairement à ce que suppose la définition du"
     }
    ],
    "exercises": [
