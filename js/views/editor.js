@@ -4981,7 +4981,7 @@
         { el: stepsBtn, t: 'Réviser pas à pas', d: 'La carte se construit nœud par nœud, dans l’ordre du cours. Touche ici pour commencer.' },
         { el: () => lockBtn, t: 'Lecture seule', d: 'Rien ne bouge par erreur. Pour modifier la carte, touche le cadenas.' },
         { el: () => moreBtn, t: 'Fiche ou carte d’abord ?', d: 'Choisis ici ce qui s’ouvre en premier dans ce cours, et d’autres options.' },
-        { el: noteNodeEl, t: 'Lire la note', d: 'Touche deux fois un nœud (double-clic à la souris) : sa note s’ouvre, avec le détail du cours.' },
+        { el: noteNodeEl, t: 'Lire la note', d: 'Touche deux fois un nœud : sa note s’ouvre, avec le détail du cours.' },
       ];
     }
     /* nœud montré par la bulle « Lire la note » : un nœud visible (avec note de préférence), le plus près du centre (gardé tant qu'il reste visible) */
