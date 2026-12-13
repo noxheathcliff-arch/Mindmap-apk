@@ -1355,7 +1355,7 @@
         rec.path.setAttribute('d', c.d);
         rec.hit.setAttribute('d', c.d);
         rec.path.setAttribute('class', jn ? `edge k-join branch${sel ? ' sel' : ''}${related ? ' rel' : ''}`
-          : `edge k-${e.kind}${spine(e.from, e.kind)}${deco(e.from, e.to, e.kind)}${bundle ? ' branch' : ''}${sel ? ' sel' : ''}${related ? ' rel' : ''}${st.guide && e.to === st.guide.to && e.id === st.guide.edge ? ' start-path' : ''}`);
+          : `edge k-${e.kind}${spine(e.from, e.kind)}${deco(e.from, e.to, e.kind)}${bundle ? ' branch' : ''}${sel ? ' sel' : ''}${related ? ' rel' : ''}${st.guide && e.to === st.guide.to && st.guide.edges.has(e.id) ? ' start-path' : ''}`);
         if (e.kind === 'tree' && hueOf(e.to) != null) rec.path.style.setProperty('--bh', hueOf(e.to));
         paintEdgeStyle(rec, e, sel);
         if (jn) { rec.path.removeAttribute('marker-end'); rec.path.removeAttribute('marker-start'); }
@@ -3292,8 +3292,10 @@
       } else if (!st.sel.size) {
         from = order[0]; to = order[1] || null; start = true;
       } else return null;
+      // tous les liens qui arrivent sur le suivant se colorent, pas seulement le lien hiérarchique
+      const edges = new Set(to ? map.edges.filter((e) => e.to === to).map((e) => e.id) : []);
       const pe = to && S.parentEdge(map, to);
-      return { from, to, start, edge: pe ? pe.id : null };
+      return { from, to, start, edge: pe ? pe.id : null, edges };
     }
     function positionGuide() {
       const G = st.guide, n = G && G.to && S.node(map, G.to);
