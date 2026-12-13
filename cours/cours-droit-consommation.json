@@ -8627,7 +8627,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "impose, en amont du contrat,"
+     "label": "comprennent d'abord"
     },
     {
      "id": "e2",
@@ -8648,7 +8648,7 @@
      "from": "n1",
      "to": "n5",
      "kind": "tree",
-     "label": "ouvre, après la conclusion,"
+     "label": "comprennent ensuite"
     },
     {
      "id": "e5",
@@ -8676,7 +8676,7 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "expliqué autrement par"
+     "label": "s'analyse autrement selon"
     },
     {
      "id": "e9",
@@ -8698,7 +8698,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "dont une forme légale est l'"
+     "label": "a une forme légale, prévue par l'"
     },
     {
      "id": "e12",
@@ -8713,7 +8713,7 @@
      "from": "n5",
      "to": "n14",
      "kind": "tree",
-     "label": "obéit, pour son exercice, à"
+     "label": "se met en œuvre ainsi :"
     },
     {
      "id": "e14",
@@ -8734,7 +8734,7 @@
      "from": "n14",
      "to": "n17",
      "kind": "tree",
-     "label": "délai porté, faute d'information, à"
+     "label": "voit son délai porté à"
     },
     {
      "id": "e17",
@@ -8785,14 +8785,14 @@
      "from": "n13",
      "to": "n8",
      "kind": "link",
-     "label": "s'oppose à"
+     "label": "s'oppose au fait de"
     },
     {
      "id": "l2",
      "from": "n20",
      "to": "n4",
      "kind": "link",
-     "label": "ne sont dus que s'ils figurent dans"
+     "label": "doivent figurer dans l'information sur"
     }
    ],
    "exercises": [
