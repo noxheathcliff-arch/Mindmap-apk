@@ -8070,7 +8070,7 @@
      "from": "n1",
      "to": "n3",
      "kind": "tree",
-     "label": "définissent",
+     "label": "portent sur deux contrats :",
      "group": "g1"
     },
     {
@@ -8116,28 +8116,28 @@
      "from": "n3",
      "to": "n9",
      "kind": "tree",
-     "label": "défini par l'"
+     "label": "est défini par l'"
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "a l'avantage d'"
+     "label": "vise une vente qui permet d'"
     },
     {
      "id": "e10",
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "mais"
+     "label": "mais la vente à distance"
     },
     {
      "id": "e11",
      "from": "n1",
      "to": "n12",
      "kind": "tree",
-     "label": "définissent",
+     "label": "portent sur deux contrats :",
      "group": "g1"
     },
     {
@@ -8152,14 +8152,14 @@
      "from": "n12",
      "to": "n14",
      "kind": "tree",
-     "label": "consiste à faire que"
+     "label": "signifie que"
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "au risque que"
+     "label": "avec ce risque :"
     },
     {
      "id": "e15",
@@ -8173,14 +8173,14 @@
      "from": "n12",
      "to": "n17",
      "kind": "tree",
-     "label": "définie par l'"
+     "label": "est définie par l'"
     },
     {
      "id": "e17",
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": "plus étroit que la loi française, qui ajoute"
+     "label": "est plus étroit que la loi française, qui ajoute"
     },
     {
      "id": "e18",
@@ -8194,28 +8194,28 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "se limitent au"
+     "label": "se limitent aux deux parties :"
     },
     {
      "id": "e20",
      "from": "n19",
      "to": "n21",
      "kind": "tree",
-     "label": "posent la question"
+     "label": "posent une question délicate :"
     },
     {
      "id": "e21",
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "est tranchée ainsi :"
+     "label": "la réponse vient de"
     },
     {
      "id": "e22",
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "repose sur le critère de",
+     "label": "c'est-à-dire :",
      "group": "g2"
     },
     {
@@ -8223,7 +8223,7 @@
      "from": "n22",
      "to": "n24",
      "kind": "tree",
-     "label": "repose sur le critère de",
+     "label": "c'est-à-dire :",
      "group": "g2"
     },
     {
@@ -8290,7 +8290,7 @@
      "from": "n17",
      "to": "n21",
      "kind": "link",
-     "label": "soulève, par sa formule « y compris », la question"
+     "label": "soulève, par sa formule « y compris », la question :"
     }
    ],
    "exercises": [
