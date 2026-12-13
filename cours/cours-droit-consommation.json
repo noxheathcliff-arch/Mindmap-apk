@@ -7029,7 +7029,7 @@
      "from": "n2",
      "to": "n5",
      "kind": "tree",
-     "label": "critiquées comme"
+     "label": "sont regroupées dans"
     },
     {
      "id": "e5",
@@ -7085,7 +7085,7 @@
      "from": "n12",
      "to": "n13",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "comme le montre ce cas :"
     },
     {
      "id": "e13",
@@ -7161,7 +7161,7 @@
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     },
     {
      "id": "l1",
