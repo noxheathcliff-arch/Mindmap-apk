@@ -4024,7 +4024,7 @@
      "from": "n6",
      "to": "n7",
      "kind": "tree",
-     "label": "limitée par",
+     "label": "a deux limites :",
      "group": "g1"
     },
     {
@@ -4032,7 +4032,7 @@
      "from": "n6",
      "to": "n8",
      "kind": "tree",
-     "label": "limitée par",
+     "label": "a deux limites :",
      "group": "g1"
     },
     {
@@ -4070,7 +4070,7 @@
      "from": "n10",
      "to": "n13",
      "kind": "tree",
-     "label": "et impose de"
+     "label": "qui impose de"
     },
     {
      "id": "e13",
@@ -4084,7 +4084,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4092,14 +4092,14 @@
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": "critiqué comme"
+     "label": "mais c'est"
     },
     {
      "id": "e16",
      "from": "n14",
      "to": "n17",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4114,14 +4114,14 @@
      "from": "n17",
      "to": "n19",
      "kind": "tree",
-     "label": "avec le risque que"
+     "label": "et, une fois prouvé, permet que"
     },
     {
      "id": "e19",
      "from": "n14",
      "to": "n20",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4129,14 +4129,14 @@
      "from": "n20",
      "to": "n21",
      "kind": "tree",
-     "label": "sont de nature"
+     "label": "reposent sur une responsabilité"
     },
     {
      "id": "e21",
      "from": "n14",
      "to": "n22",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4144,14 +4144,14 @@
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "parce que"
+     "label": "sanctionne le défaut d'information, car"
     },
     {
      "id": "e23",
      "from": "n22",
      "to": "n24",
      "kind": "tree",
-     "label": "est de nature"
+     "label": "repose sur une responsabilité"
     },
     {
      "id": "e24",
@@ -4207,7 +4207,7 @@
      "from": "n31",
      "to": "n32",
      "kind": "tree",
-     "label": "critiqué pour"
+     "label": "engage alors"
     },
     {
      "id": "e32",
@@ -4221,7 +4221,7 @@
      "from": "n26",
      "to": "n34",
      "kind": "tree",
-     "label": "est prouvée par"
+     "label": "met la preuve à la charge du"
     },
     {
      "id": "e34",
@@ -4242,7 +4242,7 @@
      "from": "n24",
      "to": "n21",
      "kind": "link",
-     "label": "s'oppose à"
+     "label": "contredit la responsabilité"
     }
    ],
    "exercises": [
