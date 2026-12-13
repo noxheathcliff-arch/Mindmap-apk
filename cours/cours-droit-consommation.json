@@ -2894,7 +2894,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "d'où"
+     "label": "vise ainsi"
     },
     {
      "id": "e4",
@@ -2922,7 +2922,7 @@
      "from": "n5",
      "to": "n8",
      "kind": "tree",
-     "label": "s'étend aussi à"
+     "label": "y compris"
     },
     {
      "id": "e8",
@@ -2936,7 +2936,7 @@
      "from": "n2",
      "to": "n10",
      "kind": "tree",
-     "label": "posent problème pour",
+     "label": "sont mal saisis par la loi pour :",
      "group": "g1"
     },
     {
@@ -2944,21 +2944,21 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "dès la question :"
+     "label": "soulève la question :"
     },
     {
      "id": "e11",
      "from": "n10",
      "to": "n12",
      "kind": "tree",
-     "label": "a pour cause"
+     "label": "car"
     },
     {
      "id": "e12",
      "from": "n10",
      "to": "n13",
      "kind": "tree",
-     "label": "aggravé par"
+     "label": "malaise accentué par ce constat :"
     },
     {
      "id": "e13",
@@ -2979,7 +2979,7 @@
      "from": "n2",
      "to": "n16",
      "kind": "tree",
-     "label": "posent problème pour",
+     "label": "sont mal saisis par la loi pour :",
      "group": "g1"
     },
     {
@@ -2987,7 +2987,7 @@
      "from": "n2",
      "to": "n17",
      "kind": "tree",
-     "label": "posent problème pour",
+     "label": "sont mal saisis par la loi pour :",
      "group": "g1"
     },
     {
@@ -2995,7 +2995,7 @@
      "from": "n1",
      "to": "n18",
      "kind": "tree",
-     "label": "sont défendus par"
+     "label": "ne se comprennent pas sans"
     },
     {
      "id": "e18",
@@ -3023,7 +3023,7 @@
      "from": "n19",
      "to": "n22",
      "kind": "tree",
-     "label": "ont pour objet exclusif"
+     "label": "ont pour objet exclusif, selon l'"
     },
     {
      "id": "e22",
@@ -3065,7 +3065,7 @@
      "from": "n27",
      "to": "n28",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -3073,7 +3073,7 @@
      "from": "n27",
      "to": "n29",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -3081,7 +3081,7 @@
      "from": "n27",
      "to": "n30",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -3089,7 +3089,7 @@
      "from": "n27",
      "to": "n31",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -3111,7 +3111,7 @@
      "from": "n12",
      "to": "n8",
      "kind": "link",
-     "label": "s'oppose à"
+     "label": "alors que sont des objets de consommation :"
     }
    ],
    "exercises": [
