@@ -2227,7 +2227,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "donc"
+     "label": "désigne ainsi"
     },
     {
      "id": "e4",
@@ -2248,14 +2248,14 @@
      "from": "n6",
      "to": "n7",
      "kind": "tree",
-     "label": "or, est un"
+     "label": "notamment l'"
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "qui comprend :"
     },
     {
      "id": "e8",
@@ -2276,7 +2276,7 @@
      "from": "n9",
      "to": "n11",
      "kind": "tree",
-     "label": "ainsi"
+     "label": "face à laquelle"
     },
     {
      "id": "e11",
@@ -2297,7 +2297,7 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "donc"
+     "label": "d'où"
     },
     {
      "id": "e14",
@@ -2325,7 +2325,7 @@
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": "reçoit pour réponse :"
+     "label": "Oui :"
     },
     {
      "id": "e18",
@@ -2367,14 +2367,14 @@
      "from": "n23",
      "to": "n24",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "comme le montrent"
     },
     {
      "id": "e24",
      "from": "n24",
      "to": "n25",
      "kind": "tree",
-     "label": "sont donc"
+     "label": "sont, d'après l'art. 1er,"
     },
     {
      "id": "e25",
@@ -2395,35 +2395,35 @@
      "from": "n27",
      "to": "n28",
      "kind": "tree",
-     "label": "voit ce droit s'appliquer"
+     "label": ": ce droit s'applique"
     },
     {
      "id": "e28",
      "from": "n28",
      "to": "n29",
      "kind": "tree",
-     "label": "illustré par"
+     "label": ", soit"
     },
     {
      "id": "e29",
      "from": "n28",
      "to": "n30",
      "kind": "tree",
-     "label": "justifié par"
+     "label": "car"
     },
     {
      "id": "e30",
      "from": "n28",
      "to": "n31",
      "kind": "tree",
-     "label": "nuancé par"
+     "label": "même si"
     },
     {
      "id": "e31",
      "from": "n27",
      "to": "n32",
      "kind": "tree",
-     "label": "voit ce droit s'appliquer aussi à"
+     "label": ": ce droit s'applique aussi à"
     },
     {
      "id": "e32",
@@ -2452,7 +2452,7 @@
      "from": "n35",
      "to": "n36",
      "kind": "tree",
-     "label": "à fortiori"
+     "label": "et à plus forte raison pour"
     },
     {
      "id": "e36",
