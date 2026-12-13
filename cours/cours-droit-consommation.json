@@ -9472,7 +9472,7 @@
      "to": "n2",
      "kind": "link",
      "wasTree": true,
-     "label": "font partie des"
+     "label": "relèvent de l'une des"
     },
     {
      "id": "e2",
@@ -9480,7 +9480,7 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "désignent :",
+     "label": "sont :",
      "group": "fn2"
     },
     {
@@ -9489,7 +9489,7 @@
      "to": "n4",
      "kind": "link",
      "wasTree": true,
-     "label": "désignent :",
+     "label": "sont :",
      "group": "fn2"
     },
     {
@@ -9498,7 +9498,7 @@
      "to": "n5",
      "kind": "link",
      "wasTree": true,
-     "label": "désignent :",
+     "label": "sont :",
      "group": "fn2"
     },
     {
@@ -9507,7 +9507,7 @@
      "to": "n6",
      "kind": "link",
      "wasTree": true,
-     "label": "définies par l'"
+     "label": "sont définies par l'"
     },
     {
      "id": "e6",
@@ -9515,7 +9515,7 @@
      "to": "n7",
      "kind": "link",
      "wasTree": true,
-     "label": "ramené par certains auteurs à"
+     "label": "se ramène, selon certains auteurs, à"
     },
     {
      "id": "e7",
@@ -9531,7 +9531,7 @@
      "to": "n9",
      "kind": "link",
      "wasTree": true,
-     "label": "plus faible et plus crédule que"
+     "label": "est plus faible et plus crédule que"
     },
     {
      "id": "e9",
@@ -9539,7 +9539,7 @@
      "to": "n10",
      "kind": "link",
      "wasTree": true,
-     "label": "sauf"
+     "label": "est écarté en cas de"
     },
     {
      "id": "e10",
@@ -9563,7 +9563,7 @@
      "to": "n13",
      "kind": "link",
      "wasTree": true,
-     "label": "portant sur une information substantielle :"
+     "label": "portent sur une information substantielle, à savoir :"
     },
     {
      "id": "e13",
@@ -9597,7 +9597,7 @@
      "to": "n17",
      "kind": "link",
      "wasTree": true,
-     "label": "illustré par"
+     "label": "comme dans le cas d'une"
     },
     {
      "id": "e17",
@@ -9692,7 +9692,7 @@
      "to": "n28",
      "kind": "link",
      "wasTree": true,
-     "label": "afin de"
+     "label": ": la loi cherche ainsi à"
     },
     {
      "id": "e28",
@@ -9700,7 +9700,7 @@
      "to": "n29",
      "kind": "link",
      "wasTree": true,
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     },
     {
      "id": "l1",
@@ -10040,7 +10040,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "définies comme"
+     "label": "sont définies par la notion légale de"
     },
     {
      "id": "e2",
@@ -10181,7 +10181,7 @@
      "from": "n1",
      "to": "n21",
      "kind": "tree",
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     },
     {
      "id": "l1",
@@ -10499,7 +10499,7 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "a pour cause"
+     "label": "à cause du"
     },
     {
      "id": "e3",
@@ -10507,7 +10507,7 @@
      "to": "n4",
      "kind": "link",
      "wasTree": true,
-     "label": "s'aggrave quand"
+     "label": ", et"
     },
     {
      "id": "e4",
@@ -10515,7 +10515,7 @@
      "to": "n5",
      "kind": "link",
      "wasTree": true,
-     "label": "interdit par l'"
+     "label": "est interdit par l'"
     },
     {
      "id": "e5",
@@ -10523,7 +10523,7 @@
      "to": "n6",
      "kind": "link",
      "wasTree": true,
-     "label": "précisé par la définition légale :"
+     "label": "est précisé par la définition légale :"
     },
     {
      "id": "e6",
@@ -10593,7 +10593,7 @@
      "to": "n14",
      "kind": "link",
      "wasTree": true,
-     "label": "critiqué parce que"
+     "label": "est critiqué parce que,"
     },
     {
      "id": "e14",
@@ -10609,7 +10609,7 @@
      "to": "n16",
      "kind": "link",
      "wasTree": true,
-     "label": "réunissent :",
+     "label": "sont :",
      "group": "fn15"
     },
     {
@@ -10618,7 +10618,7 @@
      "to": "n17",
      "kind": "link",
      "wasTree": true,
-     "label": "réunissent :",
+     "label": "sont :",
      "group": "fn15"
     },
     {
@@ -10627,7 +10627,7 @@
      "to": "n18",
      "kind": "link",
      "wasTree": true,
-     "label": "réunissent :",
+     "label": "sont :",
      "group": "fn15"
     },
     {
@@ -10643,7 +10643,7 @@
      "from": "n18",
      "to": "n5",
      "kind": "link",
-     "label": "reprend l'objet interdit par l'"
+     "label": "reprennent l'objet interdit par l'"
     },
     {
      "id": "e19",
@@ -10845,7 +10845,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "définies par l'"
+     "label": "sont définies par l'"
     },
     {
      "id": "e2",
@@ -10859,7 +10859,7 @@
      "from": "n1",
      "to": "n4",
      "kind": "tree",
-     "label": "constituent une infraction aux"
+     "label": "ne constituent une infraction qu'avec les"
     },
     {
      "id": "e4",
@@ -10897,14 +10897,14 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "puis, dès la demande de remboursement, à"
+     "label": "puis, dès la demande de remboursement, payer"
     },
     {
      "id": "e9",
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     }
    ],
    "exercises": [
