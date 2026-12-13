@@ -5682,7 +5682,7 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "définie à l'art. 7, al. 1, comme"
+     "label": "où l'art. 7, al. 1, définit la"
     },
     {
      "id": "e11",
@@ -5703,14 +5703,14 @@
      "from": "n10",
      "to": "n15",
      "kind": "tree",
-     "label": "réservée par l'art. 8 aux"
+     "label": "dont l'art. 8 réserve la certification aux"
     },
     {
      "id": "e14",
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": "suppose",
+     "label": "c'est-à-dire qui ont obtenu :",
      "group": "g1"
     },
     {
@@ -5718,7 +5718,7 @@
      "from": "n15",
      "to": "n17",
      "kind": "tree",
-     "label": "suppose",
+     "label": "c'est-à-dire qui ont obtenu :",
      "group": "g1"
     },
     {
