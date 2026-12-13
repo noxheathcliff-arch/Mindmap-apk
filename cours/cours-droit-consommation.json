@@ -4713,7 +4713,7 @@
      "from": "n1",
      "to": "n6",
      "kind": "tree",
-     "label": "dépend de"
+     "label": "ne naît que si sont réunies"
     },
     {
      "id": "e7",
@@ -4771,14 +4771,14 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "à condition de pouvoir invoquer"
+     "label": "ce qui suppose l'une des"
     },
     {
      "id": "e15",
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "se nomment :",
+     "label": "sont :",
      "group": "fn14"
     },
     {
@@ -4786,7 +4786,7 @@
      "from": "n14",
      "to": "n16",
      "kind": "tree",
-     "label": "se nomment :",
+     "label": "sont :",
      "group": "fn14"
     },
     {
@@ -4808,14 +4808,14 @@
      "from": "n18",
      "to": "n19",
      "kind": "tree",
-     "label": "qui entraîne"
+     "label": "dessine"
     },
     {
      "id": "e20",
      "from": "n6",
      "to": "n20",
      "kind": "tree",
-     "label": "si bien que"
+     "label": "sont donc"
     },
     {
      "id": "e21",
@@ -4850,7 +4850,7 @@
      "from": "n21",
      "to": "n25",
      "kind": "tree",
-     "label": "se décline en"
+     "label": "se traduit par"
     },
     {
      "id": "e26",
@@ -4865,7 +4865,7 @@
      "from": "n26",
      "to": "n27",
      "kind": "tree",
-     "label": "critiqué parce qu'il en résulte"
+     "label": "avec ce défaut :"
     },
     {
      "id": "e28",
@@ -4895,14 +4895,14 @@
      "from": "n30",
      "to": "n31",
      "kind": "tree",
-     "label": "complété par"
+     "label": "complétées par"
     },
     {
      "id": "e32",
      "from": "n30",
      "to": "n32",
      "kind": "tree",
-     "label": "nuancé par"
+     "label": "avec cette limite :"
     },
     {
      "id": "e33",
@@ -4932,7 +4932,7 @@
      "from": "n18",
      "to": "n10",
      "kind": "link",
-     "label": "fait pendant à"
+     "label": "répond à"
     }
    ],
    "exercises": [
