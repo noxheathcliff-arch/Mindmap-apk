@@ -4981,7 +4981,25 @@
         { el: stepsBtn, t: 'Réviser pas à pas', d: 'La carte se construit nœud par nœud, dans l’ordre du cours. Touche ici pour commencer.' },
         { el: () => lockBtn, t: 'Lecture seule', d: 'Rien ne bouge par erreur. Pour modifier la carte, touche le cadenas.' },
         { el: () => moreBtn, t: 'Fiche ou carte d’abord ?', d: 'Choisis ici ce qui s’ouvre en premier dans ce cours, et d’autres options.' },
+        { el: noteNodeEl, t: 'Lire la note', d: 'Touche deux fois un nœud (double-clic à la souris) : sa note s’ouvre, avec le détail du cours.' },
       ];
+    }
+    /* nœud montré par la bulle « Lire la note » : un nœud visible (avec note de préférence), le plus près du centre (gardé tant qu'il reste visible) */
+    let tourNode = null;
+    function noteNodeEl() {
+      const pr = page.getBoundingClientRect();
+      const inView = (el) => { if (!el || !el.isConnected || el.classList.contains('dying')) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.right > pr.left + 24 && r.left < pr.right - 24 && r.bottom > pr.top + 72 && r.top < pr.bottom - 72; };
+      if (inView(tourNode)) return tourNode;
+      const cx = pr.left + pr.width / 2, cy = pr.top + pr.height / 2;
+      let best = null, bd = Infinity;
+      for (const [id, el] of st.els) {
+        const n = S.node(map, id);
+        if (!n || !inView(el)) continue;
+        const r = el.getBoundingClientRect();
+        const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) + (n.note.trim() ? 0 : 1e5); // un nœud sans note seulement à défaut
+        if (d < bd) { bd = d; best = el; }
+      }
+      return (tourNode = best);
     }
     const tourOk = () => !tour && !st.destroyed && !S.tipSeen('ro') && ro() && st.mode === 'map' && !st.steps && !st.masked && !st.rb && !st.linking;
     function maybeTour() {
