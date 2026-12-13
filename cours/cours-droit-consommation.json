@@ -5285,7 +5285,7 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": "s'impose quand se cumulent",
+     "label": "s'applique à trois conditions cumulées :",
      "group": "g1"
     },
     {
@@ -5293,7 +5293,7 @@
      "from": "n4",
      "to": "n6",
      "kind": "tree",
-     "label": "s'impose quand se cumulent",
+     "label": "s'applique à trois conditions cumulées :",
      "group": "g1"
     },
     {
@@ -5301,7 +5301,7 @@
      "from": "n4",
      "to": "n7",
      "kind": "tree",
-     "label": "s'impose quand se cumulent",
+     "label": "s'applique à trois conditions cumulées :",
      "group": "g1"
     },
     {
@@ -5316,14 +5316,14 @@
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "est sanctionnée par"
+     "label": "entraîne, si elle est méconnue,"
     },
     {
      "id": "e9",
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "permet au consommateur de"
+     "label": "permettent au consommateur de"
     },
     {
      "id": "e10",
@@ -5358,7 +5358,7 @@
      "from": "n10",
      "to": "n15",
      "kind": "tree",
-     "label": "soumet les arrhes au"
+     "label": "soumettent les arrhes au"
     },
     {
      "id": "e15",
