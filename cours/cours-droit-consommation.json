@@ -708,16 +708,16 @@
      "type": "citation",
      "title": "« Nous sommes tous des consommateurs »",
      "note": "Maxime populaire attribuée au président américain **John Kennedy**. À partir d'elle, on pourrait définir le consommateur comme ==le roi du système « production, distribution et consommation ».==",
-     "x": -314,
-     "y": -347
+     "x": -420,
+     "y": -251
     },
     {
      "id": "n3",
      "type": "idee",
      "title": "Chacun est consommateur pour certains actes et professionnel pour d'autres",
      "note": "Toute personne physique prend, en de multiples occasions et pratiquement chaque jour, la qualité de consommateur, même si elle exerce par ailleurs une activité professionnelle. ==Tout individu, quel que soit son statut social, est un consommateur potentiel.==",
-     "x": -565,
-     "y": -563
+     "x": -502,
+     "y": -472
     },
     {
      "id": "n4",
@@ -733,48 +733,48 @@
      "type": "idee",
      "title": "Celui qui se procure biens ou services dans un but non professionnel",
      "note": "Première catégorie : celui qui achète ou offre d'acheter, pour d'autres raisons que la revente ou la production. Les biens et services lui sont généralement fournis par un professionnel.",
-     "x": -173,
-     "y": -551
+     "x": -139,
+     "y": -580
     },
     {
      "id": "n6",
      "type": "idee",
      "title": "Celui qui reçoit ou utilise des biens ou services payés ou promis au paiement",
      "note": "Deuxième catégorie : celui qui utilise les biens et services. Le consommateur qui se procure un bien est souvent celui qui l'utilise, ==mais il n'en est pas toujours ainsi.==",
-     "x": 261,
-     "y": -551
+     "x": 179,
+     "y": -580
     },
     {
      "id": "n7",
      "type": "idee",
      "title": "Les tiers utilisateurs approuvés par l'acheteur",
      "note": "L'article 1er précise que la définition inclut tout utilisateur de technologies, de biens et services autre que la personne qui les a achetés ou en paie le prix, lorsque cette utilisation est approuvée par l'acheteur. Ces tiers utilisateurs sont eux aussi des consommateurs, ==bien qu'un peu en marge d'un droit encore enchaîné au contrat.==",
-     "x": 346,
-     "y": -735
+     "x": 202,
+     "y": -812
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "La famille qui utilise le bien acheté par l'un de ses membres",
      "note": "Un bien acheté par une personne est utilisé par les membres de sa famille, qui sont des tiers au contrat de vente ; ils sont pourtant consommateurs.",
-     "x": 468,
-     "y": -1009
+     "x": 204,
+     "y": -1033
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "La consommation, dernier stade du processus économique",
      "note": "La consommation forme le dernier stade du processus économique. ==Elle se distingue de la production et de la distribution==, situées aux stades antérieurs, qui consistent à recueillir, transformer et répartir les richesses. Agir dans un but non professionnel revient à agir pour un usage personnel ou familial.",
-     "x": 394,
-     "y": -191
+     "x": 442,
+     "y": -258
     },
     {
      "id": "n10",
      "type": "definition",
      "title": "Consommateur",
      "note": "Une ==personne qui contracte en vue de satisfaire ses besoins d'ordre personnel ou familial.==",
-     "x": 720,
-     "y": -347,
+     "x": 762,
+     "y": -439,
      "w": 150
     },
     {
@@ -782,48 +782,48 @@
      "type": "notion",
      "title": "Le consommateur peut-il être une personne morale ?",
      "note": "Les dispositions du droit de la consommation sont-elles cantonnées aux seules personnes physiques, ou applicables aussi aux personnes morales ? L'article 1er de la loi de 2016 vise toutes personnes, morales et physiques.",
-     "x": 361.6,
-     "y": 121.5
+     "x": 539,
+     "y": 131
     },
     {
      "id": "n12",
      "type": "idee",
      "title": "Par principe, le consommateur est une personne physique",
      "note": "Même si l'article 1er vise toutes personnes, on admet que, par principe, le consommateur demeure une personne physique. ==Qu'il se procure ou qu'il utilise, le consommateur est presque toujours une personne physique.==",
-     "x": 747.3,
-     "y": 263.5
+     "x": 560,
+     "y": 340
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "Le but non professionnel suppose des besoins privés, propres aux personnes physiques",
      "note": "Le but non professionnel suppose l'existence de **besoins privés**, qui sont essentiellement ceux de personnes physiques.",
-     "x": 1015.2,
-     "y": 61.3
+     "x": 938,
+     "y": 230
     },
     {
      "id": "n14",
      "type": "idee",
      "title": "Démarchage, crédit à la consommation et clauses abusives sont réservés aux personnes physiques",
      "note": "Le bénéfice de quelques dispositions est réservé aux personnes physiques : les règles sur le **démarchage**, celles sur le **crédit à la consommation** et celles sur les **clauses abusives**. Nuance : le domaine des clauses abusives s'étend aussi aux non-professionnels (voir la carte « Le domaine d'application », Partie II, Chapitre 3).",
-     "x": 1137.4,
-     "y": 407.5
+     "x": 950,
+     "y": 484
     },
     {
      "id": "n15",
      "type": "idee",
      "title": "Les personnes morales de droit privé à activité non professionnelle",
      "note": "Règle écartée : le consommateur est par principe une personne physique. Il peut arriver que certaines personnes morales de droit privé, ayant une activité non professionnelle, ==prennent la qualité de consommateur.==",
-     "x": 575,
-     "y": 477
+     "x": 522,
+     "y": 559
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "Associations sans but lucratif, syndicats de copropriétaires, voire partis politiques",
      "note": "Ces groupements n'exercent pas d'activité professionnelle et peuvent donc être traités en consommateurs.",
-     "x": 820,
-     "y": 676,
+     "x": 767,
+     "y": 758,
      "w": 278
     },
     {
@@ -831,24 +831,24 @@
      "type": "idee",
      "title": "Les règles non réservées aux personnes physiques, comme l'abus de faiblesse",
      "note": "Ces personnes morales peuvent certainement bénéficier des règles protectrices qui ne sont pas exclusivement réservées aux personnes physiques. Exemple donné : les dispositions relatives à l'**abus de faiblesse**.",
-     "x": 466,
-     "y": 779
+     "x": 360,
+     "y": 760
     },
     {
      "id": "n18",
      "type": "notion",
      "title": "Les textes s'appliquent-ils aux actes mixtes ?",
      "note": "Second problème : l'application des textes du droit de la consommation aux **actes mixtes**, comme l'acquisition d'une voiture par une personne qui s'en sert à la fois pour elle et pour son métier. ==La question reste posée sans réponse.== Le cours n'en dit pas plus.",
-     "x": 145,
-     "y": 239
+     "x": -468,
+     "y": 60
     },
     {
      "id": "n19",
      "type": "notion",
      "title": "2 critères cumulatifs des règles du droit de la consommation",
      "note": "Le cœur du droit de la consommation est constitué par des règles qui répondent **cumulativement** à deux critères. ==Une règle qui manque l'un des deux sort du cœur de la matière.==",
-     "x": -393,
-     "y": 273,
+     "x": -470,
+     "y": 298,
      "logic": "et"
     },
     {
@@ -856,16 +856,16 @@
      "type": "idee",
      "title": "Une application réservée aux relations entre consommateurs et professionnels",
      "note": "Premier critère : la règle ne s'applique qu'aux relations entre consommateurs et professionnels. Elle ne régit ni les relations entre particuliers ni les relations entre professionnels.",
-     "x": -339,
-     "y": 533
+     "x": -332,
+     "y": 542
     },
     {
      "id": "n21",
      "type": "idee",
      "title": "Un but : protéger le consommateur contre son ignorance et sa versatilité",
      "note": "Second critère : la règle a pour but de protéger le consommateur contre son **ignorance** et sa **versatilité**. On retrouve la versatilité involontaire du consommateur courtisé, décrite dans l'introduction.",
-     "x": -638,
-     "y": 527,
+     "x": -768,
+     "y": 542,
      "w": 278
     },
     {
@@ -873,8 +873,8 @@
      "type": "retenir",
      "title": "Le consommateur acquiert ou utilise dans un but non professionnel",
      "note": "**Point de départ.** « Nous sommes tous des consommateurs » (Kennedy) : chacun est consommateur pour certains actes et professionnel pour d'autres.\n\n**Définition légale (art. 1er, loi n° 2016-412).** Est consommateur, au choix, celui qui achète ou offre d'acheter pour d'autres raisons que la revente ou la production, ou celui qui reçoit ou utilise des biens ou services payés ou promis au paiement ; la définition s'étend aux tiers utilisateurs approuvés par l'acheteur, comme la famille.\n\n**Définition économique.** La consommation est le dernier stade du processus économique ; le consommateur contracte pour satisfaire des besoins personnels ou familiaux.\n\n**Personne morale ?** ==Par principe, le consommateur est une personne physique==, parce que le but non professionnel suppose des besoins privés ; d'où des règles réservées aux personnes physiques (démarchage, crédit, clauses abusives). Sauf certaines personnes morales de droit privé à activité non professionnelle (associations, syndicats de copropriétaires, partis), qui bénéficient des règles non réservées, comme l'abus de faiblesse.\n\n**Actes mixtes.** La question reste sans réponse.\n\n**Cœur de la matière.** Deux critères cumulatifs : application réservée aux relations consommateurs-professionnels, et but de protection contre l'ignorance et la versatilité.",
-     "x": -53,
-     "y": 614
+     "x": 60,
+     "y": 299
     }
    ],
    "edges": [
@@ -884,7 +884,7 @@
      "to": "n2",
      "kind": "link",
      "wasTree": true,
-     "label": "part de la formule",
+     "label": "part de la maxime de Kennedy :",
      "a1": {
       "s": "t",
       "t": 0.14
@@ -896,7 +896,7 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "ce qui suggère que",
+     "label": "veut dire que",
      "a1": {
       "s": "t",
       "t": 0.13
@@ -912,7 +912,7 @@
      "to": "n4",
      "kind": "link",
      "wasTree": true,
-     "label": "est donnée par l'"
+     "label": "est d'abord légale : elle figure à l'"
     },
     {
      "id": "e4",
@@ -920,7 +920,7 @@
      "to": "n5",
      "kind": "link",
      "wasTree": true,
-     "label": "vise",
+     "label": "vise, au choix :",
      "group": "g2"
     },
     {
@@ -929,7 +929,7 @@
      "to": "n6",
      "kind": "link",
      "wasTree": true,
-     "label": "vise",
+     "label": "vise, au choix :",
      "group": "g2"
     },
     {
@@ -946,7 +946,7 @@
      "to": "n8",
      "kind": "link",
      "wasTree": true,
-     "label": "illustré par"
+     "label": "sont par exemple"
     },
     {
      "id": "e8",
@@ -954,7 +954,7 @@
      "to": "n9",
      "kind": "link",
      "wasTree": true,
-     "label": "repose sur",
+     "label": "est aussi économique : elle part de",
      "a1": {
       "s": "t",
       "t": 0.87
@@ -966,7 +966,7 @@
      "to": "n10",
      "kind": "link",
      "wasTree": true,
-     "label": "d'où la définition du"
+     "label": "permet de définir le"
     },
     {
      "id": "e10",
@@ -974,8 +974,7 @@
      "to": "n11",
      "kind": "link",
      "wasTree": true,
-     "label": "soulève la question :",
-     "group": "g1"
+     "label": "soulève une première question :"
     },
     {
      "id": "e11",
@@ -983,7 +982,7 @@
      "to": "n12",
      "kind": "link",
      "wasTree": true,
-     "label": "reçoit pour réponse :"
+     "label": "Malgré l'art. 1er qui vise toute personne, on répond :"
     },
     {
      "id": "e12",
@@ -1007,7 +1006,7 @@
      "to": "n15",
      "kind": "link",
      "wasTree": true,
-     "label": "sauf"
+     "label": "mais peuvent aussi être consommateurs :"
     },
     {
      "id": "e15",
@@ -1015,7 +1014,7 @@
      "to": "n16",
      "kind": "link",
      "wasTree": true,
-     "label": "illustré par"
+     "label": "sont par exemple"
     },
     {
      "id": "e16",
@@ -1031,24 +1030,15 @@
      "to": "n18",
      "kind": "link",
      "wasTree": true,
-     "label": "soulève la question :",
-     "group": "g1",
-     "a2": {
-      "s": "t",
-      "t": 0.2
-     }
+     "label": "soulève une seconde question :"
     },
     {
      "id": "e18",
-     "from": "n1",
+     "from": "n18",
      "to": "n19",
      "kind": "link",
      "wasTree": true,
-     "label": "en délimite le cœur par",
-     "a1": {
-      "s": "b",
-      "t": 0.1
-     }
+     "label": "Sans réponse dans le cours, qui passe ensuite aux"
     },
     {
      "id": "e19",
@@ -1056,7 +1046,7 @@
      "to": "n20",
      "kind": "link",
      "wasTree": true,
-     "label": "tiennent à :",
+     "label": "sont :",
      "group": "fn19"
     },
     {
@@ -1065,7 +1055,7 @@
      "to": "n21",
      "kind": "link",
      "wasTree": true,
-     "label": "tiennent à :",
+     "label": "sont :",
      "group": "fn19",
      "a2": {
       "s": "r",
@@ -1089,7 +1079,7 @@
      "from": "n7",
      "to": "n10",
      "kind": "link",
-     "label": "débordent la définition contractuelle du"
+     "label": "n'ont pas contracté, contrairement à ce que suppose la définition du"
     }
    ],
    "exercises": [
@@ -1222,211 +1212,279 @@
    "label": "B",
    "order": 2,
    "title": "Le droit de la consommation",
-   "needsLayout": true,
+   "needsLayout": false,
    "nodes": [
     {
      "id": "n1",
      "type": "section",
      "title": "Le droit de la consommation",
-     "note": "Le droit de la consommation est un ensemble de lois spéciales qui protègent le consommateur, dont le consentement est fragilisé par le besoin et par la puissance du professionnel. ==C'est sa fonction, non la nature de ses règles, qui le caractérise.=="
+     "note": "Le droit de la consommation est un ensemble de lois spéciales qui protègent le consommateur, dont le consentement est fragilisé par le besoin et par la puissance du professionnel. ==C'est sa fonction, non la nature de ses règles, qui le caractérise.==",
+     "x": 0,
+     "y": 0
     },
     {
      "id": "n2",
      "type": "definition",
      "title": "Un ensemble de lois spéciales qui protègent le consommateur",
-     "note": "> Le droit de la consommation peut être défini comme un ensemble de lois spéciales (à l'opposé des règles du droit commun) destinées à assurer la protection du consommateur, soit avant qu'il ne s'engage soit lors de l'exécution du contrat.\n\nAutres formulations : l'ensemble des dispositions qui régissent les relations des consommateurs ; l'ensemble des règles qui gouvernent le droit des consommateurs ; l'ensemble des règles destinées à protéger le consommateur dans ses relations avec les professionnels."
+     "note": "> Le droit de la consommation peut être défini comme un ensemble de lois spéciales (à l'opposé des règles du droit commun) destinées à assurer la protection du consommateur, soit avant qu'il ne s'engage soit lors de l'exécution du contrat.\n\nAutres formulations : l'ensemble des dispositions qui régissent les relations des consommateurs ; l'ensemble des règles qui gouvernent le droit des consommateurs ; l'ensemble des règles destinées à protéger le consommateur dans ses relations avec les professionnels.",
+     "x": 80,
+     "y": -260
     },
     {
      "id": "n3",
      "type": "idee",
      "title": "Le droit commun des contrats n'est pas assez protecteur",
-     "note": "En droit ivoirien, on a jugé que le droit commun des contrats ==n'était pas suffisamment protecteur.== La question de l'équilibre contractuel se pose en effet dans un contexte particulier, celui de la consommation."
+     "note": "En droit ivoirien, on a jugé que le droit commun des contrats ==n'était pas suffisamment protecteur.== La question de l'équilibre contractuel se pose en effet dans un contexte particulier, celui de la consommation.",
+     "x": -60,
+     "y": -520
     },
     {
      "id": "n4",
      "type": "idee",
      "title": "Rétablir le déséquilibre contractuel engendré par le marché",
-     "note": "C'est un droit qui permet de rétablir le déséquilibre contractuel engendré par le marché économique ==entre les entreprises et les consommateurs.=="
+     "note": "C'est un droit qui permet de rétablir le déséquilibre contractuel engendré par le marché économique ==entre les entreprises et les consommateurs.==",
+     "x": 330,
+     "y": -520
     },
     {
      "id": "n5",
      "type": "idee",
      "title": "Le juste équilibre entre libre concurrence et libre consentement",
-     "note": "En clair, le droit de la consommation cherche à concilier la **libre concurrence** entre professionnels et le **libre consentement** du consommateur. Il ne supprime pas la concurrence : il protège le consentement de celui qui en est la cible."
+     "note": "En clair, le droit de la consommation cherche à concilier la **libre concurrence** entre professionnels et le **libre consentement** du consommateur. Il ne supprime pas la concurrence : il protège le consentement de celui qui en est la cible.",
+     "x": 130,
+     "y": -780
     },
     {
      "id": "n6",
      "type": "idee",
      "title": "La consommation est liée au besoin",
-     "note": "Le contexte spécifique de la consommation est qu'elle répond à un **besoin**. ==Le besoin crée une pression que la discussion d'un contrat ordinaire ne connaît pas.=="
+     "note": "Le contexte spécifique de la consommation est qu'elle répond à un **besoin**. ==Le besoin crée une pression que la discussion d'un contrat ordinaire ne connaît pas.==",
+     "x": -420,
+     "y": -230
     },
     {
      "id": "n7",
      "type": "idee",
      "title": "La nécessité et, très souvent, l'urgence",
-     "note": "Parce qu'elle répond à un besoin, la consommation est liée à la nécessité et très souvent à l'urgence. Le consommateur n'a pas toujours le loisir d'attendre ou de comparer."
+     "note": "Parce qu'elle répond à un besoin, la consommation est liée à la nécessité et très souvent à l'urgence. Le consommateur n'a pas toujours le loisir d'attendre ou de comparer.",
+     "x": -560,
+     "y": -470
     },
     {
      "id": "n8",
      "type": "idee",
      "title": "Une forme de paralysie de la réflexion",
-     "note": "Lorsque l'on combine la nécessité à l'urgence, il se produit une forme de **paralysie de la réflexion**. Le consommateur décide sans prendre le recul nécessaire."
+     "note": "Lorsque l'on combine la nécessité à l'urgence, il se produit une forme de **paralysie de la réflexion**. Le consommateur décide sans prendre le recul nécessaire.",
+     "x": -420,
+     "y": -710
     },
     {
      "id": "n9",
      "type": "idee",
      "title": "Un consentement qui manque d'intégrité et de clairvoyance",
-     "note": "La paralysie de la réflexion aboutit à un consentement qui ==manque d'intégrité et de clairvoyance.== C'est ce consentement fragilisé que le droit de la consommation entend protéger."
+     "note": "La paralysie de la réflexion aboutit à un consentement qui ==manque d'intégrité et de clairvoyance.== C'est ce consentement fragilisé que le droit de la consommation entend protéger.",
+     "x": -560,
+     "y": -950
     },
     {
      "id": "n10",
      "type": "etude",
      "title": "Privés de leur téléphone, beaucoup feraient n'importe quoi pour le récupérer",
-     "note": "Des études ont porté sur le comportement des personnes privées de leurs ordinateurs, téléphones ou tablettes : beaucoup d'utilisateurs seraient prêts à faire n'importe quoi pour récupérer l'outil. On s'est même demandé si ces outils étaient devenus des biens indispensables."
+     "note": "Des études ont porté sur le comportement des personnes privées de leurs ordinateurs, téléphones ou tablettes : beaucoup d'utilisateurs seraient prêts à faire n'importe quoi pour récupérer l'outil. On s'est même demandé si ces outils étaient devenus des biens indispensables.",
+     "x": -420,
+     "y": -1200
     },
     {
      "id": "n11",
      "type": "notion",
      "title": "Le consommateur pourrait dominer en faisant jouer la concurrence",
-     "note": "En théorie, le consommateur pourrait parfaitement être en **état de domination**, parce qu'il a le pouvoir de faire jouer la concurrence ; la finalité du triptyque production-distribution-consommation, c'est lui."
+     "note": "En théorie, le consommateur pourrait parfaitement être en **état de domination**, parce qu'il a le pouvoir de faire jouer la concurrence ; la finalité du triptyque production-distribution-consommation, c'est lui.",
+     "x": 700,
+     "y": -150
     },
     {
      "id": "n12",
      "type": "notion",
      "title": "Le consommateur perd cette position de force",
-     "note": "En réalité, le consommateur ==perd cette force et cette position.== Plusieurs facteurs retournent le rapport en faveur du professionnel."
+     "note": "En réalité, le consommateur ==perd cette force et cette position.== Plusieurs facteurs retournent le rapport en faveur du professionnel.",
+     "x": 720,
+     "y": -450
     },
     {
      "id": "n13",
      "type": "idee",
      "title": "Des ententes entre professionnels",
-     "note": "Les professionnels peuvent s'entendre entre eux ; la concurrence dont le consommateur pourrait jouer disparaît alors. Il ne peut plus comparer des offres réellement indépendantes."
+     "note": "Les professionnels peuvent s'entendre entre eux ; la concurrence dont le consommateur pourrait jouer disparaît alors. Il ne peut plus comparer des offres réellement indépendantes.",
+     "x": 640,
+     "y": -740
     },
     {
      "id": "n14",
      "type": "idee",
      "title": "Des sollicitations sans intérêt, voire superflues",
-     "note": "Le consommateur est assailli de sollicitations sans intérêt, voire superflues. Leur nombre l'empêche de distinguer l'utile de l'inutile."
+     "note": "Le consommateur est assailli de sollicitations sans intérêt, voire superflues. Leur nombre l'empêche de distinguer l'utile de l'inutile.",
+     "x": 960,
+     "y": -740
     },
     {
      "id": "n15",
      "type": "idee",
      "title": "Le jugement du consommateur",
-     "note": "Assailli de sollicitations, le consommateur voit son jugement faussé. ==Il ne choisit plus en connaissance de cause.=="
+     "note": "Assailli de sollicitations, le consommateur voit son jugement faussé. ==Il ne choisit plus en connaissance de cause.==",
+     "x": 960,
+     "y": -980
     },
     {
      "id": "n16",
      "type": "idee",
      "title": "Des mécanismes qui multiplient ses désirs : mode, publicité, nouveaux besoins",
-     "note": "Certains mécanismes multiplient les désirs du consommateur : la **mode**, la **publicité**, mais aussi les nouveaux besoins de la vie. Exemple : chercher un emploi est devenu difficile sans internet ou sans téléphone."
+     "note": "Certains mécanismes multiplient les désirs du consommateur : la **mode**, la **publicité**, mais aussi les nouveaux besoins de la vie. Exemple : chercher un emploi est devenu difficile sans internet ou sans téléphone.",
+     "x": 1270,
+     "y": -480
     },
     {
      "id": "n17",
      "type": "idee",
      "title": "Des mécanismes qui facilitent la réalisation des désirs, comme le crédit",
-     "note": "D'autres mécanismes facilitent la réalisation des désirs : le **crédit**, par exemple. Le consommateur peut acheter tout de suite ce qu'il ne peut pas payer."
+     "note": "D'autres mécanismes facilitent la réalisation des désirs : le **crédit**, par exemple. Le consommateur peut acheter tout de suite ce qu'il ne peut pas payer.",
+     "x": 1270,
+     "y": -270
     },
     {
      "id": "n18",
      "type": "idee",
      "title": "Un professionnel qui détient le pouvoir",
-     "note": "Enfin, le professionnel est un interlocuteur qui **détient le pouvoir** : il fixe l'offre, les conditions et l'information disponible."
+     "note": "Enfin, le professionnel est un interlocuteur qui **détient le pouvoir** : il fixe l'offre, les conditions et l'information disponible.",
+     "x": 1270,
+     "y": -60
     },
     {
      "id": "n19",
      "type": "idee",
      "title": "Des règles sans but directement consumériste s'appliquent aussi",
-     "note": "Même si la Côte d'Ivoire s'est dotée d'un droit spécial, il paraît difficile de se limiter aux seules règles dont le but est de protéger le consommateur. ==Les rapports entre professionnels et consommateurs appellent parfois des règles au but non consumériste.== Ces règles peuvent avoir un effet positif ou négatif sur le consommateur."
+     "note": "Même si la Côte d'Ivoire s'est dotée d'un droit spécial, il paraît difficile de se limiter aux seules règles dont le but est de protéger le consommateur. ==Les rapports entre professionnels et consommateurs appellent parfois des règles au but non consumériste.== Ces règles peuvent avoir un effet positif ou négatif sur le consommateur.",
+     "x": 560,
+     "y": 200
     },
     {
      "id": "n20",
      "type": "definition",
      "title": "Consumériste",
-     "note": "Le mot a un ==double sens== : il désigne à la fois une société vouée à la consommation de masse et le mouvement qui lutte contre ses dangers."
+     "note": "Le mot a un ==double sens== : il désigne à la fois une société vouée à la consommation de masse et le mouvement qui lutte contre ses dangers.",
+     "x": 1170,
+     "y": 230
     },
     {
      "id": "n21",
      "type": "notion",
      "title": "Un droit interdisciplinaire, bâti sur de nombreuses branches",
-     "note": "Le droit de la consommation s'est construit sur le **droit des obligations** et le **droit pénal**, mais aussi sur le droit commercial, le droit judiciaire privé et le droit administratif. Le droit bancaire, des assurances, de la concurrence, de la distribution et de la santé l'influencent aussi ; dans quelle mesure et à quelle dose, la question reste ouverte. ==Ce caractère interdisciplinaire bouscule les cloisonnements traditionnels.=="
+     "note": "Le droit de la consommation s'est construit sur le **droit des obligations** et le **droit pénal**, mais aussi sur le droit commercial, le droit judiciaire privé et le droit administratif. Le droit bancaire, des assurances, de la concurrence, de la distribution et de la santé l'influencent aussi ; dans quelle mesure et à quelle dose, la question reste ouverte. ==Ce caractère interdisciplinaire bouscule les cloisonnements traditionnels.==",
+     "x": 60,
+     "y": 330
     },
     {
      "id": "n22",
      "type": "idee",
      "title": "Sa fonctionnalité, non la nature de ses règles, le caractérise",
-     "note": "À la classification classique des disciplines, fondée sur la **nature** de la règle, se superpose une classification moderne fondée sur la **fonction** de la règle. Le droit de la consommation en est une parfaite illustration : il importe des règles qui transcendent les classifications traditionnelles. ==C'est sa fonctionnalité qui le caractérise.=="
+     "note": "À la classification classique des disciplines, fondée sur la **nature** de la règle, se superpose une classification moderne fondée sur la **fonction** de la règle. Le droit de la consommation en est une parfaite illustration : il importe des règles qui transcendent les classifications traditionnelles. ==C'est sa fonctionnalité qui le caractérise.==",
+     "x": 200,
+     "y": 560
     },
     {
      "id": "n23",
      "type": "notion",
      "title": "Une complémentarité incontournable avec le droit commun",
-     "note": "Le droit de la consommation ne remplace pas le droit commun : il le complète. Il existe notamment une **forte interaction** entre le droit commun des obligations et le droit de la consommation."
+     "note": "Le droit de la consommation ne remplace pas le droit commun : il le complète. Il existe notamment une **forte interaction** entre le droit commun des obligations et le droit de la consommation.",
+     "x": 60,
+     "y": 790
     },
     {
      "id": "n24",
      "type": "idee",
      "title": "Le droit des obligations revivifié : cause, bonne foi, abus de droit",
-     "note": "Le droit de la consommation a sans doute contribué à revivifier le droit des obligations, par la ==redécouverte de la cause, de la bonne foi et de l'abus de droit.=="
+     "note": "Le droit de la consommation a sans doute contribué à revivifier le droit des obligations, par la ==redécouverte de la cause, de la bonne foi et de l'abus de droit.==",
+     "x": -280,
+     "y": 1040
     },
     {
      "id": "n25",
      "type": "notion",
      "title": "3 marques du rapprochement entre droit commun et droit de la consommation",
-     "note": "Trois évolutions marquent le rapprochement des deux disciplines. Chacune est reprise dans la Partie II."
+     "note": "Trois évolutions marquent le rapprochement des deux disciplines. Chacune est reprise dans la Partie II.",
+     "x": 200,
+     "y": 1040
     },
     {
      "id": "n26",
      "type": "idee",
      "title": "La consécration de l'obligation d'information",
-     "note": "L'obligation d'information est consacrée au cœur de la loi sur la consommation. Elle est développée en Partie II, Chapitre 1, « L'information du consommateur »."
+     "note": "L'obligation d'information est consacrée au cœur de la loi sur la consommation. Elle est développée en Partie II, Chapitre 1, « L'information du consommateur ».",
+     "x": -80,
+     "y": 1300
     },
     {
      "id": "n27",
      "type": "idee",
      "title": "La consécration de la violence économique",
-     "note": "La violence économique est consacrée ; elle n'est pas sans lien avec le droit des **pratiques déloyales agressives** (voir la carte « Les pratiques commerciales agressives »)."
+     "note": "La violence économique est consacrée ; elle n'est pas sans lien avec le droit des **pratiques déloyales agressives** (voir la carte « Les pratiques commerciales agressives »).",
+     "x": 220,
+     "y": 1300
     },
     {
      "id": "n28",
      "type": "idee",
      "title": "L'intégration des délais de réflexion et de repentir",
-     "note": "Les délais de réflexion et de repentir sont intégrés au droit des contrats de consommation. Ils sont étudiés avec le droit de rétractation et l'exigence d'un consentement éclairé (Partie II)."
+     "note": "Les délais de réflexion et de repentir sont intégrés au droit des contrats de consommation. Ils sont étudiés avec le droit de rétractation et l'exigence d'un consentement éclairé (Partie II).",
+     "x": 520,
+     "y": 1300
     },
     {
      "id": "n29",
      "type": "notion",
      "title": "Un droit économique d'ordre public, étranger au droit des affaires",
-     "note": "Le droit de la consommation est un droit économique **d'ordre public** ; il est présenté comme un droit étranger au droit des affaires. ⚠ Le cours affirme ailleurs (chapeau de la Partie II) que le droit de la consommation est « une composante du droit des affaires »."
+     "note": "Le droit de la consommation est un droit économique **d'ordre public** ; il est présenté comme un droit étranger au droit des affaires. ⚠ Le cours affirme ailleurs (chapeau de la Partie II) que le droit de la consommation est « une composante du droit des affaires ».",
+     "x": -420,
+     "y": 360
     },
     {
      "id": "n30",
      "type": "doctrine",
      "title": "Une partie de la doctrine : une branche du droit des affaires",
-     "note": "Une partie de la doctrine assimile le droit de la consommation à une **branche du droit des affaires**, aux côtés du droit de la concurrence et du droit de la distribution. ==Les deux positions coexistent sans être tranchées.=="
+     "note": "Une partie de la doctrine assimile le droit de la consommation à une **branche du droit des affaires**, aux côtés du droit de la concurrence et du droit de la distribution. ==Les deux positions coexistent sans être tranchées.==",
+     "x": -800,
+     "y": 150
     },
     {
      "id": "n31",
      "type": "idee",
      "title": "La préservation de la partie faible, quand le droit des affaires organise les entreprises",
-     "note": "Le droit des affaires a pour objet d'organiser la vie des entreprises et des opérateurs économiques. Le droit de la consommation ==préserve la partie faible de la partie forte==, par des règles de défense de ses intérêts."
+     "note": "Le droit des affaires a pour objet d'organiser la vie des entreprises et des opérateurs économiques. Le droit de la consommation ==préserve la partie faible de la partie forte==, par des règles de défense de ses intérêts.",
+     "x": -400,
+     "y": 640
     },
     {
      "id": "n32",
      "type": "idee",
      "title": "Un droit spécial en raison de ses sujets, non de son objet",
-     "note": "Les autres branches sont circonscrites en fonction de leur **objet** ; le droit de la consommation l'est en fonction de ses **sujets**. Il diffère ainsi du droit de la propriété intellectuelle, du droit des nouvelles technologies ou du droit pénal. Sa spécificité tient aussi à ce qu'il confère au consommateur des droits singuliers."
+     "note": "Les autres branches sont circonscrites en fonction de leur **objet** ; le droit de la consommation l'est en fonction de ses **sujets**. Il diffère ainsi du droit de la propriété intellectuelle, du droit des nouvelles technologies ou du droit pénal. Sa spécificité tient aussi à ce qu'il confère au consommateur des droits singuliers.",
+     "x": -780,
+     "y": 820
     },
     {
      "id": "n33",
      "type": "idee",
      "title": "Le droit de la concurrence et le droit de la distribution",
-     "note": "Ce sont deux disciplines voisines, dont les interférences avec le droit de la consommation sont parfois très perceptibles. Voir aussi le cours « Droit de la concurrence », carte « L'application et les caractères du droit de la concurrence »."
+     "note": "Ce sont deux disciplines voisines, dont les interférences avec le droit de la consommation sont parfois très perceptibles. Voir aussi le cours « Droit de la concurrence », carte « L'application et les caractères du droit de la concurrence ».",
+     "x": -820,
+     "y": 560
     },
     {
      "id": "n34",
      "type": "retenir",
      "title": "Un droit spécial défini par sa fonction : protéger un consentement fragilisé",
-     "note": "**Définition.** Un ensemble de lois spéciales, à l'opposé du droit commun, qui protègent le consommateur avant qu'il s'engage ou pendant l'exécution du contrat. Il est justifié par l'insuffisance du droit commun des contrats ; il permet de rétablir le déséquilibre engendré par le marché et vise le juste équilibre entre libre concurrence et libre consentement.\n\n**Pourquoi protéger.** La consommation est liée au besoin, donc à la nécessité et à l'urgence ; leur combinaison paralyse la réflexion et donne un consentement sans intégrité ni clairvoyance (études sur les personnes privées de téléphone). Le consommateur pourrait dominer en faisant jouer la concurrence, mais il perd cette force : ententes entre professionnels, sollicitations superflues qui faussent son jugement, mécanismes qui multiplient ses désirs (mode, publicité, nouveaux besoins) ou en facilitent la réalisation (crédit), professionnel qui détient le pouvoir.\n\n**Nature.** Des règles au but non consumériste s'appliquent aussi (« consumériste » est ambigu). Droit interdisciplinaire, ==il se caractérise par sa fonction, non par la nature de ses règles== ; il complète le droit commun, qu'il a revivifié (cause, bonne foi, abus de droit), et s'en rapproche par trois marques : obligation d'information, violence économique, délais de réflexion et de repentir.\n\n**Place.** Droit économique d'ordre public, étranger au droit des affaires (une partie de la doctrine en fait au contraire une branche ; le cours le dit ailleurs « composante ») ; il préserve la partie faible, quand le droit des affaires organise les entreprises ; droit spécial par ses sujets ; voisin du droit de la concurrence et de la distribution."
+     "note": "**Définition.** Un ensemble de lois spéciales, à l'opposé du droit commun, qui protègent le consommateur avant qu'il s'engage ou pendant l'exécution du contrat. Il est justifié par l'insuffisance du droit commun des contrats ; il permet de rétablir le déséquilibre engendré par le marché et vise le juste équilibre entre libre concurrence et libre consentement.\n\n**Pourquoi protéger.** La consommation est liée au besoin, donc à la nécessité et à l'urgence ; leur combinaison paralyse la réflexion et donne un consentement sans intégrité ni clairvoyance (études sur les personnes privées de téléphone). Le consommateur pourrait dominer en faisant jouer la concurrence, mais il perd cette force : ententes entre professionnels, sollicitations superflues qui faussent son jugement, mécanismes qui multiplient ses désirs (mode, publicité, nouveaux besoins) ou en facilitent la réalisation (crédit), professionnel qui détient le pouvoir.\n\n**Nature.** Des règles au but non consumériste s'appliquent aussi (« consumériste » est ambigu). Droit interdisciplinaire, ==il se caractérise par sa fonction, non par la nature de ses règles== ; il complète le droit commun, qu'il a revivifié (cause, bonne foi, abus de droit), et s'en rapproche par trois marques : obligation d'information, violence économique, délais de réflexion et de repentir.\n\n**Place.** Droit économique d'ordre public, étranger au droit des affaires (une partie de la doctrine en fait au contraire une branche ; le cours le dit ailleurs « composante ») ; il préserve la partie faible, quand le droit des affaires organise les entreprises ; droit spécial par ses sujets ; voisin du droit de la concurrence et de la distribution.",
+     "x": -780,
+     "y": -90
     }
    ],
    "edges": [
@@ -1434,240 +1492,273 @@
      "id": "e1",
      "from": "n1",
      "to": "n2",
-     "kind": "tree",
-     "label": "se définit comme"
+     "kind": "link",
+     "label": "se définit comme",
+     "wasTree": true
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
-     "kind": "tree",
-     "label": "justifié par"
+     "kind": "link",
+     "label": "nécessaire parce que",
+     "wasTree": true
     },
     {
      "id": "e3",
      "from": "n2",
      "to": "n4",
-     "kind": "tree",
-     "label": "permet de"
+     "kind": "link",
+     "label": "permet de",
+     "wasTree": true
     },
     {
      "id": "e4",
      "from": "n2",
      "to": "n5",
-     "kind": "tree",
-     "label": "vise à trouver"
+     "kind": "link",
+     "label": "vise à trouver",
+     "wasTree": true
     },
     {
      "id": "e5",
      "from": "n1",
      "to": "n6",
-     "kind": "tree",
-     "label": "s'explique par un contexte où"
+     "kind": "link",
+     "label": "s'explique par un contexte où",
+     "wasTree": true
     },
     {
      "id": "e6",
      "from": "n6",
      "to": "n7",
-     "kind": "tree",
-     "label": "donc à"
+     "kind": "link",
+     "label": "donc à",
+     "wasTree": true
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
-     "kind": "tree",
-     "label": "dont la combinaison entraîne"
+     "kind": "link",
+     "label": "dont la combinaison entraîne",
+     "wasTree": true
     },
     {
      "id": "e8",
      "from": "n8",
      "to": "n9",
-     "kind": "tree",
-     "label": "donc"
+     "kind": "link",
+     "label": "qui aboutit à",
+     "wasTree": true
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
-     "kind": "tree",
-     "label": "illustré par"
+     "kind": "link",
+     "label": "comme le montrent des études :",
+     "wasTree": true
     },
     {
      "id": "e10",
      "from": "n1",
      "to": "n11",
-     "kind": "tree",
-     "label": "repose sur un rapport de force où"
+     "kind": "link",
+     "label": "part d'un paradoxe : en théorie,",
+     "wasTree": true
     },
     {
      "id": "e11",
      "from": "n11",
      "to": "n12",
-     "kind": "tree",
-     "label": "mais en réalité"
+     "kind": "link",
+     "label": "mais en réalité",
+     "wasTree": true
     },
     {
      "id": "e12",
      "from": "n12",
      "to": "n13",
-     "kind": "tree",
-     "label": "parce qu'il peut exister",
-     "group": "g1"
+     "kind": "link",
+     "label": "parce qu'il fait face à",
+     "group": "g1",
+     "wasTree": true
     },
     {
      "id": "e13",
      "from": "n12",
      "to": "n14",
-     "kind": "tree",
-     "label": "parce qu'il peut exister",
-     "group": "g1"
+     "kind": "link",
+     "label": "parce qu'il fait face à",
+     "group": "g1",
+     "wasTree": true
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
-     "kind": "tree",
-     "label": "ce qui fausse"
+     "kind": "link",
+     "label": "qui faussent",
+     "wasTree": true
     },
     {
      "id": "e15",
      "from": "n12",
      "to": "n16",
-     "kind": "tree",
-     "label": "à quoi s'ajoutent",
-     "group": "g2"
+     "kind": "link",
+     "label": "parce qu'il fait aussi face à",
+     "group": "g2",
+     "wasTree": true
     },
     {
      "id": "e16",
      "from": "n12",
      "to": "n17",
-     "kind": "tree",
-     "label": "à quoi s'ajoutent",
-     "group": "g2"
+     "kind": "link",
+     "label": "parce qu'il fait aussi face à",
+     "group": "g2",
+     "wasTree": true
     },
     {
      "id": "e17",
      "from": "n12",
      "to": "n18",
-     "kind": "tree",
-     "label": "à quoi s'ajoutent",
-     "group": "g2"
+     "kind": "link",
+     "label": "parce qu'il fait aussi face à",
+     "group": "g2",
+     "wasTree": true
     },
     {
      "id": "e18",
      "from": "n1",
      "to": "n19",
-     "kind": "tree",
-     "label": "déborde son but premier :"
+     "kind": "link",
+     "label": "ne se limite pas aux règles protectrices :",
+     "wasTree": true
     },
     {
      "id": "e19",
      "from": "n19",
      "to": "n20",
-     "kind": "tree",
-     "label": "le mot lui-même étant ambigu"
+     "kind": "link",
+     "label": "attention au double sens du mot",
+     "wasTree": true
     },
     {
      "id": "e20",
      "from": "n1",
      "to": "n21",
-     "kind": "tree",
-     "label": "s'est construit comme"
+     "kind": "link",
+     "label": "s'est construit comme",
+     "wasTree": true
     },
     {
      "id": "e21",
      "from": "n21",
      "to": "n22",
-     "kind": "tree",
-     "label": "si bien que"
+     "kind": "link",
+     "label": "si bien que",
+     "wasTree": true
     },
     {
      "id": "e22",
      "from": "n22",
      "to": "n23",
-     "kind": "tree",
-     "label": "d'où"
+     "kind": "link",
+     "label": "d'où",
+     "wasTree": true
     },
     {
      "id": "e23",
      "from": "n23",
      "to": "n24",
-     "kind": "tree",
-     "label": "illustré par"
+     "kind": "link",
+     "label": "qui se voit dans",
+     "wasTree": true
     },
     {
      "id": "e24",
      "from": "n23",
      "to": "n25",
-     "kind": "tree",
-     "label": "se marque par"
+     "kind": "link",
+     "label": "se traduit par",
+     "wasTree": true
     },
     {
      "id": "e25",
      "from": "n25",
      "to": "n26",
-     "kind": "tree",
-     "label": "se voient dans :",
-     "group": "fn25"
+     "kind": "link",
+     "label": "sont :",
+     "group": "fn25",
+     "wasTree": true
     },
     {
      "id": "e26",
      "from": "n25",
      "to": "n27",
-     "kind": "tree",
-     "label": "se voient dans :",
-     "group": "fn25"
+     "kind": "link",
+     "label": "sont :",
+     "group": "fn25",
+     "wasTree": true
     },
     {
      "id": "e27",
      "from": "n25",
      "to": "n28",
-     "kind": "tree",
-     "label": "se voient dans :",
-     "group": "fn25"
+     "kind": "link",
+     "label": "sont :",
+     "group": "fn25",
+     "wasTree": true
     },
     {
      "id": "e28",
      "from": "n1",
      "to": "n29",
-     "kind": "tree",
-     "label": "se situe comme"
+     "kind": "link",
+     "label": "est, selon le cours,",
+     "wasTree": true
     },
     {
      "id": "e29",
      "from": "n29",
      "to": "n30",
-     "kind": "tree",
-     "label": "à l'inverse, selon"
+     "kind": "link",
+     "label": "à l'inverse, selon",
+     "wasTree": true
     },
     {
      "id": "e30",
      "from": "n29",
      "to": "n31",
-     "kind": "tree",
-     "label": "justifié par"
+     "kind": "link",
+     "label": "car il vise",
+     "wasTree": true
     },
     {
      "id": "e31",
      "from": "n29",
      "to": "n32",
-     "kind": "tree",
-     "label": "se singularise comme"
+     "kind": "link",
+     "label": "se distingue des autres branches :",
+     "wasTree": true
     },
     {
      "id": "e32",
      "from": "n29",
      "to": "n33",
-     "kind": "tree",
-     "label": "coexiste avec"
+     "kind": "link",
+     "label": "a pour proches voisins",
+     "wasTree": true
     },
     {
      "id": "e33",
      "from": "n1",
      "to": "n34",
-     "kind": "tree",
-     "label": "se résume ainsi :"
+     "kind": "link",
+     "label": "se résume ainsi :",
+     "wasTree": true
     },
     {
      "id": "l1",
@@ -1874,7 +1965,9 @@
       "n34"
      ]
     }
-   ]
+   ],
+   "arranged": true,
+   "linkVer": 1
   },
   {
    "id": "m-a-p1-s1-p2",
@@ -2134,7 +2227,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "donc"
+     "label": "désigne ainsi"
     },
     {
      "id": "e4",
@@ -2155,14 +2248,14 @@
      "from": "n6",
      "to": "n7",
      "kind": "tree",
-     "label": "or, est un"
+     "label": "notamment l'"
     },
     {
      "id": "e7",
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "qui comprend :"
     },
     {
      "id": "e8",
@@ -2183,7 +2276,7 @@
      "from": "n9",
      "to": "n11",
      "kind": "tree",
-     "label": "ainsi"
+     "label": "face à laquelle"
     },
     {
      "id": "e11",
@@ -2204,7 +2297,7 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "donc"
+     "label": "d'où"
     },
     {
      "id": "e14",
@@ -2232,7 +2325,7 @@
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": "reçoit pour réponse :"
+     "label": "Oui :"
     },
     {
      "id": "e18",
@@ -2274,14 +2367,14 @@
      "from": "n23",
      "to": "n24",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "comme le montrent"
     },
     {
      "id": "e24",
      "from": "n24",
      "to": "n25",
      "kind": "tree",
-     "label": "sont donc"
+     "label": "sont, d'après l'art. 1er,"
     },
     {
      "id": "e25",
@@ -2302,35 +2395,35 @@
      "from": "n27",
      "to": "n28",
      "kind": "tree",
-     "label": "voit ce droit s'appliquer"
+     "label": ": ce droit s'applique"
     },
     {
      "id": "e28",
      "from": "n28",
      "to": "n29",
      "kind": "tree",
-     "label": "illustré par"
+     "label": ", soit"
     },
     {
      "id": "e29",
      "from": "n28",
      "to": "n30",
      "kind": "tree",
-     "label": "justifié par"
+     "label": "car"
     },
     {
      "id": "e30",
      "from": "n28",
      "to": "n31",
      "kind": "tree",
-     "label": "nuancé par"
+     "label": "même si"
     },
     {
      "id": "e31",
      "from": "n27",
      "to": "n32",
      "kind": "tree",
-     "label": "voit ce droit s'appliquer aussi à"
+     "label": ": ce droit s'applique aussi à"
     },
     {
      "id": "e32",
@@ -2359,7 +2452,7 @@
      "from": "n35",
      "to": "n36",
      "kind": "tree",
-     "label": "à fortiori"
+     "label": "et à plus forte raison pour"
     },
     {
      "id": "e36",
@@ -2801,7 +2894,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "d'où"
+     "label": "vise ainsi"
     },
     {
      "id": "e4",
@@ -2829,7 +2922,7 @@
      "from": "n5",
      "to": "n8",
      "kind": "tree",
-     "label": "s'étend aussi à"
+     "label": "y compris"
     },
     {
      "id": "e8",
@@ -2843,7 +2936,7 @@
      "from": "n2",
      "to": "n10",
      "kind": "tree",
-     "label": "posent problème pour",
+     "label": "sont mal saisis par la loi pour :",
      "group": "g1"
     },
     {
@@ -2851,21 +2944,21 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "dès la question :"
+     "label": "soulève la question :"
     },
     {
      "id": "e11",
      "from": "n10",
      "to": "n12",
      "kind": "tree",
-     "label": "a pour cause"
+     "label": "car"
     },
     {
      "id": "e12",
      "from": "n10",
      "to": "n13",
      "kind": "tree",
-     "label": "aggravé par"
+     "label": "malaise accentué par ce constat :"
     },
     {
      "id": "e13",
@@ -2886,7 +2979,7 @@
      "from": "n2",
      "to": "n16",
      "kind": "tree",
-     "label": "posent problème pour",
+     "label": "sont mal saisis par la loi pour :",
      "group": "g1"
     },
     {
@@ -2894,7 +2987,7 @@
      "from": "n2",
      "to": "n17",
      "kind": "tree",
-     "label": "posent problème pour",
+     "label": "sont mal saisis par la loi pour :",
      "group": "g1"
     },
     {
@@ -2902,7 +2995,7 @@
      "from": "n1",
      "to": "n18",
      "kind": "tree",
-     "label": "sont défendus par"
+     "label": "ne se comprennent pas sans"
     },
     {
      "id": "e18",
@@ -2930,7 +3023,7 @@
      "from": "n19",
      "to": "n22",
      "kind": "tree",
-     "label": "ont pour objet exclusif"
+     "label": "ont pour objet exclusif, selon l'"
     },
     {
      "id": "e22",
@@ -2972,7 +3065,7 @@
      "from": "n27",
      "to": "n28",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -2980,7 +3073,7 @@
      "from": "n27",
      "to": "n29",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -2988,7 +3081,7 @@
      "from": "n27",
      "to": "n30",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -2996,7 +3089,7 @@
      "from": "n27",
      "to": "n31",
      "kind": "tree",
-     "label": "se composent de :",
+     "label": "sont :",
      "group": "fn27"
     },
     {
@@ -3018,7 +3111,7 @@
      "from": "n12",
      "to": "n8",
      "kind": "link",
-     "label": "s'oppose à"
+     "label": "alors que sont des objets de consommation :"
     }
    ],
    "exercises": [
@@ -3538,14 +3631,14 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "mais elle reste"
+     "label": ": une obligation"
     },
     {
      "id": "e4",
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": "d'où des"
+     "label": "d'où l'ajout d'"
     },
     {
      "id": "e5",
@@ -3583,7 +3676,7 @@
      "from": "n6",
      "to": "n10",
      "kind": "tree",
-     "label": "critiqué comme"
+     "label": "dont le découpage montre,"
     },
     {
      "id": "e10",
@@ -3931,7 +4024,7 @@
      "from": "n6",
      "to": "n7",
      "kind": "tree",
-     "label": "limitée par",
+     "label": "a deux limites :",
      "group": "g1"
     },
     {
@@ -3939,7 +4032,7 @@
      "from": "n6",
      "to": "n8",
      "kind": "tree",
-     "label": "limitée par",
+     "label": "a deux limites :",
      "group": "g1"
     },
     {
@@ -3977,7 +4070,7 @@
      "from": "n10",
      "to": "n13",
      "kind": "tree",
-     "label": "et impose de"
+     "label": "qui impose de"
     },
     {
      "id": "e13",
@@ -3991,7 +4084,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -3999,14 +4092,14 @@
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": "critiqué comme"
+     "label": "mais c'est"
     },
     {
      "id": "e16",
      "from": "n14",
      "to": "n17",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4021,14 +4114,14 @@
      "from": "n17",
      "to": "n19",
      "kind": "tree",
-     "label": "avec le risque que"
+     "label": "et, une fois prouvé, permet que"
     },
     {
      "id": "e19",
      "from": "n14",
      "to": "n20",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4036,14 +4129,14 @@
      "from": "n20",
      "to": "n21",
      "kind": "tree",
-     "label": "sont de nature"
+     "label": "reposent sur une responsabilité"
     },
     {
      "id": "e21",
      "from": "n14",
      "to": "n22",
      "kind": "tree",
-     "label": "trouve sa réponse dans :",
+     "label": "a plusieurs réponses :",
      "group": "fn14"
     },
     {
@@ -4051,14 +4144,14 @@
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "parce que"
+     "label": "sanctionne le défaut d'information, car"
     },
     {
      "id": "e23",
      "from": "n22",
      "to": "n24",
      "kind": "tree",
-     "label": "est de nature"
+     "label": "repose sur une responsabilité"
     },
     {
      "id": "e24",
@@ -4114,7 +4207,7 @@
      "from": "n31",
      "to": "n32",
      "kind": "tree",
-     "label": "critiqué pour"
+     "label": "engage alors"
     },
     {
      "id": "e32",
@@ -4128,7 +4221,7 @@
      "from": "n26",
      "to": "n34",
      "kind": "tree",
-     "label": "est prouvée par"
+     "label": "met la preuve à la charge du"
     },
     {
      "id": "e34",
@@ -4149,7 +4242,7 @@
      "from": "n24",
      "to": "n21",
      "kind": "link",
-     "label": "s'oppose à"
+     "label": "contredit la responsabilité"
     }
    ],
    "exercises": [
@@ -4620,7 +4713,7 @@
      "from": "n1",
      "to": "n6",
      "kind": "tree",
-     "label": "dépend de"
+     "label": "ne naît que si sont réunies"
     },
     {
      "id": "e7",
@@ -4678,14 +4771,14 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "à condition de pouvoir invoquer"
+     "label": "ce qui suppose l'une des"
     },
     {
      "id": "e15",
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "se nomment :",
+     "label": "sont :",
      "group": "fn14"
     },
     {
@@ -4693,7 +4786,7 @@
      "from": "n14",
      "to": "n16",
      "kind": "tree",
-     "label": "se nomment :",
+     "label": "sont :",
      "group": "fn14"
     },
     {
@@ -4715,14 +4808,14 @@
      "from": "n18",
      "to": "n19",
      "kind": "tree",
-     "label": "qui entraîne"
+     "label": "dessine"
     },
     {
      "id": "e20",
      "from": "n6",
      "to": "n20",
      "kind": "tree",
-     "label": "si bien que"
+     "label": "sont donc"
     },
     {
      "id": "e21",
@@ -4757,7 +4850,7 @@
      "from": "n21",
      "to": "n25",
      "kind": "tree",
-     "label": "se décline en"
+     "label": "se traduit par"
     },
     {
      "id": "e26",
@@ -4772,7 +4865,7 @@
      "from": "n26",
      "to": "n27",
      "kind": "tree",
-     "label": "critiqué parce qu'il en résulte"
+     "label": "avec ce défaut :"
     },
     {
      "id": "e28",
@@ -4802,14 +4895,14 @@
      "from": "n30",
      "to": "n31",
      "kind": "tree",
-     "label": "complété par"
+     "label": "complétées par"
     },
     {
      "id": "e32",
      "from": "n30",
      "to": "n32",
      "kind": "tree",
-     "label": "nuancé par"
+     "label": "avec cette limite :"
     },
     {
      "id": "e33",
@@ -4839,7 +4932,7 @@
      "from": "n18",
      "to": "n10",
      "kind": "link",
-     "label": "fait pendant à"
+     "label": "répond à"
     }
    ],
    "exercises": [
@@ -5192,7 +5285,7 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": "s'impose quand se cumulent",
+     "label": "s'applique à trois conditions cumulées :",
      "group": "g1"
     },
     {
@@ -5200,7 +5293,7 @@
      "from": "n4",
      "to": "n6",
      "kind": "tree",
-     "label": "s'impose quand se cumulent",
+     "label": "s'applique à trois conditions cumulées :",
      "group": "g1"
     },
     {
@@ -5208,7 +5301,7 @@
      "from": "n4",
      "to": "n7",
      "kind": "tree",
-     "label": "s'impose quand se cumulent",
+     "label": "s'applique à trois conditions cumulées :",
      "group": "g1"
     },
     {
@@ -5223,14 +5316,14 @@
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "est sanctionnée par"
+     "label": "entraîne, si elle est méconnue,"
     },
     {
      "id": "e9",
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "permet au consommateur de"
+     "label": "permettent au consommateur de"
     },
     {
      "id": "e10",
@@ -5265,7 +5358,7 @@
      "from": "n10",
      "to": "n15",
      "kind": "tree",
-     "label": "soumet les arrhes au"
+     "label": "soumettent les arrhes au"
     },
     {
      "id": "e15",
@@ -5589,7 +5682,7 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "définie à l'art. 7, al. 1, comme"
+     "label": "où l'art. 7, al. 1, définit la"
     },
     {
      "id": "e11",
@@ -5610,14 +5703,14 @@
      "from": "n10",
      "to": "n15",
      "kind": "tree",
-     "label": "réservée par l'art. 8 aux"
+     "label": "dont l'art. 8 réserve la certification aux"
     },
     {
      "id": "e14",
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": "suppose",
+     "label": "c'est-à-dire qui ont obtenu :",
      "group": "g1"
     },
     {
@@ -5625,7 +5718,7 @@
      "from": "n15",
      "to": "n17",
      "kind": "tree",
-     "label": "suppose",
+     "label": "c'est-à-dire qui ont obtenu :",
      "group": "g1"
     },
     {
@@ -6936,7 +7029,7 @@
      "from": "n2",
      "to": "n5",
      "kind": "tree",
-     "label": "critiquées comme"
+     "label": "sont regroupées dans"
     },
     {
      "id": "e5",
@@ -6992,7 +7085,7 @@
      "from": "n12",
      "to": "n13",
      "kind": "tree",
-     "label": "illustré par"
+     "label": "comme le montre ce cas :"
     },
     {
      "id": "e13",
@@ -7068,7 +7161,7 @@
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     },
     {
      "id": "l1",
@@ -7418,7 +7511,7 @@
      "from": "n1",
      "to": "n4",
      "kind": "tree",
-     "label": "vise",
+     "label": "touche trois domaines :",
      "group": "g1"
     },
     {
@@ -7426,7 +7519,7 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": "interdite par l'"
+     "label": "est interdite par l'"
     },
     {
      "id": "e5",
@@ -7484,14 +7577,14 @@
      "from": "n4",
      "to": "n13",
      "kind": "tree",
-     "label": "la vente étant soumise à"
+     "label": "la vente étant encadrée par l'"
     },
     {
      "id": "e13",
      "from": "n1",
      "to": "n14",
      "kind": "tree",
-     "label": "vise",
+     "label": "touche trois domaines :",
      "group": "g1"
     },
     {
@@ -7499,7 +7592,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "ont pour finalité de"
+     "label": "sont réglementés pour"
     },
     {
      "id": "e15",
@@ -7527,7 +7620,7 @@
      "from": "n1",
      "to": "n19",
      "kind": "tree",
-     "label": "vise",
+     "label": "touche trois domaines :",
      "group": "g1"
     },
     {
@@ -7535,7 +7628,7 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "protègent"
+     "label": "sont encadrés pour garantir"
     },
     {
      "id": "e20",
@@ -7977,7 +8070,7 @@
      "from": "n1",
      "to": "n3",
      "kind": "tree",
-     "label": "définissent",
+     "label": "portent sur deux contrats :",
      "group": "g1"
     },
     {
@@ -8023,28 +8116,28 @@
      "from": "n3",
      "to": "n9",
      "kind": "tree",
-     "label": "défini par l'"
+     "label": "est défini par l'"
     },
     {
      "id": "e9",
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "a l'avantage d'"
+     "label": "vise une vente qui permet d'"
     },
     {
      "id": "e10",
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "mais"
+     "label": "mais la vente à distance"
     },
     {
      "id": "e11",
      "from": "n1",
      "to": "n12",
      "kind": "tree",
-     "label": "définissent",
+     "label": "portent sur deux contrats :",
      "group": "g1"
     },
     {
@@ -8059,14 +8152,14 @@
      "from": "n12",
      "to": "n14",
      "kind": "tree",
-     "label": "consiste à faire que"
+     "label": "signifie que"
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "au risque que"
+     "label": "avec ce risque :"
     },
     {
      "id": "e15",
@@ -8080,14 +8173,14 @@
      "from": "n12",
      "to": "n17",
      "kind": "tree",
-     "label": "définie par l'"
+     "label": "est définie par l'"
     },
     {
      "id": "e17",
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": "plus étroit que la loi française, qui ajoute"
+     "label": "est plus étroit que la loi française, qui ajoute"
     },
     {
      "id": "e18",
@@ -8101,28 +8194,28 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "se limitent au"
+     "label": "se limitent aux deux parties :"
     },
     {
      "id": "e20",
      "from": "n19",
      "to": "n21",
      "kind": "tree",
-     "label": "posent la question"
+     "label": "posent une question délicate :"
     },
     {
      "id": "e21",
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "est tranchée ainsi :"
+     "label": "la réponse vient de"
     },
     {
      "id": "e22",
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "repose sur le critère de",
+     "label": "c'est-à-dire :",
      "group": "g2"
     },
     {
@@ -8130,7 +8223,7 @@
      "from": "n22",
      "to": "n24",
      "kind": "tree",
-     "label": "repose sur le critère de",
+     "label": "c'est-à-dire :",
      "group": "g2"
     },
     {
@@ -8197,7 +8290,7 @@
      "from": "n17",
      "to": "n21",
      "kind": "link",
-     "label": "soulève, par sa formule « y compris », la question"
+     "label": "soulève, par sa formule « y compris », la question :"
     }
    ],
    "exercises": [
@@ -8534,7 +8627,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "impose, en amont du contrat,"
+     "label": "comprennent d'abord"
     },
     {
      "id": "e2",
@@ -8555,7 +8648,7 @@
      "from": "n1",
      "to": "n5",
      "kind": "tree",
-     "label": "ouvre, après la conclusion,"
+     "label": "comprennent ensuite"
     },
     {
      "id": "e5",
@@ -8583,7 +8676,7 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "expliqué autrement par"
+     "label": "s'analyse autrement selon"
     },
     {
      "id": "e9",
@@ -8605,7 +8698,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "dont une forme légale est l'"
+     "label": "a une forme légale, prévue par l'"
     },
     {
      "id": "e12",
@@ -8620,7 +8713,7 @@
      "from": "n5",
      "to": "n14",
      "kind": "tree",
-     "label": "obéit, pour son exercice, à"
+     "label": "se met en œuvre ainsi :"
     },
     {
      "id": "e14",
@@ -8641,7 +8734,7 @@
      "from": "n14",
      "to": "n17",
      "kind": "tree",
-     "label": "délai porté, faute d'information, à"
+     "label": "voit son délai porté à"
     },
     {
      "id": "e17",
@@ -8692,14 +8785,14 @@
      "from": "n13",
      "to": "n8",
      "kind": "link",
-     "label": "s'oppose à"
+     "label": "s'oppose au fait de"
     },
     {
      "id": "l2",
      "from": "n20",
      "to": "n4",
      "kind": "link",
-     "label": "ne sont dus que s'ils figurent dans"
+     "label": "doivent figurer dans l'information sur"
     }
    ],
    "exercises": [
@@ -8968,7 +9061,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "étendu par l'"
+     "label": "est étendu par l'"
     },
     {
      "id": "e4",
@@ -9010,7 +9103,7 @@
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "exercés grâce à"
+     "label": "à exercer grâce à"
     },
     {
      "id": "e10",
@@ -9379,7 +9472,7 @@
      "to": "n2",
      "kind": "link",
      "wasTree": true,
-     "label": "font partie des"
+     "label": "relèvent de l'une des"
     },
     {
      "id": "e2",
@@ -9387,7 +9480,7 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "désignent :",
+     "label": "sont :",
      "group": "fn2"
     },
     {
@@ -9396,7 +9489,7 @@
      "to": "n4",
      "kind": "link",
      "wasTree": true,
-     "label": "désignent :",
+     "label": "sont :",
      "group": "fn2"
     },
     {
@@ -9405,7 +9498,7 @@
      "to": "n5",
      "kind": "link",
      "wasTree": true,
-     "label": "désignent :",
+     "label": "sont :",
      "group": "fn2"
     },
     {
@@ -9414,7 +9507,7 @@
      "to": "n6",
      "kind": "link",
      "wasTree": true,
-     "label": "définies par l'"
+     "label": "sont définies par l'"
     },
     {
      "id": "e6",
@@ -9422,7 +9515,7 @@
      "to": "n7",
      "kind": "link",
      "wasTree": true,
-     "label": "ramené par certains auteurs à"
+     "label": "se ramène, selon certains auteurs, à"
     },
     {
      "id": "e7",
@@ -9438,7 +9531,7 @@
      "to": "n9",
      "kind": "link",
      "wasTree": true,
-     "label": "plus faible et plus crédule que"
+     "label": "est plus faible et plus crédule que"
     },
     {
      "id": "e9",
@@ -9446,7 +9539,7 @@
      "to": "n10",
      "kind": "link",
      "wasTree": true,
-     "label": "sauf"
+     "label": "est écarté en cas de"
     },
     {
      "id": "e10",
@@ -9470,7 +9563,7 @@
      "to": "n13",
      "kind": "link",
      "wasTree": true,
-     "label": "portant sur une information substantielle :"
+     "label": "portent sur une information substantielle, à savoir :"
     },
     {
      "id": "e13",
@@ -9504,7 +9597,7 @@
      "to": "n17",
      "kind": "link",
      "wasTree": true,
-     "label": "illustré par"
+     "label": "comme dans le cas d'une"
     },
     {
      "id": "e17",
@@ -9599,7 +9692,7 @@
      "to": "n28",
      "kind": "link",
      "wasTree": true,
-     "label": "afin de"
+     "label": ": la loi cherche ainsi à"
     },
     {
      "id": "e28",
@@ -9607,7 +9700,7 @@
      "to": "n29",
      "kind": "link",
      "wasTree": true,
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     },
     {
      "id": "l1",
@@ -9947,7 +10040,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "définies comme"
+     "label": "sont définies par la notion légale de"
     },
     {
      "id": "e2",
@@ -10088,7 +10181,7 @@
      "from": "n1",
      "to": "n21",
      "kind": "tree",
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     },
     {
      "id": "l1",
@@ -10406,7 +10499,7 @@
      "to": "n3",
      "kind": "link",
      "wasTree": true,
-     "label": "a pour cause"
+     "label": "à cause du"
     },
     {
      "id": "e3",
@@ -10414,7 +10507,7 @@
      "to": "n4",
      "kind": "link",
      "wasTree": true,
-     "label": "s'aggrave quand"
+     "label": ", et"
     },
     {
      "id": "e4",
@@ -10422,7 +10515,7 @@
      "to": "n5",
      "kind": "link",
      "wasTree": true,
-     "label": "interdit par l'"
+     "label": "est interdit par l'"
     },
     {
      "id": "e5",
@@ -10430,7 +10523,7 @@
      "to": "n6",
      "kind": "link",
      "wasTree": true,
-     "label": "précisé par la définition légale :"
+     "label": "est précisé par la définition légale :"
     },
     {
      "id": "e6",
@@ -10500,7 +10593,7 @@
      "to": "n14",
      "kind": "link",
      "wasTree": true,
-     "label": "critiqué parce que"
+     "label": "est critiqué parce que,"
     },
     {
      "id": "e14",
@@ -10516,7 +10609,7 @@
      "to": "n16",
      "kind": "link",
      "wasTree": true,
-     "label": "réunissent :",
+     "label": "sont :",
      "group": "fn15"
     },
     {
@@ -10525,7 +10618,7 @@
      "to": "n17",
      "kind": "link",
      "wasTree": true,
-     "label": "réunissent :",
+     "label": "sont :",
      "group": "fn15"
     },
     {
@@ -10534,7 +10627,7 @@
      "to": "n18",
      "kind": "link",
      "wasTree": true,
-     "label": "réunissent :",
+     "label": "sont :",
      "group": "fn15"
     },
     {
@@ -10550,7 +10643,7 @@
      "from": "n18",
      "to": "n5",
      "kind": "link",
-     "label": "reprend l'objet interdit par l'"
+     "label": "reprennent l'objet interdit par l'"
     },
     {
      "id": "e19",
@@ -10752,7 +10845,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "définies par l'"
+     "label": "sont définies par l'"
     },
     {
      "id": "e2",
@@ -10766,7 +10859,7 @@
      "from": "n1",
      "to": "n4",
      "kind": "tree",
-     "label": "constituent une infraction aux"
+     "label": "ne constituent une infraction qu'avec les"
     },
     {
      "id": "e4",
@@ -10804,14 +10897,14 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "puis, dès la demande de remboursement, à"
+     "label": "puis, dès la demande de remboursement, payer"
     },
     {
      "id": "e9",
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "se résume ainsi :"
+     "label": "se résument ainsi :"
     }
    ],
    "exercises": [
@@ -10983,7 +11076,7 @@
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": "fréquentes en consommation, y obéissent à"
+     "label": ", fréquentes en consommation, y obéissent à"
     },
     {
      "id": "e4",
@@ -11298,14 +11391,14 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "complétées, faute d'être parfaitement efficaces, par"
+     "label": "sont complétées, faute d'être parfaitement efficaces, par"
     },
     {
      "id": "e4",
      "from": "n1",
      "to": "n5",
      "kind": "tree",
-     "label": "s'obtient par"
+     "label": "passe par"
     },
     {
      "id": "e5",
@@ -11348,7 +11441,7 @@
      "from": "n9",
      "to": "n11",
      "kind": "tree",
-     "label": "sanctionnée par l'"
+     "label": "est sanctionnée par l'"
     },
     {
      "id": "e11",
@@ -11386,7 +11479,7 @@
      "from": "n15",
      "to": "n16",
      "kind": "tree",
-     "label": "organisé par l'"
+     "label": "est organisé par l'"
     },
     {
      "id": "e16",
@@ -11400,21 +11493,21 @@
      "from": "n15",
      "to": "n18",
      "kind": "tree",
-     "label": "garanti par l'"
+     "label": "est garanti par l'"
     },
     {
      "id": "e18",
      "from": "n1",
      "to": "n19",
      "kind": "tree",
-     "label": "dont le défaut ou le vice entraîne"
+     "label": ", si elle n'est pas respectée, entraîne"
     },
     {
      "id": "e19",
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11422,7 +11515,7 @@
      "from": "n19",
      "to": "n21",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11430,7 +11523,7 @@
      "from": "n19",
      "to": "n22",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11438,7 +11531,7 @@
      "from": "n19",
      "to": "n23",
      "kind": "tree",
-     "label": "peut entraîner",
+     "label": "comprennent :",
      "group": "g1"
     },
     {
@@ -11803,7 +11896,7 @@
      "from": "n3",
      "to": "n4",
      "kind": "tree",
-     "label": "malgré les théories correctrices"
+     "label": ", et les théories correctrices ont leurs limites :"
     },
     {
      "id": "e4",
@@ -11824,7 +11917,7 @@
      "from": "n2",
      "to": "n7",
      "kind": "tree",
-     "label": "définie par l'"
+     "label": "est définie par l'"
     },
     {
      "id": "e7",
@@ -11838,14 +11931,14 @@
      "from": "n7",
      "to": "n9",
      "kind": "tree",
-     "label": "complété par l'"
+     "label": "est complété par l'"
     },
     {
      "id": "e9",
      "from": "n2",
      "to": "n10",
      "kind": "tree",
-     "label": "en cas de litige, fait peser"
+     "label": "fait peser, en cas de litige,"
     },
     {
      "id": "e10",
@@ -11859,7 +11952,7 @@
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "conclus aussi bien par les"
+     "label": "sont conclus aussi bien par les"
     },
     {
      "id": "e12",
@@ -11873,28 +11966,28 @@
      "from": "n13",
      "to": "n14",
      "kind": "tree",
-     "label": "laisse ouverte la question :"
+     "label": ", dont la définition laisse ouverte la question :"
     },
     {
      "id": "e14",
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "est tranchée ainsi :"
+     "label": "Réponse de la"
     },
     {
      "id": "e15",
      "from": "n11",
      "to": "n16",
      "kind": "tree",
-     "label": "étendus, par le mot « non-professionnel », au"
+     "label": "visent aussi, par le mot « non-professionnel », le"
     },
     {
      "id": "e16",
      "from": "n11",
      "to": "n17",
      "kind": "tree",
-     "label": "ouverts aussi aux"
+     "label": "visent aussi les"
     },
     {
      "id": "e17",
@@ -11916,7 +12009,7 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "s'étend à"
+     "label": "importe peu : la loi vise"
     },
     {
      "id": "e20",
@@ -11938,7 +12031,7 @@
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "s'étend à"
+     "label": "importe peu : la loi vise"
     },
     {
      "id": "e23",
@@ -11952,14 +12045,14 @@
      "from": "n22",
      "to": "n25",
      "kind": "tree",
-     "label": "s'étend au-delà des conditions générales :"
+     "label": ": le contrôle dépasse les conditions générales et vise,"
     },
     {
      "id": "e25",
      "from": "n22",
      "to": "n26",
      "kind": "tree",
-     "label": "réserve faite des"
+     "label": "importe peu, réserve faite des"
     },
     {
      "id": "e26",
@@ -12356,7 +12449,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "se détermine selon"
+     "label": "porte d'abord sur"
     },
     {
      "id": "e2",
@@ -12377,7 +12470,7 @@
      "from": "n3",
      "to": "n5",
      "kind": "tree",
-     "label": "difficile à appliquer quand"
+     "label": "est difficile à appliquer quand"
     },
     {
      "id": "e5",
@@ -12391,7 +12484,7 @@
      "from": "n2",
      "to": "n7",
      "kind": "tree",
-     "label": "confiée en pratique au juge, qui reçoit"
+     "label": "est confiée en pratique au juge, qui reçoit"
     },
     {
      "id": "e7",
@@ -12405,7 +12498,7 @@
      "from": "n1",
      "to": "n9",
      "kind": "tree",
-     "label": "s'élimine par"
+     "label": "porte ensuite sur"
     },
     {
      "id": "e9",
@@ -12420,7 +12513,7 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "fondée sur l'",
+     "label": "est fondée sur l'",
      "group": "g2"
     },
     {
@@ -12428,7 +12521,7 @@
      "from": "n10",
      "to": "n12",
      "kind": "tree",
-     "label": "fondée sur l'",
+     "label": "est fondée sur l'",
      "group": "g2"
     },
     {
@@ -12450,7 +12543,7 @@
      "from": "n14",
      "to": "n15",
      "kind": "tree",
-     "label": "nécessaire mais insuffisante, car elle suppose"
+     "label": "est nécessaire mais insuffisante, car elle suppose"
     },
     {
      "id": "e15",
@@ -12472,7 +12565,7 @@
      "from": "n17",
      "to": "n18",
      "kind": "tree",
-     "label": "confiée à"
+     "label": "est confiée à"
     },
     {
      "id": "e18",
@@ -12486,7 +12579,7 @@
      "from": "n19",
      "to": "n20",
      "kind": "tree",
-     "label": "dont les recommandations doivent"
+     "label": "; ses recommandations doivent"
     },
     {
      "id": "e20",
@@ -12500,14 +12593,14 @@
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "a pour cause"
+     "label": ", à cause de"
     },
     {
      "id": "e22",
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": "relèverait d'une nouvelle morale contractuelle au"
+     "label": "souligne, au nom d'une nouvelle morale contractuelle, les"
     },
     {
      "id": "e23",
@@ -12568,7 +12661,7 @@
      "from": "n16",
      "to": "n17",
      "kind": "link",
-     "label": "appelle"
+     "label": ", ce qui appelle"
     },
     {
      "id": "l2",

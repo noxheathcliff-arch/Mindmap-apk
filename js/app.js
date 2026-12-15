@@ -934,7 +934,7 @@
      Changer `rev` à chaque nouvelle version du fichier. */
   const BUNDLED = [
     { key: 'demarrer', rev: 1, file: 'cours/cours-bien-demarrer.json', title: 'Bien démarrer' },
-    { key: 'conso', rev: 8, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' },
+    { key: 'conso', rev: 26, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' },
   ];
   const sameTitle = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
   // l'ancien cours d'entraînement au rangement est retiré, une seule fois
