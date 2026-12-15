@@ -535,6 +535,7 @@
             h('p.hero-date', dateStr[0].toUpperCase() + dateStr.slice(1)),
             h('h1.hero-title', greet)),
           sessionHero(intro),
+          R.lesson ? R.lesson.libCard(draw) : null,
           h('section.lib-sec',
             h('div.sec-head',
               h('h2.sec-title', 'Mes cours'),

@@ -2237,3 +2237,55 @@ a.resume:active { transform: none; }
 .bd-w-mini .bd-row .bd-sheet.has-thumb .bd-thumb { width: 72px; height: 48px; }
 /* ⋮ toujours dans le coin haut-droit, comme sur les dossiers */
 .bd-item > .bd-more { top: 4px; translate: none; }
+
+/* ==========================================================================
+   Leçons guidées (js/lesson.js) : voile plat troué, bulle inverse, aucune ombre
+   ========================================================================== */
+.lesson { position: fixed; inset: 0; z-index: 800; pointer-events: none; }
+html.in-lesson .node, html.in-lesson .ctx-btn { -webkit-user-select: none; user-select: none; }
+.lesson-veil { position: fixed; pointer-events: auto; background: var(--scrim); touch-action: none; }
+.lesson.wait .lesson-ring, .lesson.wait .lesson-tip { opacity: 0; }
+.lesson-ring { position: fixed; pointer-events: none; outline: 3px solid var(--tertiary); outline-offset: 0; transition: left var(--dur-sm) var(--ease-out), top var(--dur-sm) var(--ease-out), width var(--dur-sm) var(--ease-out), height var(--dur-sm) var(--ease-out); animation: lesson-blink 1.6s var(--ease-out) infinite; }
+@keyframes lesson-blink { 0%, 100% { outline-color: var(--tertiary); } 50% { outline-color: color-mix(in srgb, var(--tertiary) 35%, transparent); } }
+.lesson-tip { position: fixed; pointer-events: auto; padding: var(--sp-3) var(--sp-2) var(--sp-1) var(--sp-4); border-radius: var(--shape-l); background: var(--inverse-surface); color: var(--inverse-on-surface); opacity: 0; transform: translateY(4px); }
+.lesson-tip.in { opacity: 1; transform: none; transition: opacity var(--dur-sm) var(--ease-out), transform var(--dur-md) var(--ease-out); }
+.lesson-tip.nudge { animation: lesson-nudge .32s var(--ease-out); }
+@keyframes lesson-nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.lesson-over { font: var(--label-m); letter-spacing: .02em; color: var(--inverse-primary); margin-right: var(--sp-2); }
+.lesson-text { font: var(--body-l); margin: var(--sp-1) var(--sp-2) 0 0; }
+.lesson-foot { display: flex; justify-content: flex-end; margin-top: var(--sp-1); }
+.lesson-foot .btn { color: color-mix(in srgb, var(--inverse-on-surface) 80%, transparent); }
+
+.lesson-card { position: fixed; left: 50%; top: 50%; width: min(360px, calc(100vw - 32px)); transform: translate(-50%, -46%); opacity: 0; pointer-events: auto;
+  padding: var(--sp-6); border-radius: var(--shape-xl); background: var(--surface-container-high); color: var(--on-surface); display: grid; gap: var(--sp-2); justify-items: start; }
+.lesson-card.in { opacity: 1; transform: translate(-50%, -50%); transition: opacity var(--dur-sm) var(--ease-out), transform var(--dur-md) var(--ease-out); }
+.lesson-badge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--tertiary-container); color: var(--on-tertiary-container); margin-bottom: var(--sp-2); }
+.lesson-ct { font: var(--headline-s); }
+.lesson-cd { font: var(--body-m); color: var(--on-surface-variant); }
+.lesson-acts { display: flex; justify-content: flex-end; gap: var(--sp-2); width: 100%; margin-top: var(--sp-4); }
+@media (prefers-reduced-motion: reduce) { .lesson-ring { animation: none; transition: none; } .lesson-tip.in, .lesson-card.in { transition: none; } .lesson-tip.nudge { animation: none; } }
+
+/* Carte d'accueil « Premiers pas » : à plat, couleur tertiaire douce */
+.pp-card { display: flex; gap: var(--sp-4); align-items: center; justify-content: space-between; padding: var(--sp-5) var(--sp-4) var(--sp-5) var(--sp-6); border-radius: var(--shape-xl); background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.pp-txt { display: grid; gap: var(--sp-1); min-width: 0; }
+.pp-over { font: var(--label-m); letter-spacing: .02em; opacity: .8; }
+.pp-title { font: var(--title-l); }
+.pp-text { font: var(--body-m); }
+.pp-dots { display: flex; gap: 6px; margin-top: var(--sp-2); }
+.pp-dot { width: 28px; height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.pp-dot.on { background: currentColor; }
+.pp-acts { display: flex; align-items: center; gap: var(--sp-1); flex: none; }
+.pp-acts .icon-btn { color: inherit; }
+@media (max-width: 599px) {
+  .pp-card { flex-direction: column; align-items: stretch; padding: var(--sp-5); }
+  .pp-acts { justify-content: space-between; flex-direction: row-reverse; }
+}
+.pp-hub { display: grid; gap: var(--sp-1); }
+.pp-row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--shape-m); background: var(--surface-container); color: var(--on-surface); font: var(--body-l); text-align: left; cursor: pointer; }
+.pp-row:hover { background: color-mix(in srgb, var(--on-surface) 8%, var(--surface-container)); }
+.pp-row:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pp-num { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-container-highest); font: var(--label-l); }
+.pp-num.on { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.pp-row-t { flex: 1; min-width: 0; }
+.pp-row-s { font: var(--label-l); color: var(--primary); }
+.pp-soon { font: var(--body-s); color: var(--on-surface-variant); margin-top: var(--sp-2); }

@@ -1,0 +1,265 @@
+{
+ "format": "pioneer",
+ "version": 2,
+ "kind": "course",
+ "courses": [
+  {
+   "id": "c-bien-demarrer",
+   "title": "Bien démarrer",
+   "description": "Trois courtes leçons pour prendre Pioneer en main : choisir fiche ou carte, lire une carte, réviser pas à pas."
+  }
+ ],
+ "folders": [],
+ "maps": [
+  {
+   "id": "m-bd-ordre",
+   "courseId": "c-bien-demarrer",
+   "folderId": null,
+   "label": "Leçon 1",
+   "order": 1,
+   "title": "Fiche ou carte : choisir ce qui s’ouvre d’abord",
+   "needsLayout": true,
+   "nodes": [
+    {
+     "id": "n1",
+     "type": "notion",
+     "title": "Un même cours, en fiche ou en carte",
+     "note": "Chaque carte existe aussi en **fiche** : le même contenu, rédigé comme un plan écrit. ==Tu passes de l’une à l’autre en haut de l’écran.=="
+    },
+    {
+     "id": "n2",
+     "type": "idee",
+     "title": "Les liens entre les idées, d’un coup d’œil",
+     "note": "La carte montre **comment les idées s’enchaînent**. Elle sert surtout à réviser : tu vois le cours entier sur un seul écran."
+    },
+    {
+     "id": "n3",
+     "type": "idee",
+     "title": "Le plan écrit, à lire de haut en bas",
+     "note": "La fiche déroule le cours en phrases, partie par partie. ==Elle sert surtout à apprendre la première fois.=="
+    },
+    {
+     "id": "n4",
+     "type": "idee",
+     "title": "La vue choisie dans le menu ⋮",
+     "note": "Dans une carte, le menu ⋮ propose « Fiche ou carte d’abord ? ». Ton choix vaut pour **tout le cours**."
+    },
+    {
+     "id": "n5",
+     "type": "retenir",
+     "title": "La fiche, pour lire le cours en entier",
+     "note": "Choisis « Apprendre » : chaque carte de ce cours s’ouvrira sur sa fiche."
+    },
+    {
+     "id": "n6",
+     "type": "retenir",
+     "title": "La carte, pour vérifier les liens",
+     "note": "Choisis « Réviser » : chaque carte de ce cours s’ouvrira sur la carte."
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "from": "n1",
+     "to": "n2",
+     "kind": "tree",
+     "label": "se dessine sur la carte :"
+    },
+    {
+     "id": "e2",
+     "from": "n1",
+     "to": "n3",
+     "kind": "tree",
+     "label": "se rédige dans la fiche :"
+    },
+    {
+     "id": "e3",
+     "from": "n1",
+     "to": "n4",
+     "kind": "tree",
+     "label": "s’ouvre d’abord sur"
+    },
+    {
+     "id": "e4",
+     "from": "n4",
+     "to": "n5",
+     "kind": "tree",
+     "label": "quand tu apprends, propose"
+    },
+    {
+     "id": "e5",
+     "from": "n4",
+     "to": "n6",
+     "kind": "tree",
+     "label": "quand tu révises, propose"
+    },
+    {
+     "id": "e6",
+     "from": "n2",
+     "to": "n3",
+     "kind": "link",
+     "label": "se raconte en phrases dans"
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "m-bd-lire",
+   "courseId": "c-bien-demarrer",
+   "folderId": null,
+   "label": "Leçon 2",
+   "order": 2,
+   "title": "Lire une carte : nœuds, liens et notes",
+   "needsLayout": true,
+   "nodes": [
+    {
+     "id": "n1",
+     "type": "notion",
+     "title": "Une carte de cours",
+     "note": "Une carte découpe une notion en idées reliées. ==Lis-la depuis la racine, en suivant les liens.=="
+    },
+    {
+     "id": "n2",
+     "type": "idee",
+     "title": "Un nœud porte une seule idée",
+     "note": "Le titre du nœud tient en quelques mots. **Ce qui ne tient pas dans le titre va dans la note.**"
+    },
+    {
+     "id": "n3",
+     "type": "idee",
+     "title": "Parent, libellé puis enfant forment une phrase",
+     "note": "Lis à voix haute : « Une carte de cours — relie ses idées par des liens qui se lisent : — Parent, libellé puis enfant… ». ==Le libellé est le verbe de la phrase.=="
+    },
+    {
+     "id": "n4",
+     "type": "idee",
+     "title": "La note, ouverte d’un toucher sur le nœud",
+     "note": "Tu lis en ce moment la note de ce nœud. Chaque nœud peut en avoir une : **définition, article, exemple, explication**. Ferme-la quand tu as fini."
+    },
+    {
+     "id": "n5",
+     "type": "retenir",
+     "title": "L’essentiel tient dans les titres",
+     "note": "Relis seulement les titres et les libellés : si tu comprends la phrase, tu connais le cours. ==La note sert à vérifier un détail.=="
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "from": "n1",
+     "to": "n2",
+     "kind": "tree",
+     "label": "se compose de nœuds :"
+    },
+    {
+     "id": "e2",
+     "from": "n1",
+     "to": "n3",
+     "kind": "tree",
+     "label": "relie ses idées par des liens qui se lisent :"
+    },
+    {
+     "id": "e3",
+     "from": "n1",
+     "to": "n4",
+     "kind": "tree",
+     "label": "garde le détail dans"
+    },
+    {
+     "id": "e4",
+     "from": "n1",
+     "to": "n5",
+     "kind": "tree",
+     "label": "se révise en retenant que"
+    },
+    {
+     "id": "e5",
+     "from": "n2",
+     "to": "n4",
+     "kind": "link",
+     "label": "renvoie ce qui déborde du titre vers"
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "m-bd-pas",
+   "courseId": "c-bien-demarrer",
+   "folderId": null,
+   "label": "Leçon 3",
+   "order": 3,
+   "title": "Le pas à pas : une carte nœud par nœud",
+   "needsLayout": true,
+   "nodes": [
+    {
+     "id": "n1",
+     "type": "notion",
+     "title": "Le mode pas à pas",
+     "note": "Il montre la carte **un nœud à la fois**, dans l’ordre du cours. ==C’est la meilleure façon de réviser sans tout voir d’un coup.=="
+    },
+    {
+     "id": "n2",
+     "type": "idee",
+     "title": "La racine, point de départ du cours",
+     "note": "Au début, seule la racine est visible : le sujet de la carte."
+    },
+    {
+     "id": "n3",
+     "type": "idee",
+     "title": "Un nœud de plus à chaque ›",
+     "note": "Chaque toucher sur › révèle le nœud suivant, dans l’ordre du plan. ‹ revient en arrière."
+    },
+    {
+     "id": "n4",
+     "type": "idee",
+     "title": "Ce qui vient ensuite, avant de le voir",
+     "note": "Avant de toucher ›, essaie de dire le nœud suivant. ==Chercher avant de voir fixe le cours bien mieux qu’une relecture.=="
+    },
+    {
+     "id": "n5",
+     "type": "idee",
+     "title": "Le bouton Pas à pas, touché une seconde fois",
+     "note": "La carte entière revient. Tu peux relancer le pas à pas quand tu veux."
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "from": "n1",
+     "to": "n2",
+     "kind": "tree",
+     "label": "cache tout au début, sauf"
+    },
+    {
+     "id": "e2",
+     "from": "n1",
+     "to": "n3",
+     "kind": "tree",
+     "label": "dévoile ensuite"
+    },
+    {
+     "id": "e3",
+     "from": "n1",
+     "to": "n4",
+     "kind": "tree",
+     "label": "te laisse deviner"
+    },
+    {
+     "id": "e4",
+     "from": "n1",
+     "to": "n5",
+     "kind": "tree",
+     "label": "s’arrête avec"
+    },
+    {
+     "id": "e5",
+     "from": "n3",
+     "to": "n4",
+     "kind": "link",
+     "label": "laisse le temps de chercher"
+    }
+   ],
+   "exercises": []
+  }
+ ]
+}

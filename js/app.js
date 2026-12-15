@@ -593,7 +593,7 @@
           } })),
         group('Aide',
           item('keyboard', 'Raccourcis clavier', null, { onClick: after(showShortcuts) }),
-          item('help', 'Guide de démarrage', null, { onClick: after(onboarding) })),
+          item('help', 'Premiers pas', h('span.st-d', 'Leçons guidées, à faire en touchant'), { onClick: after(() => (R.lesson ? R.lesson.openHub() : onboarding())) })),
         group('Zone sensible',
           item('trash', 'Tout effacer', h('span.st-d', 'Supprime cours, cartes et notes de cet appareil'), { cls: 'danger', trail: null, onClick: async () => {
             const ok = await ui.confirm('Tout effacer ?', 'Tous les cours, cartes et notes de cet appareil seront supprimés. Exporte une sauvegarde avant si besoin.', { ok: 'Tout effacer', danger: true, icon: 'trash' });
@@ -917,6 +917,7 @@
     });
   }
   app.onboarding = onboarding;
+  app.loadBundled = () => loadBundled();
 
   /* ------------------------------------------------------------------ */
   /* Clavier global                                                     */
@@ -931,7 +932,10 @@
   /* ------------------------------------------------------------------ */
   /* Cours livrés avec l'app : ajoutés chez tous, et remplacent l'ancienne version du même cours.
      Changer `rev` à chaque nouvelle version du fichier. */
-  const BUNDLED = [{ key: 'conso', rev: 8, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' }];
+  const BUNDLED = [
+    { key: 'demarrer', rev: 1, file: 'cours/cours-bien-demarrer.json', title: 'Bien démarrer' },
+    { key: 'conso', rev: 8, file: 'cours/cours-droit-consommation.json', title: 'Droit de la consommation' },
+  ];
   const sameTitle = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
   // l'ancien cours d'entraînement au rangement est retiré, une seule fois
   function dropAtelier() {
@@ -983,9 +987,15 @@
     });
     render();
     document.body.classList.add('ready');
-    loadBundled();
-    // l'accueil attend la fin de l'écran d'ouverture
-    if (!S.data.settings.onboarded) (R.splash ? R.splash.done : Promise.resolve()).then(() => setTimeout(onboarding, 450));
+    const bundled = loadBundled();
+    // première fois : la leçon 1 guidée (après l'écran d'ouverture et le chargement du cours)
+    if (!S.data.settings.onboarded) {
+      Promise.all([R.splash ? R.splash.done : null, bundled]).then(() => setTimeout(() => {
+        S.data.settings.onboarded = true;
+        S.changed('settings');
+        if (R.lesson && S.course('c-bien-demarrer')) R.lesson.start(0); else onboarding();
+      }, 450));
+    }
 
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       // Mise à jour : sw.js jamais pris dans le cache HTTP, vérifié au retour sur l'app ; nouvelle version = rechargement

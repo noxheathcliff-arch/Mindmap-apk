@@ -1,5 +1,5 @@
 /* Pioneer — service worker : coque applicative hors-ligne + polices en cache */
-const VERSION = 'pioneer-v4.5.13';
+const VERSION = 'pioneer-v4.5.14';
 const SHELL = [
   './',
   'index.html',
@@ -7,7 +7,8 @@ const SHELL = [
   'css/tokens.css', 'css/base.css', 'css/components.css', 'css/views.css', 'css/leitner.css', 'css/editor.css', 'css/carnet.css', 'css/binder.css', 'css/print.css',
   'js/util.js', 'js/icons.js', 'js/store.js', 'js/colors.js', 'js/fonts.js', 'js/mark.js', 'js/markdown.js', 'js/ui.js', 'js/fan-net.js', 'js/layout.js', 'js/learn-prior.js', 'js/learn.js', 'js/organize.js', 'js/seed.js', 'js/leitner.js', 'js/plandrill.js',
   'js/views/library.js', 'js/views/course.js', 'js/views/editor.js', 'js/views/outline.js', 'js/carnet.js', 'js/binder.js', 'js/views/review.js', 'js/views/revhub.js',
-  'js/search.js', 'js/app.js', 'js/splash.js', 'js/ptr.js',
+  'js/search.js', 'js/lesson.js', 'js/app.js', 'js/splash.js', 'js/ptr.js',
+  'cours/cours-bien-demarrer.json',
   'cours/cours-droit-consommation.json',
   'icons/icon.svg', 'icons/favicon.svg', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
 ];

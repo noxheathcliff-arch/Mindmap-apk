@@ -4913,7 +4913,7 @@
     }
     function reviewHint() {
       const key = 'rev:' + map.courseId;
-      if (S.studyOf(map.courseId) !== 'review' || hinted.has(key) || st.mode !== 'map') return;
+      if (S.studyOf(map.courseId) !== 'review' || hinted.has(key) || st.mode !== 'map' || (R.lesson && R.lesson.active())) return;
       hinted.add(key);
       setTimeout(() => showHint('plan', 'La fiche rédigée est ici'), 2200);
     }
@@ -4983,7 +4983,7 @@
         { el: () => moreBtn, t: 'Fiche ou carte d’abord ?', d: 'Choisis ici ce qui s’ouvre en premier dans ce cours, et d’autres options.' },
       ];
     }
-    const tourOk = () => !tour && !st.destroyed && !S.tipSeen('ro') && ro() && st.mode === 'map' && !st.steps && !st.masked && !st.rb && !st.linking;
+    const tourOk = () => !(R.lesson && R.lesson.active()) && !tour && !st.destroyed && !S.tipSeen('ro') && ro() && st.mode === 'map' && !st.steps && !st.masked && !st.rb && !st.linking;
     function maybeTour() {
       if (!tourOk()) return;
       setTimeout(() => { if (tourOk()) startTour(); }, 900);
