@@ -1,5 +1,5 @@
 /* Pioneer — service worker : coque applicative hors-ligne + polices en cache */
-const VERSION = 'pioneer-v4.5.34';
+const VERSION = 'pioneer-v4.5.35';
 const SHELL = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const SHELL = [
   'js/search.js', 'js/lesson.js', 'js/app.js', 'js/splash.js', 'js/ptr.js',
   'cours/cours-bien-demarrer.json',
   'cours/cours-droit-consommation.json',
+  'cours/cours-droit-concurrence.json',
   'icons/icon.svg', 'icons/favicon.svg', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
 ];
 
