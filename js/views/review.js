@@ -466,11 +466,18 @@
         }
         const b = withKbd(ui.btn('Afficher la réponse', { variant: 'filled', cls: 'reveal-btn', onClick: reveal }), 'Espace');
         const canHint = !it.ex && !hinted && P.hint;
+        // ta réponse, écrite avant de voir la vraie (facultatif) : elle sera recopiée au stylo bleu
+        const ta = h('textarea.review-mine', { rows: 3, placeholder: 'Écris ta réponse ici (facultatif)…', 'aria-label': 'Ta réponse', spellcheck: 'true' });
+        ta.value = P.mine || '';
+        ta.addEventListener('input', () => { P.mine = ta.value; });
+        ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); reveal(); } });
+        put(ta);
         put(h('div.reveal-row',
           canHint ? withKbd(ui.btn('Indice', { icon: 'sparkle', variant: 'text', cls: 'hint-btn', onClick: hint }), 'H') : null,
           b));
-        put(h('p.review-hint', hinted ? 'Avec l’indice, essaie de retrouver le reste avant de vérifier.' : 'Formule ta réponse dans ta tête (ou à voix haute) avant de la découvrir.'));
-        setTimeout(() => b.isConnected && b.focus({ preventScroll: true }), 50);
+        put(h('p.review-hint', hinted ? 'Avec l’indice, essaie de retrouver le reste avant de vérifier.' : 'Écris ta réponse (ou formule-la dans ta tête), puis compare avec la vraie.'));
+        const fine = matchMedia('(pointer: fine)').matches; // sur téléphone, pas de clavier qui surgit tout seul
+        setTimeout(() => { const f = fine ? ta : b; f.isConnected && f.focus({ preventScroll: true }); }, 50);
       }
 
       /* Indice : il s'écrit au stylo bleu sous la consigne */
@@ -497,6 +504,15 @@
         nb.fast = false;
         state = 'busy';
         paintActions();
+        const mine = (P.mine || '').trim();
+        if (mine && !P.mineEl) {
+          // ta réponse au bleu, puis la vraie au rouge : on compare d'un coup d'œil
+          P.mineEl = h('div.nb-mine.nb-blue', h('span.nb-lead', 'Ta réponse : '), mine);
+          P.ans.prepend(P.mineEl);
+          nb.prep(P.mineEl);
+          nb.fit();
+          P.parts = [[P.mineEl, 'blue', 1600], ...P.parts];
+        }
         P.ans.hidden = false;
         if (!(await writeParts(P.parts, g))) return;
         nb.fast = false;

@@ -426,6 +426,14 @@
 .reveal-btn:active:not(:disabled) { border-radius: var(--shape-l); }
 .hint-btn { height: 56px; flex: none; }
 .review-hint { font: var(--body-s); color: var(--on-surface-variant); text-align: center; }
+/* ta réponse, avant de voir la vraie : un champ plat, sans ombre */
+.review-mine {
+  width: min(680px, 100%); min-height: 76px; max-height: 30vh; resize: vertical;
+  padding: var(--sp-3) var(--sp-4); border: 1px solid var(--outline-variant); border-radius: var(--shape-m);
+  background: var(--surface-container-low, var(--surface)); color: var(--on-surface); font: var(--body-l);
+}
+.review-mine:focus { outline: 2px solid var(--primary); outline-offset: -1px; border-color: transparent; }
+.review-mine::placeholder { color: var(--on-surface-variant); }
 /* notes : la jauge de mémoire (DESIGN.md §4.7). Une rainure, une plume ronde partie de la
    gauche, trois crans ; l'encre suit le doigt et prend la couleur du cran atteint
    (rouge · ambre · bleu), les mots au-dessus s'allument cran par cran. */

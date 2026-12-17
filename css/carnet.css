@@ -374,6 +374,7 @@
 .nb-head span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .nb-head span:last-child { flex: none; }
 .nb-blue { color: var(--nb-ink); }
+.nb-mine { margin-bottom: calc(var(--nb-line) / 2); white-space: pre-wrap; }
 .nb-hint { margin-top: calc(var(--nb-line) / 2); }
 .nb-measure .nb-hint[hidden] { display: block !important; }
 .nb-md p { margin: 0; }
