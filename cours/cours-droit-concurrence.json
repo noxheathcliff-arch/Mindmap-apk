@@ -350,7 +350,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "en font d'abord"
+     "label": "le présentent d'abord comme"
     },
     {
      "id": "e2",
@@ -399,7 +399,7 @@
      "from": "n8",
      "to": "n9",
      "kind": "tree",
-     "label": "qui repose sur trois piliers :"
+     "label": "lequel repose sur trois piliers :"
     },
     {
      "id": "e9",
@@ -413,7 +413,7 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "se répartissent entre",
+     "label": "sont :",
      "group": "g2"
     },
     {
@@ -435,7 +435,7 @@
      "from": "n10",
      "to": "n14",
      "kind": "tree",
-     "label": "se répartissent entre",
+     "label": "sont :",
      "group": "g2"
     },
     {
@@ -450,7 +450,7 @@
      "from": "n10",
      "to": "n16",
      "kind": "tree",
-     "label": "se répartissent entre",
+     "label": "sont :",
      "group": "g2"
     },
     {
@@ -516,7 +516,7 @@
      "from": "n24",
      "to": "n25",
      "kind": "tree",
-     "label": "se ramènent d'abord à la concurrence, car"
+     "label": "dont le premier est la concurrence elle-même, car"
     },
     {
      "id": "e25",
@@ -530,7 +530,7 @@
      "from": "n25",
      "to": "n27",
      "kind": "tree",
-     "label": "mais n'intervient que si"
+     "label": "mais le droit n'intervient que si"
     },
     {
      "id": "e27",
@@ -945,7 +945,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "se heurtent d'abord à la difficulté d'"
+     "label": "posent d'abord la difficulté d'"
     },
     {
      "id": "e2",
@@ -990,16 +990,14 @@
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "parce que",
-     "group": "g2"
+     "label": "alors même que"
     },
     {
      "id": "e8",
      "from": "n7",
      "to": "n9",
      "kind": "tree",
-     "label": "parce que",
-     "group": "g2"
+     "label": "parce que"
     },
     {
      "id": "e9",
@@ -1013,14 +1011,14 @@
      "from": "n10",
      "to": "n11",
      "kind": "tree",
-     "label": "que défendent"
+     "label": "grâce à"
     },
     {
      "id": "e11",
      "from": "n11",
      "to": "n12",
      "kind": "tree",
-     "label": "se répartissent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1028,7 +1026,7 @@
      "from": "n11",
      "to": "n13",
      "kind": "tree",
-     "label": "se répartissent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1036,7 +1034,7 @@
      "from": "n11",
      "to": "n14",
      "kind": "tree",
-     "label": "se répartissent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1044,7 +1042,7 @@
      "from": "n11",
      "to": "n15",
      "kind": "tree",
-     "label": "se répartissent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1059,7 +1057,7 @@
      "from": "n16",
      "to": "n17",
      "kind": "tree",
-     "label": "s'ignorent a priori, car opposés comme"
+     "label": "s'opposent a priori :"
     },
     {
      "id": "e17",
@@ -1089,14 +1087,14 @@
      "from": "n1",
      "to": "n21",
      "kind": "tree",
-     "label": "font enfin ressortir, nés de ses origines,"
+     "label": "font enfin ressortir"
     },
     {
      "id": "e21",
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "se déclinent en",
+     "label": "sont ceux d'",
      "group": "g5"
     },
     {
@@ -1118,7 +1116,7 @@
      "from": "n21",
      "to": "n25",
      "kind": "tree",
-     "label": "se déclinent en",
+     "label": "sont ceux d'",
      "group": "g5"
     },
     {
@@ -1126,7 +1124,7 @@
      "from": "n21",
      "to": "n26",
      "kind": "tree",
-     "label": "se déclinent en",
+     "label": "sont ceux d'",
      "group": "g5"
     },
     {
@@ -1612,7 +1610,7 @@
      "from": "n4",
      "to": "n5",
      "kind": "tree",
-     "label": "consistent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1620,7 +1618,7 @@
      "from": "n4",
      "to": "n6",
      "kind": "tree",
-     "label": "consistent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1642,7 +1640,7 @@
      "from": "n4",
      "to": "n9",
      "kind": "tree",
-     "label": "consistent en",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -1650,7 +1648,7 @@
      "from": "n1",
      "to": "n10",
      "kind": "tree",
-     "label": "se trouvent d'abord, en droit interne, dans la"
+     "label": "se trouvaient d'abord, en droit interne, dans la"
     },
     {
      "id": "e10",
@@ -1671,7 +1669,7 @@
      "from": "n11",
      "to": "n13",
      "kind": "tree",
-     "label": "admet toutefois",
+     "label": "connaît deux limites :",
      "group": "g1"
     },
     {
@@ -1679,7 +1677,7 @@
      "from": "n11",
      "to": "n14",
      "kind": "tree",
-     "label": "admet toutefois",
+     "label": "connaît deux limites :",
      "group": "g1"
     },
     {
@@ -2238,7 +2236,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "part de la notion de"
+     "label": "part d'une définition :"
     },
     {
      "id": "e2",
@@ -2301,7 +2299,7 @@
      "from": "n1",
      "to": "n11",
      "kind": "tree",
-     "label": "doit être limitée, car"
+     "label": "n'est pas absolue, car"
     },
     {
      "id": "e11",
@@ -3068,7 +3066,7 @@
      "from": "n9",
      "to": "n11",
      "kind": "tree",
-     "label": "ne sont protégés que par"
+     "label": "ne sont protégés que s'ils présentent"
     },
     {
      "id": "e11",
@@ -3566,7 +3564,7 @@
     {
      "id": "n22",
      "type": "idee",
-     "title": "Débauchage malgré le préavis ou une clause de non-concurrence",
+     "title": "Embauche malgré le préavis ou une clause de non-concurrence",
      "note": "Le débauchage est irrégulier lorsqu'il est fait en violation des délais de préavis imposés au salarié, ou de ses engagements contractuels tels que les ==conventions de non-concurrence==. Le nouvel employeur profite alors d'une rupture fautive."
     },
     {
@@ -3660,14 +3658,15 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "commencent, en troisième acte déloyal, par"
+     "label": "réunissent, en C, l'acte qui affaiblit le rival de l'intérieur :"
     },
     {
      "id": "e2",
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "se manifeste d'abord par"
+     "label": "prend trois formes :",
+     "group": "g32"
     },
     {
      "id": "e3",
@@ -3688,7 +3687,7 @@
      "from": "n5",
      "to": "n6",
      "kind": "tree",
-     "label": "vise un secret de fabrique qu'il ne définit pas et que précise"
+     "label": "ne le définit pas ; la définition vient de"
     },
     {
      "id": "e6",
@@ -3716,7 +3715,7 @@
      "from": "n4",
      "to": "n10",
      "kind": "tree",
-     "label": "atteint, dans le second cas, le"
+     "label": "oblige, dans le second cas, à définir le"
     },
     {
      "id": "e10",
@@ -3730,7 +3729,8 @@
      "from": "n2",
      "to": "n12",
      "kind": "tree",
-     "label": "peut aussi passer par"
+     "label": "prend trois formes :",
+     "group": "g32"
     },
     {
      "id": "e12",
@@ -3792,7 +3792,8 @@
      "from": "n2",
      "to": "n20",
      "kind": "tree",
-     "label": "prend enfin la forme de"
+     "label": "prend trois formes :",
+     "group": "g32"
     },
     {
      "id": "e20",
@@ -3806,14 +3807,14 @@
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "est illustré par le"
+     "label": "désigne l'"
     },
     {
      "id": "e22",
      "from": "n1",
      "to": "n23",
      "kind": "tree",
-     "label": "se poursuivent, en quatrième acte déloyal, par"
+     "label": "réunissent, en D, l'acte qui dérègle tout le marché :"
     },
     {
      "id": "e23",
@@ -3855,7 +3856,7 @@
      "from": "n1",
      "to": "n29",
      "kind": "tree",
-     "label": "s'achèvent, en cinquième acte déloyal, avec"
+     "label": "réunissent, en E, l'acte qui exploite le succès d'autrui :"
     },
     {
      "id": "e29",
@@ -3876,7 +3877,8 @@
      "from": "n29",
      "to": "n32",
      "kind": "tree",
-     "label": "prend, entre concurrents, la forme de"
+     "label": "prend deux formes :",
+     "group": "g31"
     },
     {
      "id": "e32",
@@ -3890,7 +3892,8 @@
      "from": "n29",
      "to": "n34",
      "kind": "tree",
-     "label": "prend, hors concurrence, la forme d'"
+     "label": "prend deux formes :",
+     "group": "g31"
     },
     {
      "id": "e34",
@@ -4383,7 +4386,7 @@
      "from": "n2",
      "to": "n3",
      "kind": "tree",
-     "label": "que la doctrine rend autonome avec",
+     "label": "que la doctrine a voulu rendre autonome, avec",
      "group": "g1"
     },
     {
@@ -4391,7 +4394,7 @@
      "from": "n2",
      "to": "n4",
      "kind": "tree",
-     "label": "que la doctrine rend autonome avec",
+     "label": "que la doctrine a voulu rendre autonome, avec",
      "group": "g1"
     },
     {
@@ -4420,7 +4423,7 @@
      "from": "n1",
      "to": "n8",
      "kind": "tree",
-     "label": "a, en pratique,"
+     "label": "connaît, en pratique,"
     },
     {
      "id": "e8",
@@ -4449,7 +4452,7 @@
      "from": "n10",
      "to": "n12",
      "kind": "tree",
-     "label": "dont le caractère intentionnel est tranché par"
+     "label": "comme l'a jugé la"
     },
     {
      "id": "e12",
@@ -4523,7 +4526,7 @@
      "from": "n21",
      "to": "n22",
      "kind": "tree",
-     "label": "comptent",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -4531,7 +4534,7 @@
      "from": "n21",
      "to": "n23",
      "kind": "tree",
-     "label": "comptent",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -4539,7 +4542,7 @@
      "from": "n21",
      "to": "n24",
      "kind": "tree",
-     "label": "comptent",
+     "label": "sont :",
      "group": "g4"
     },
     {
@@ -4916,7 +4919,7 @@
      "from": "n5",
      "to": "n8",
      "kind": "tree",
-     "label": "a été signé par"
+     "label": "réunit"
     },
     {
      "id": "e8",
@@ -4930,7 +4933,7 @@
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "sauf"
+     "label": "sauf dans"
     },
     {
      "id": "e10",
@@ -5400,7 +5403,7 @@
      "from": "n1",
      "to": "n22",
      "kind": "tree",
-     "label": "débouchent sur"
+     "label": "traitent ensuite, au Paragraphe 3, de"
     },
     {
      "id": "e22",
@@ -6231,14 +6234,14 @@
      "from": "p5",
      "to": "p7",
      "kind": "tree",
-     "label": "réprime aussi les comportements isolés :"
+     "label": "punit aussi, sans atteinte au marché à prouver :"
     },
     {
      "id": "e14",
      "from": "p5",
      "to": "s23",
      "kind": "tree",
-     "label": "confie le contrôle et la répression à"
+     "label": "organise le contrôle et la répression dans"
     },
     {
      "id": "l1",
@@ -6273,28 +6276,28 @@
      "from": "i3",
      "to": "i4",
      "kind": "link",
-     "label": "posent la liberté des prix et des échanges, dont il reste à tracer les limites :"
+     "label": "posent la liberté des prix, dont il reste à tracer les limites :"
     },
     {
      "id": "l6",
      "from": "s11",
      "to": "p3",
      "kind": "link",
-     "label": "annonce deux régimes, dont le régime général vient en premier :"
+     "label": "annonce deux régimes, dont le droit commun, exposé d'abord en"
     },
     {
      "id": "l7",
      "from": "p3",
      "to": "p4",
      "kind": "link",
-     "label": "ne suffit pas seule : des textes spéciaux la renforcent dans la"
+     "label": "ne suffit pas seule : des textes spéciaux s'y ajoutent en"
     },
     {
      "id": "l8",
      "from": "p4",
      "to": "s14",
      "kind": "link",
-     "label": "fournit, avec la section 1, les règles qu'éprouve l'"
+     "label": "fournit, avec la section 1, les règles mises à l'épreuve dans"
     },
     {
      "id": "l9",
@@ -6406,7 +6409,7 @@
      "from": "p3",
      "to": "p4",
      "kind": "link",
-     "label": "posent la liberté des prix et des échanges, dont il reste à tracer les limites :"
+     "label": "posent la liberté des prix, dont il reste à tracer les limites :"
     }
    ]
   },
@@ -6649,7 +6652,7 @@
      "from": "r",
      "to": "p4",
      "kind": "tree",
-     "label": "touchent toute une profession par"
+     "label": "dépassent le seul rival par"
     },
     {
      "id": "e5",
@@ -6670,7 +6673,7 @@
      "from": "p2",
      "to": "p3",
      "kind": "link",
-     "label": "discrédite par la parole ; l'atteinte matérielle aux moyens du rival vient avec"
+     "label": "discrédite par des mots ; on frappe aussi les moyens du rival par"
     },
     {
      "id": "l3",
@@ -6756,7 +6759,7 @@
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "protège des droits enregistrés ; au-delà, tout acte contraire aux usages honnêtes est visé par"
+     "label": "protège des droits enregistrés ; tout autre acte déloyal relève du"
     },
     {
      "id": "l2",
@@ -6946,7 +6949,7 @@
      "from": "n1",
      "to": "n13",
      "kind": "tree",
-     "label": "à retenir :"
+     "label": "se résume ainsi :"
     }
    ],
    "exercises": [
@@ -7059,7 +7062,7 @@
     {
      "id": "n3",
      "type": "definition",
-     "title": "Entente ou action concertée",
+     "title": "Accord, décision d'association ou pratique commune",
      "note": "Elle résulte d'accords, de décisions d'associations ou de pratiques communes. ==Ses auteurs sont des personnes physiques ou morales, privées ou publiques.=="
     },
     {
@@ -7202,14 +7205,14 @@
      "from": "n1",
      "to": "n3",
      "kind": "tree",
-     "label": "se définit comme une"
+     "label": "résulte d'un"
     },
     {
      "id": "e3",
      "from": "n1",
      "to": "n4",
      "kind": "tree",
-     "label": "est interdite par"
+     "label": "est visée par l'"
     },
     {
      "id": "e4",
@@ -7348,7 +7351,7 @@
      "from": "n22",
      "to": "n23",
      "kind": "tree",
-     "label": "aboutit à des"
+     "label": "peut prendre la forme de"
     },
     {
      "id": "e23",
@@ -7362,7 +7365,7 @@
      "from": "n15",
      "to": "n4",
      "kind": "link",
-     "label": "tombe sous l'interdiction de"
+     "label": "est précisément ce que vise l'"
     }
    ],
    "exercises": [
@@ -7806,7 +7809,7 @@
      "from": "n3",
      "to": "n13",
      "kind": "tree",
-     "label": "se mesure surtout par"
+     "label": "se mesure par"
     },
     {
      "id": "e13",
@@ -7898,7 +7901,7 @@
      "from": "n17",
      "to": "n18",
      "kind": "link",
-     "label": "réserve l'interdiction à"
+     "label": "d'où la seconde condition :"
     }
    ],
    "exercises": [
@@ -8577,7 +8580,7 @@
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "se composent de",
+     "label": "sont :",
      "group": "g2"
     },
     {
@@ -8585,7 +8588,7 @@
      "from": "n7",
      "to": "n9",
      "kind": "tree",
-     "label": "se composent de",
+     "label": "sont :",
      "group": "g2"
     },
     {
@@ -8593,7 +8596,7 @@
      "from": "n7",
      "to": "n10",
      "kind": "tree",
-     "label": "se composent de",
+     "label": "sont :",
      "group": "g2"
     },
     {
@@ -8629,10 +8632,10 @@
     },
     {
      "id": "e14",
-     "from": "n11",
+     "from": "n12",
      "to": "n15",
      "kind": "tree",
-     "label": "après ouverture de la procédure, si la Commission se tait pendant"
+     "label": "fait courir un délai de"
     },
     {
      "id": "e15",
@@ -8668,7 +8671,7 @@
      "from": "n1",
      "to": "n20",
      "kind": "tree",
-     "label": "à retenir :"
+     "label": "se résume ainsi :"
     },
     {
      "id": "l1",
@@ -9015,7 +9018,7 @@
      "from": "n1",
      "to": "n2",
      "kind": "tree",
-     "label": "s'ouvre par"
+     "label": "est déclenché par"
     },
     {
      "id": "e2",
@@ -9057,7 +9060,7 @@
      "from": "n7",
      "to": "n8",
      "kind": "tree",
-     "label": "donne à la Commission le pouvoir de",
+     "label": "lui donne trois pouvoirs :",
      "group": "g1"
     },
     {
@@ -9072,7 +9075,7 @@
      "from": "n7",
      "to": "n10",
      "kind": "tree",
-     "label": "donne à la Commission le pouvoir de",
+     "label": "lui donne trois pouvoirs :",
      "group": "g1"
     },
     {
@@ -9080,7 +9083,7 @@
      "from": "n7",
      "to": "n11",
      "kind": "tree",
-     "label": "donne à la Commission le pouvoir de",
+     "label": "lui donne trois pouvoirs :",
      "group": "g1"
     },
     {
@@ -9176,7 +9179,7 @@
      "from": "n3",
      "to": "n7",
      "kind": "link",
-     "label": "suffit, quelle que soit sa forme, à déclencher"
+     "label": "suffit à déclencher"
     }
    ],
    "exercises": [
@@ -9675,7 +9678,7 @@
      "from": "n9",
      "to": "n10",
      "kind": "tree",
-     "label": "allège, par cette présomption, la preuve de"
+     "label": "ainsi présumé, allège la preuve de"
     },
     {
      "id": "e10",
@@ -10349,7 +10352,7 @@
      "from": "n2",
      "to": "n5",
      "kind": "tree",
-     "label": "épargne, vu leur faible valeur, les"
+     "label": "épargne les"
     },
     {
      "id": "e5",
@@ -10504,14 +10507,14 @@
      "from": "n1",
      "to": "n26",
      "kind": "tree",
-     "label": "sont punies, comme toutes les pratiques du Paragraphe 1, d'une amende de"
+     "label": "sont punies, comme tout le Paragraphe 1, d'une amende de"
     },
     {
      "id": "e26",
      "from": "n1",
      "to": "n27",
      "kind": "tree",
-     "label": "sont rejointes, selon le cours, par le"
+     "label": "s'accompagnent, selon le cours, du"
     },
     {
      "id": "e27",
@@ -11191,13 +11194,6 @@
      "label": "se résument ainsi :"
     },
     {
-     "id": "l1",
-     "from": "n17",
-     "to": "n2",
-     "kind": "link",
-     "label": "a connu le même sort que"
-    },
-    {
      "id": "l2",
      "from": "n29",
      "to": "n20",
@@ -11614,7 +11610,7 @@
     {
      "id": "n26",
      "type": "idee",
-     "title": "Les seules sanctions pécuniaires",
+     "title": "Les sanctions pécuniaires",
      "note": "==La condamnation elle-même demeure.=="
     },
     {
@@ -11716,7 +11712,7 @@
      "from": "n8",
      "to": "n10",
      "kind": "tree",
-     "label": "a compétence exclusive pour"
+     "label": "a compétence exclusive sur"
     },
     {
      "id": "e10",
@@ -11833,7 +11829,7 @@
      "from": "n25",
      "to": "n26",
      "kind": "tree",
-     "label": "mais qui, conclue après ce jugement, ne porte plus que sur"
+     "label": "mais, conclue après ce jugement, elle ne vise que"
     },
     {
      "id": "e26",
@@ -12132,35 +12128,35 @@
      "from": "r",
      "to": "p2",
      "kind": "tree",
-     "label": "réprime ensuite les comportements isolés :"
+     "label": "punit ensuite, sans atteinte au marché à prouver :"
     },
     {
      "id": "e3",
      "from": "r",
      "to": "p3",
      "kind": "tree",
-     "label": "confie le contrôle et la répression à"
+     "label": "organise le contrôle et la répression dans"
     },
     {
      "id": "l1",
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "des atteintes au marché, passe aux fautes condamnées en elles-mêmes :"
+     "label": "supposent une atteinte au marché, à la différence de la"
     },
     {
      "id": "l2",
      "from": "p2",
      "to": "p3",
      "kind": "link",
-     "label": "les pratiques identifiées, décrit qui les contrôle et les punit :"
+     "label": "une fois identifiées, restent à contrôler et à sanctionner :"
     },
     {
      "id": "l0",
      "from": "p0",
      "to": "p1",
      "kind": "link",
-     "label": "la liberté posée, en vient aux pratiques qui faussent le marché :"
+     "label": "pose la liberté ; restent les pratiques qui faussent le marché :"
     }
    ]
   },
@@ -12244,21 +12240,21 @@
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "de l'accord entre plusieurs, passe au pouvoir d'une seule entreprise :"
+     "label": "suppose plusieurs entreprises ; une seule suffit dans le"
     },
     {
      "id": "l2",
      "from": "p2",
      "to": "p3",
      "kind": "link",
-     "label": "les deux pratiques définies, en fixe la sanction commune :"
+     "label": "partage avec l'entente une même sanction, exposée au"
     },
     {
      "id": "l3",
      "from": "p3",
      "to": "p4",
      "kind": "link",
-     "label": "après la nullité, précise qui contrôle et comment :"
+     "label": "frappe de nullité ; reste à savoir qui contrôle et comment :"
     }
    ]
   },
@@ -12314,7 +12310,7 @@
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "si la prévention échoue, la plainte ouvre"
+     "label": "agit en amont ; si la prévention échoue, une plainte ouvre"
     }
    ]
   },
@@ -12356,7 +12352,7 @@
      "from": "r",
      "to": "p1",
      "kind": "tree",
-     "label": "punit pénalement six ventes dans"
+     "label": "punit pénalement six pratiques dans"
     },
     {
      "id": "e2",
@@ -12370,7 +12366,7 @@
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "une fois les délits vus, laisse place aux pratiques que seul le juge civil sanctionne :"
+     "label": "punit des délits ; le juge civil sanctionne le reste dans"
     }
    ]
   },
@@ -12488,35 +12484,35 @@
      "from": "p1",
      "to": "p2",
      "kind": "link",
-     "label": "après le prix cassé, vise la quantité ou l'achat imposé :"
+     "label": "joue sur le prix ; on impose aussi la quantité ou l'achat par"
     },
     {
      "id": "l2",
      "from": "p2",
      "to": "p3",
      "kind": "link",
-     "label": "de l'achat imposé, passe à l'achat promis contre recrutement :"
+     "label": "imposent l'achat ; on le promet gratuit contre recrutement dans"
     },
     {
      "id": "l3",
      "from": "p3",
      "to": "p4",
      "kind": "link",
-     "label": "après la gratuité espérée, vise l'avantage réellement offert avec la vente :"
+     "label": "fait espérer la gratuité ; l'avantage réellement offert, c'est"
     },
     {
      "id": "l4",
      "from": "p4",
      "to": "p5",
      "kind": "link",
-     "label": "du prix allégé par la prime, passe au prix plancher imposé :"
+     "label": "allège le prix par un cadeau ; le prix plancher imposé relève de"
     },
     {
      "id": "l5",
      "from": "p5",
      "to": "p6",
      "kind": "link",
-     "label": "après le prix imposé au revendeur, protège l'acheteur contre le refus de vendre :"
+     "label": "touche le revendeur ; l'acheteur, lui, est protégé contre"
     }
    ]
   }
